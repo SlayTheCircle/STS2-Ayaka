@@ -1,0 +1,44 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
+using STS2RitsuLib.Scaffolding.Content;
+using STS2RitsuLib.Interop.AutoRegistration;
+using AyakaMod.Content.CardPools;
+
+namespace AyakaMod.Content.Cards;
+
+/// <summary>
+/// 白鹭之愿(稀有能力):失去 5 点力量,获得 1 层无实体。升级失去 3 点/获得[保留]。
+/// </summary>
+[RegisterCard(typeof(AyakaCardPool))]
+public sealed class HeronWish : AyakaCardBase
+{
+    private const int IntangibleStacks = 1;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
+    {
+        new PowerVar<StrengthPower>(-5m),
+        new PowerVar<IntangiblePower>(IntangibleStacks),
+    };
+
+    public HeronWish()
+        : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+    {
+    }
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Strength.BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<IntangiblePower>(choiceContext, base.Owner.Creature, base.DynamicVars["IntangiblePower"].BaseValue, base.Owner.Creature, this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        base.DynamicVars.Strength.UpgradeValueBy(2m);
+        AddKeyword(CardKeyword.Retain);
+    }
+}

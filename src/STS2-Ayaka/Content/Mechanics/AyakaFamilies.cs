@@ -23,6 +23,10 @@ public static class AyakaFamilies
         typeof(Cards.BinghuaBloom),
         typeof(Cards.BinghuaStrike),
         typeof(Cards.BinghuaBrilliance),
+        typeof(Cards.BinghuaBurst),
+        typeof(Cards.BinghuaSuburi),
+        typeof(Cards.BinghuaBlossom),
+        typeof(Cards.BinghuaDance),
     };
 
     private static readonly HashSet<Type> FrostwindMembers = new HashSet<Type>
@@ -31,6 +35,9 @@ public static class AyakaFamilies
         typeof(Cards.FrostwindTorrent),
         typeof(Cards.FrostwindReturn),
         typeof(Cards.FrostwindEdge),
+        typeof(Cards.FrostwindGrit),
+        typeof(Cards.FrostwindGrace),
+        typeof(Cards.FrostwindExtinction),
     };
 
     public static bool IsBinghua(CardModel card) => BinghuaMembers.Contains(card.GetType());
