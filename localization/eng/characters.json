@@ -1,0 +1,18 @@
+{
+  "STS2_AYAKA_CHARACTER_AYAKA.title": "Ayaka",
+  "STS2_AYAKA_CHARACTER_AYAKA.titleObject": "Ayaka",
+  "STS2_AYAKA_CHARACTER_AYAKA.description": "The example character of the compile skeleton.",
+  "STS2_AYAKA_CHARACTER_AYAKA.unlockText": "Available once installed.",
+  "STS2_AYAKA_CHARACTER_AYAKA.aromaPrinciple": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.bestiaryQuote": "Not yet written.",
+  "STS2_AYAKA_CHARACTER_AYAKA.cardsModifierTitle": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.cardsModifierDescription": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.eventDeathPrevention": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.goldMonologue": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.possessiveAdjective": "her",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounObject": "her",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounPossessive": "her",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounSubject": "she",
+  "STS2_AYAKA_CHARACTER_AYAKA.banter.alive.endTurnPing": "My turn.",
+  "STS2_AYAKA_CHARACTER_AYAKA.banter.dead.endTurnPing": "...it's up to you."
+}

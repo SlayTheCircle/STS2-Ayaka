@@ -1,0 +1,8 @@
+{
+  "STS2_AYAKA_CARD_AYAKA_STRIKE.title": "Ayaka Strike",
+  "STS2_AYAKA_CARD_AYAKA_STRIKE.description": "Deal {Damage:diff()} damage.",
+  "STS2_AYAKA_CARD_AYAKA_DEFEND.title": "Ayaka Defend",
+  "STS2_AYAKA_CARD_AYAKA_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "STS2_AYAKA_CARD_AYAKA_VIGOR.title": "Ayaka Vigor",
+  "STS2_AYAKA_CARD_AYAKA_VIGOR.description": "Increases damage you deal by {AyakaVigorPower:diff()} for the rest of this combat."
+}

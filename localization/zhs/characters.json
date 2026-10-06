@@ -1,0 +1,18 @@
+{
+  "STS2_AYAKA_CHARACTER_AYAKA.title": "示例角色",
+  "STS2_AYAKA_CHARACTER_AYAKA.titleObject": "示例角色",
+  "STS2_AYAKA_CHARACTER_AYAKA.description": "模板骨架的示例角色。",
+  "STS2_AYAKA_CHARACTER_AYAKA.unlockText": "安装后即可游玩。",
+  "STS2_AYAKA_CHARACTER_AYAKA.aromaPrinciple": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.bestiaryQuote": "尚未书写。",
+  "STS2_AYAKA_CHARACTER_AYAKA.cardsModifierTitle": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.cardsModifierDescription": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.eventDeathPrevention": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.goldMonologue": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.possessiveAdjective": "她的",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounObject": "她",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounPossessive": "她的",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounSubject": "她",
+  "STS2_AYAKA_CHARACTER_AYAKA.banter.alive.endTurnPing": "该我了。",
+  "STS2_AYAKA_CHARACTER_AYAKA.banter.dead.endTurnPing": "……交给你了。"
+}
