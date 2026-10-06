@@ -1,8 +1,10 @@
 {
-  "STS2_AYAKA_CARD_AYAKA_STRIKE.title": "示例打击",
-  "STS2_AYAKA_CARD_AYAKA_STRIKE.description": "造成{Damage:diff()}点伤害。",
-  "STS2_AYAKA_CARD_AYAKA_DEFEND.title": "示例防御",
-  "STS2_AYAKA_CARD_AYAKA_DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。",
-  "STS2_AYAKA_CARD_AYAKA_VIGOR.title": "示例昂扬",
-  "STS2_AYAKA_CARD_AYAKA_VIGOR.description": "本场战斗中，你造成的伤害+{AyakaVigorPower:diff()}。"
+  "STS2_AYAKA_CARD_AYAKA_STRIKE.title": "打击",
+  "STS2_AYAKA_CARD_AYAKA_STRIKE.description": "造成{Damage:diff()}点伤害。\n轻击：伤害降低3点，给予1层[gold]易伤[/gold]。",
+  "STS2_AYAKA_CARD_AYAKA_DEFEND.title": "防御",
+  "STS2_AYAKA_CARD_AYAKA_DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n重击：在本回合内获得1点[gold]力量[/gold]。",
+  "STS2_AYAKA_CARD_BINGHUA_BLOOM.title": "冰华烂漫",
+  "STS2_AYAKA_CARD_BINGHUA_BLOOM.description": "造成{Damage:diff()}点伤害。\n重击：获得1点[gold]力量[/gold]。",
+  "STS2_AYAKA_CARD_FROSTWIND_HOWL.title": "霜风呼啸",
+  "STS2_AYAKA_CARD_FROSTWIND_HOWL.description": "获得{Block:diff()}点[gold]格挡[/gold]。抽2张牌。"
 }

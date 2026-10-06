@@ -2,6 +2,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
 using STS2RitsuLib.Content;
 using STS2RitsuLib.Interop;
+using STS2RitsuLib.Keywords;
 
 namespace AyakaMod;
 
@@ -20,9 +21,11 @@ public static class ModEntry
         // 必须第一条;内容注册全部由各模型类上的特性完成,本入口不再手工登记内容清单。
         ModTypeDiscoveryHub.RegisterModAssembly(ModId, typeof(ModEntry).Assembly);
 
-        // 机制关键词注册(有机制名词时启用;文本在 localization/{lang}/card_keywords.json):
-        //   ModKeywordRegistry.For(ModId).RegisterCardKeywordOwnedByLocNamespace("MYMECHANIC");
-        // 常量与悬停助手见 Content/Keywords/AyakaKeywords.cs。
+        // 机制关键词注册(文本在 localization/{lang}/card_keywords.json;常量见 Content/Keywords/AyakaKeywords.cs):
+        //   轻击/重击 = 本回合第奇/偶数张打出的额外效果(裁定 K1/K2)。
+        var keywords = ModKeywordRegistry.For(ModId);
+        keywords.RegisterCardKeywordOwnedByLocNamespace(Content.Keywords.AyakaKeywords.LightHit);
+        keywords.RegisterCardKeywordOwnedByLocNamespace(Content.Keywords.AyakaKeywords.HeavyHit);
 
         Content.Characters.AyakaCharacterAssets.Register();
 

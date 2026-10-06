@@ -1,1 +1,6 @@
-{}
+{
+  "STS2_AYAKA_KEYWORD_LIGHT_HIT.title": "Light Hit",
+  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "If this is the 1st (3rd, 5th…) card you play this turn, its Light Hit effect triggers. Light Hit and Heavy Hit are bonus effects; whether they trigger or not does not affect the card's base effect.",
+  "STS2_AYAKA_KEYWORD_HEAVY_HIT.title": "Heavy Hit",
+  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "If this is the 2nd (4th, 6th…) card you play this turn, its Heavy Hit effect triggers. Light Hit and Heavy Hit are bonus effects; whether they trigger or not does not affect the card's base effect."
+}

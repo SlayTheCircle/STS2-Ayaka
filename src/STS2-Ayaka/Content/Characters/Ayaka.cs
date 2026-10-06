@@ -15,7 +15,8 @@ using AyakaMod.Content.Relics;
 namespace AyakaMod.Content.Characters;
 
 /// <summary>
-/// 示例角色:资产档案由 AyakaCharacterAssets 显式借用铁甲,见 ModEntry 的接线。
+/// 神里绫华:初始卡组 打击×4/防御×4/冰华烂漫/霜风呼啸,生命 80(原案)。
+/// 资产档案由 AyakaCharacterAssets 显式借用铁甲,见 ModEntry 的接线(美术批次落地后逐槽替换)。
 /// 世界线等深层模块为可选代码(见 docs/dev/worldline.md)。
 /// </summary>
 [RegisterCharacter]
@@ -28,7 +29,7 @@ public sealed class Ayaka : CharacterModel
     // 角色不锁定——UnlocksAfterRunAs 维持 null。
     protected override CharacterModel? UnlocksAfterRunAs => null;
 
-    public override int StartingHp => 75;
+    public override int StartingHp => 80;
 
     public override int StartingGold => 99;
 
@@ -48,8 +49,8 @@ public sealed class Ayaka : CharacterModel
         ModelDb.Card<AyakaDefend>(),
         ModelDb.Card<AyakaDefend>(),
         ModelDb.Card<AyakaDefend>(),
-        ModelDb.Card<AyakaVigor>(),
-        ModelDb.Card<AyakaVigor>(),
+        ModelDb.Card<BinghuaBloom>(),
+        ModelDb.Card<FrostwindHowl>(),
     };
 
     public override IReadOnlyList<RelicModel> StartingRelics => new RelicModel[] { ModelDb.Relic<AyakaLocket>() };

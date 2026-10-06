@@ -1,8 +1,10 @@
 {
-  "STS2_AYAKA_CARD_AYAKA_STRIKE.title": "Ayaka Strike",
-  "STS2_AYAKA_CARD_AYAKA_STRIKE.description": "Deal {Damage:diff()} damage.",
-  "STS2_AYAKA_CARD_AYAKA_DEFEND.title": "Ayaka Defend",
-  "STS2_AYAKA_CARD_AYAKA_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
-  "STS2_AYAKA_CARD_AYAKA_VIGOR.title": "Ayaka Vigor",
-  "STS2_AYAKA_CARD_AYAKA_VIGOR.description": "Increases damage you deal by {AyakaVigorPower:diff()} for the rest of this combat."
+  "STS2_AYAKA_CARD_AYAKA_STRIKE.title": "Strike",
+  "STS2_AYAKA_CARD_AYAKA_STRIKE.description": "Deal {Damage:diff()} damage.\nLight Hit: Deal 3 less damage. Apply 1 [gold]Vulnerable[/gold].",
+  "STS2_AYAKA_CARD_AYAKA_DEFEND.title": "Defend",
+  "STS2_AYAKA_CARD_AYAKA_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].\nHeavy Hit: Gain 1 [gold]Strength[/gold] this turn.",
+  "STS2_AYAKA_CARD_BINGHUA_BLOOM.title": "Frostbloom",
+  "STS2_AYAKA_CARD_BINGHUA_BLOOM.description": "Deal {Damage:diff()} damage.\nHeavy Hit: Gain 1 [gold]Strength[/gold].",
+  "STS2_AYAKA_CARD_FROSTWIND_HOWL.title": "Frostwind Howl",
+  "STS2_AYAKA_CARD_FROSTWIND_HOWL.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw 2 cards."
 }

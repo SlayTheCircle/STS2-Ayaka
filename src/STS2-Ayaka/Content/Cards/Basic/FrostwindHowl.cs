@@ -10,34 +10,35 @@ using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
-using AyakaMod.Content.Powers;
 
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 示例昂扬(罕见能力):本场战斗中,你造成的伤害 +2。升级:数值 3。
-/// 能力卡接线样例:PowerVar 声明数值,loc 用 {AyakaVigorPower:diff()} 引用(类名,不经前缀)。
+/// 霜风呼啸(初始技能):获得 4 点格挡,抽 2 张牌。升级格挡 6,抽牌数不变。
+/// 系族:[霜风](AyakaFamilies.FrostwindMembers)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
-public sealed class AyakaVigor : AyakaCardBase
+public sealed class FrostwindHowl : AyakaCardBase
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
-    {
-        new PowerVar<AyakaVigorPower>(2m),
-    };
+    private const int CardsDrawn = 2;
 
-    public AyakaVigor()
-        : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    public override bool GainsBlock => true;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new BlockVar(4m, ValueProp.Move) };
+
+    public FrostwindHowl()
+        : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
     {
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<AyakaVigorPower>(choiceContext, base.Owner.Creature, base.DynamicVars["AyakaVigorPower"].BaseValue, base.Owner.Creature, this);
+        await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
+        await CardPileCmd.Draw(choiceContext, CardsDrawn, base.Owner);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["AyakaVigorPower"].UpgradeValueBy(1m);
+        base.DynamicVars.Block.UpgradeValueBy(2m);
     }
 }

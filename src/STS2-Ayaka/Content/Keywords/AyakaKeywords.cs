@@ -13,7 +13,11 @@ namespace AyakaMod.Content.Keywords;
 /// </summary>
 public static class AyakaKeywords
 {
-    /// <summary>示例:本模板机制词(启用时在 ModEntry 注册并补双语文本)。public const string Example = "STS2_AYAKA_KEYWORD_EXAMPLE";</summary>
+    /// <summary>轻击:本回合打出的第奇数张牌触发的额外效果(裁定 K1/K2,2026-10-07)。</summary>
+    public const string LightHit = "STS2_AYAKA_KEYWORD_LIGHT_HIT";
+
+    /// <summary>重击:本回合打出的第偶数张牌触发的额外效果(裁定 K1/K2,2026-10-07)。</summary>
+    public const string HeavyHit = "STS2_AYAKA_KEYWORD_HEAVY_HIT";
 
     /// <summary>把已注册的关键词(若注册表可用)并入卡牌关键词集合。未注册时静默跳过,不抛错。</summary>
     public static void AddTo(HashSet<CardKeyword> set, params string[] ids)
@@ -25,6 +29,14 @@ public static class AyakaKeywords
                 set.Add(keyword);
             }
         }
+    }
+
+    /// <summary>按关键词 id 构建卡牌 CanonicalKeywords 集合(缓存字段 ??= 赋值一次)。</summary>
+    public static HashSet<CardKeyword> Build(params string[] ids)
+    {
+        HashSet<CardKeyword> set = new HashSet<CardKeyword>();
+        AddTo(set, ids);
+        return set;
     }
 
     /// <summary>

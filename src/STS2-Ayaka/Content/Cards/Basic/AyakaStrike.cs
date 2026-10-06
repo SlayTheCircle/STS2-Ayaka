@@ -6,21 +6,32 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
+using AyakaMod.Content.Keywords;
+using AyakaMod.Content.Mechanics;
 
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 打击(初始卡):造成 6 点伤害。与各角色初始打击仅立绘/特效/配色不同。
+/// 打击(初始卡):造成 6 点伤害。轻击:伤害降低 3 点,给予 1 层易伤。升级 9。
+/// 轻击数值不随升级变化(原案),故用常量不入 DynamicVar。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class AyakaStrike : AyakaCardBase
 {
+    private const decimal LightDamagePenalty = 3m;
+    private const int LightVulnerableStacks = 1;
+
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Strike };
+
+    private HashSet<CardKeyword>? _keywords;
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit);
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new DamageVar(6m, ValueProp.Move) };
 
@@ -32,9 +43,16 @@ public sealed class AyakaStrike : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
+        bool lightHit = AyakaParity.IsLightHit(cardPlay);
+        decimal damage = base.DynamicVars.Damage.BaseValue - (lightHit ? LightDamagePenalty : 0m);
+        await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
+        if (lightHit)
+        {
+            // 裁定 K3:先结算伤害,后施加易伤(原版痛击先例,易伤不影响本次伤害)。
+            await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, LightVulnerableStacks, base.Owner.Creature, this);
+        }
     }
 
     protected override void OnUpgrade()
