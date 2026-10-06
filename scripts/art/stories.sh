@@ -6,7 +6,8 @@ mkdir -p "$DST/timeline"
 DST_G="$MOD_ROOT/assets/global/images/timeline/epoch_portraits"
 mkdir -p "$DST_G"
 for n in 1 2 3 4; do
-    convert "$SRC/图片/世界线$n.png" "$DST_G/sts2_ayaka_epoch_$n.png"
+    # 母版 648×365,槽位 1672×941(事件肖像同款缩放,宽高比一致无有效裁切)。
+    convert "$SRC/图片/世界线$n.png" -resize 1672x941^ -gravity center -extent 1672x941 "$DST_G/sts2_ayaka_epoch_$n.png"
 done
 for n in 1 2 3 4; do
     convert "$DST_G/sts2_ayaka_epoch_$n.png" -resize 272x174^ -gravity center -extent 272x174 \
