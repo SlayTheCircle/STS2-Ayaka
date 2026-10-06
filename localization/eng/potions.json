@@ -1,2 +1,8 @@
 {
+  "STS2_AYAKA_POTION_MAINTENANCE_OIL.title": "Maintenance Oil",
+  "STS2_AYAKA_POTION_MAINTENANCE_OIL.description": "When used, the next Light Hit or Heavy Hit effect triggers 3 times instead.",
+  "STS2_AYAKA_POTION_CLEAR_TEA.title": "Clear Tea",
+  "STS2_AYAKA_POTION_CLEAR_TEA.description": "When used, heal {Heal:diff()} HP and gain {RegenPower:diff()} [gold]Regen[/gold].",
+  "STS2_AYAKA_POTION_FONTAINE_INCENSE.title": "Fontaine Incense",
+  "STS2_AYAKA_POTION_FONTAINE_INCENSE.description": "When used, remove your [gold]Frail[/gold], [gold]Vulnerable[/gold] and [gold]Weak[/gold], and heal 3 HP."
 }

@@ -1,5 +1,17 @@
 {
   "STS2_AYAKA_RELIC_HERON_HAIRPIN.title": "Heron Hairpin",
   "STS2_AYAKA_RELIC_HERON_HAIRPIN.description": "The first time you gain Block each turn, gain 1 Strength this turn. The first time one of your Attack cards hits an enemy each turn, gain 1 Dexterity this turn.",
-  "STS2_AYAKA_RELIC_HERON_HAIRPIN.flavor": "A heron feather ornament, the dignity of the Yashiro Commission."
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.flavor": "A heron feather ornament, the dignity of the Yashiro Commission.",
+  "STS2_AYAKA_RELIC_HERON_FAN.title": "Heron Fan",
+  "STS2_AYAKA_RELIC_HERON_FAN.description": "The first time you gain Block each turn, gain 3 Strength this turn; the first time one of your Attack cards hits an enemy each turn, gain 3 Dexterity this turn.",
+  "STS2_AYAKA_RELIC_HERON_FAN.flavor": "The heron spreads its wings, and the blizzard bows.",
+  "STS2_AYAKA_RELIC_KAMISATO_SWORD_MANUAL.title": "Kamisato Sword Manual",
+  "STS2_AYAKA_RELIC_KAMISATO_SWORD_MANUAL.description": "Whenever you play a starting card, draw 1 card.",
+  "STS2_AYAKA_RELIC_KAMISATO_SWORD_MANUAL.flavor": "— mastery of the Kamisato Art, all forms passed down.",
+  "STS2_AYAKA_RELIC_WEATHERED_GOBAN.title": "Weathered Goban",
+  "STS2_AYAKA_RELIC_WEATHERED_GOBAN.description": "Whenever you draw a card during your turn, heal 1 HP.",
+  "STS2_AYAKA_RELIC_WEATHERED_GOBAN.flavor": "— \"Check.\"",
+  "STS2_AYAKA_RELIC_FESTIVAL_MASK.title": "Mask of That Festival Day",
+  "STS2_AYAKA_RELIC_FESTIVAL_MASK.description": "Upon pickup: gain 1 rare card reward, 1 random potion, and upgrade 1 card in your deck.",
+  "STS2_AYAKA_RELIC_FESTIVAL_MASK.flavor": "— Will she still remember the night of the festival they attended together?"
 }
