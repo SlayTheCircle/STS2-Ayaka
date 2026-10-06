@@ -13,10 +13,14 @@ namespace AyakaMod.Content.Keywords;
 /// </summary>
 public static class AyakaKeywords
 {
-    /// <summary>轻击:本回合打出的第奇数张牌触发的额外效果(裁定 K1/K2,2026-10-07)。</summary>
+    /// <summary>轻击:本回合打出的第奇数张牌触发的额外效果(裁定 K1/K2,2026-10-07)。
+    /// 注册时传本地短名 LightHitStem,注册表自行拼出限定 ID(= LightHit,即 loc 键前缀);
+    /// 2026-10-07 验收事故:曾把全 ID 传给注册入口导致双重前缀,悬停文本找不到键。</summary>
+    public const string LightHitStem = "LIGHT_HIT";
     public const string LightHit = "STS2_AYAKA_KEYWORD_LIGHT_HIT";
 
     /// <summary>重击:本回合打出的第偶数张牌触发的额外效果(裁定 K1/K2,2026-10-07)。</summary>
+    public const string HeavyHitStem = "HEAVY_HIT";
     public const string HeavyHit = "STS2_AYAKA_KEYWORD_HEAVY_HIT";
 
     /// <summary>把已注册的关键词(若注册表可用)并入卡牌关键词集合。未注册时静默跳过,不抛错。</summary>

@@ -65,6 +65,24 @@
         272,
         174
       ]
+    },
+    "res://images/events/sts2_ayaka_event_diligent_steps.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://images/events/sts2_ayaka_event_rushing_river.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://images/events/sts2_ayaka_event_beggers_alms.png": {
+      "size": [
+        1672,
+        941
+      ]
     }
   },
   "files": []

@@ -23,9 +23,10 @@ public static class ModEntry
 
         // 机制关键词注册(文本在 localization/{lang}/card_keywords.json;常量见 Content/Keywords/AyakaKeywords.cs):
         //   轻击/重击 = 本回合第奇/偶数张打出的额外效果(裁定 K1/K2)。
+        // 注册入口吃「本地短名」,限定 ID(STS2_AYAKA_KEYWORD_*)由注册表拼接——传全 ID 会双前缀。
         var keywords = ModKeywordRegistry.For(ModId);
-        keywords.RegisterCardKeywordOwnedByLocNamespace(Content.Keywords.AyakaKeywords.LightHit);
-        keywords.RegisterCardKeywordOwnedByLocNamespace(Content.Keywords.AyakaKeywords.HeavyHit);
+        keywords.RegisterCardKeywordOwnedByLocNamespace(Content.Keywords.AyakaKeywords.LightHitStem);
+        keywords.RegisterCardKeywordOwnedByLocNamespace(Content.Keywords.AyakaKeywords.HeavyHitStem);
 
         Content.Characters.AyakaCharacterAssets.Register();
 

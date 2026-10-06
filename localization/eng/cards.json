@@ -150,7 +150,7 @@
   "STS2_AYAKA_CARD_CAUTIOUS_DECISION.title": "Cautious Decision",
   "STS2_AYAKA_CARD_CAUTIOUS_DECISION.description": "Deal {Damage:diff()} damage.\nLight Hit: The next {LightCards:diff()} cards you draw gain Exhaust and Ethereal.\nHeavy Hit: Heal {Heal:diff()} HP.",
   "STS2_AYAKA_CARD_HERON_WISH.title": "Heron's Wish",
-  "STS2_AYAKA_CARD_HERON_WISH.description": "Lose {-StrengthPower:diff()} [gold]Strength[/gold]. Gain {IntangiblePower:diff()} [gold]Intangible[/gold].",
+  "STS2_AYAKA_CARD_HERON_WISH.description": "Lose {StrengthLost:diff()} [gold]Strength[/gold]. Gain {IntangiblePower:diff()} [gold]Intangible[/gold].",
   "STS2_AYAKA_CARD_BINGHUA_BURST.title": "Frostbloom Burst",
   "STS2_AYAKA_CARD_BINGHUA_BURST.description": "Light Hit: Apply {WeakPower:diff()} [gold]Weak[/gold] and {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nHeavy Hit: Deal {Damage:diff()} damage {HeavyHits:diff()} times.",
   "STS2_AYAKA_CARD_LEISURE_TIME.title": "Leisure Time",

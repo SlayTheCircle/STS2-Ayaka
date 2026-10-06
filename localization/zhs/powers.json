@@ -87,8 +87,8 @@
   "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.description": "你下个回合不能获得格挡。",
   "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.smartDescription": "你下个回合不能获得格挡。",
   "STS2_AYAKA_POWER_CAUTIOUS_DECISION_POWER.title": "谨慎决策",
-  "STS2_AYAKA_POWER_CAUTIOUS_DECISION_POWER.description": "接下来抽到的{Amount}张牌获得[消耗]与[虚无]。",
-  "STS2_AYAKA_POWER_CAUTIOUS_DECISION_POWER.smartDescription": "接下来抽到的[blue]{Amount}[/blue]张牌获得[消耗]与[虚无]。",
+  "STS2_AYAKA_POWER_CAUTIOUS_DECISION_POWER.description": "接下来抽到的{Amount}张牌获得消耗与虚无。",
+  "STS2_AYAKA_POWER_CAUTIOUS_DECISION_POWER.smartDescription": "接下来抽到的[blue]{Amount}[/blue]张牌获得消耗与虚无。",
   "STS2_AYAKA_POWER_SWORD_FLURRY_POWER.title": "刀剑乱舞",
   "STS2_AYAKA_POWER_SWORD_FLURRY_POWER.description": "你的[gold]打击[/gold]额外造成{Amount}点伤害。",
   "STS2_AYAKA_POWER_SWORD_FLURRY_POWER.smartDescription": "你的[gold]打击[/gold]额外造成[blue]{Amount}[/blue]点伤害。",
@@ -105,6 +105,6 @@
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.description": "下个回合开始时，获得1点能量。",
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.smartDescription": "下个回合开始时，获得[blue]1[/blue]点能量。",
   "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.title": "体恤民生",
-  "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.description": "你的[gold]打击[/gold]获得[虚无]，但会额外造成1次伤害。",
-  "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.smartDescription": "你的[gold]打击[/gold]获得[虚无]，但会额外造成[blue]1[/blue]次伤害。"
+  "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.description": "你的[gold]打击[/gold]获得虚无，但会额外造成1次伤害。",
+  "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.smartDescription": "你的[gold]打击[/gold]获得虚无，但会额外造成[blue]1[/blue]次伤害。"
 }
