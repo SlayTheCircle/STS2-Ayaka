@@ -1,5 +1,5 @@
 {
-  "STS2_AYAKA_RELIC_AYAKA_LOCKET.title": "Ayaka Locket",
-  "STS2_AYAKA_RELIC_AYAKA_LOCKET.description": "Structure demo: no combat effect yet. Replace with your design.",
-  "STS2_AYAKA_RELIC_AYAKA_LOCKET.flavor": "A plain little locket, waiting for a story."
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.title": "Heron Hairpin",
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.description": "The first time you gain Block each turn, gain 1 Strength this turn. The first time one of your Attack cards hits an enemy each turn, gain 1 Dexterity this turn.",
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.flavor": "A heron feather ornament, the dignity of the Yashiro Commission."
 }

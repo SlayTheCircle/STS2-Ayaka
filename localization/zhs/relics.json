@@ -1,5 +1,5 @@
 {
-  "STS2_AYAKA_RELIC_AYAKA_LOCKET.title": "示例坠饰",
-  "STS2_AYAKA_RELIC_AYAKA_LOCKET.description": "结构演示件：暂无战斗效果。衍生仓在此替换为实际设计。",
-  "STS2_AYAKA_RELIC_AYAKA_LOCKET.flavor": "一枚朴素的小坠饰，等待着被赋予故事。"
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.title": "白鹭发簪",
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.description": "每回合你第一次获得格挡时，在本回合内获得1点力量；每回合你的攻击牌第一次命中敌人时，在本回合内获得1点敏捷。",
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.flavor": "白鹭的羽饰，社奉行的体面。"
 }

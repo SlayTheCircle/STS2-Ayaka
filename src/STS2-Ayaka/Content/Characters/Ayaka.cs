@@ -53,7 +53,7 @@ public sealed class Ayaka : CharacterModel
         ModelDb.Card<FrostwindHowl>(),
     };
 
-    public override IReadOnlyList<RelicModel> StartingRelics => new RelicModel[] { ModelDb.Relic<AyakaLocket>() };
+    public override IReadOnlyList<RelicModel> StartingRelics => new RelicModel[] { ModelDb.Relic<Relics.HeronHairpin>() };
 
     public override float AttackAnimDelay => 0.15f;
 

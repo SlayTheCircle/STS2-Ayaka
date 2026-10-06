@@ -10,10 +10,14 @@ from delivery import hashes
 
 
 def closed(detector: str):
-    result = subprocess.run([detector], capture_output=True, text=True, timeout=30)
-    if result.returncode or not result.stdout.strip() or re.search(r'error:', result.stdout, re.I):
+    # tasklist.exe 在中文 Windows 输出 OEM 代码页(GBK),text=True 按 UTF-8 解码会抛
+    # UnicodeDecodeError。检测只做 ASCII 正则(spire|sts2|error:),errors='replace'
+    # 不影响匹配且对任意代码页稳健(2026-10-06 部署实证;模板回流候补)。
+    result = subprocess.run([detector], capture_output=True, timeout=30)
+    stdout = result.stdout.decode('utf-8', errors='replace')
+    if result.returncode or not stdout.strip() or re.search(r'error:', stdout, re.I):
         raise ValueError('Process detection failed; deployment stopped')
-    if re.search(r'spire|sts2', result.stdout, re.I):
+    if re.search(r'spire|sts2', stdout, re.I):
         raise ValueError('Game is running; close it before deploying')
 
 
