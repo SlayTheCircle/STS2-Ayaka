@@ -64,5 +64,11 @@
   "STS2_AYAKA_POWER_DENSE_FOOTWORK_POWER.smartDescription": "你每在你的回合内抽到[blue]1[/blue]张牌，就对所有敌人造成[blue]{Amount}[/blue]点伤害。",
   "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.title": "剑意凛然",
   "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.description": "你的[gold]打击[/gold]获得效果：重击：伤害+{Amount}。",
-  "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.smartDescription": "你的[gold]打击[/gold]获得效果：重击：伤害+[blue]{Amount}[/blue]。"
+  "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.smartDescription": "你的[gold]打击[/gold]获得效果：重击：伤害+[blue]{Amount}[/blue]。",
+  "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.title": "霜风雪舞",
+  "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.description": "当你打出[gold]霜风[/gold]牌时，抽1张牌。",
+  "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.smartDescription": "当你打出[gold]霜风[/gold]牌时，抽[blue]1[/blue]张牌。",
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.title": "冰华护体",
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.description": "本回合你打出[gold]冰华[/gold]时，获得{Amount}点力量。",
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.smartDescription": "本回合你打出[gold]冰华[/gold]时，获得[blue]{Amount}[/blue]点力量。"
 }

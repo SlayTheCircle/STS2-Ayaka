@@ -96,5 +96,17 @@
   "STS2_AYAKA_CARD_DENSE_FOOTWORK.title": "Dense Footwork",
   "STS2_AYAKA_CARD_DENSE_FOOTWORK.description": "Whenever you draw a card during your turn, deal {DenseFootworkPower:diff()} damage to ALL enemies.",
   "STS2_AYAKA_CARD_BLADE_RESOLVE.title": "Blade Resolve",
-  "STS2_AYAKA_CARD_BLADE_RESOLVE.description": "Your [gold]Strikes[/gold] gain:\nHeavy Hit: Deal +{BladeResolvePower:diff()} damage."
+  "STS2_AYAKA_CARD_BLADE_RESOLVE.description": "Your [gold]Strikes[/gold] gain:\nHeavy Hit: Deal +{BladeResolvePower:diff()} damage.",
+  "STS2_AYAKA_CARD_IAI_DRAW.title": "Iai Draw",
+  "STS2_AYAKA_CARD_IAI_DRAW.description": "Deal {Damage:diff()} damage. Return up to 3 [gold]Strikes[/gold] from your discard pile to your hand.\nHeavy Hit: You may also recover 1 [gold]Defend[/gold] from your discard pile.",
+  "STS2_AYAKA_CARD_BINGHUA_FLURRY.title": "Frostbloom Flurry",
+  "STS2_AYAKA_CARD_BINGHUA_FLURRY.description": "Draw {Cards:diff()} cards, then discard all drawn cards that don't cost 1.\nLight Hit: Draw 2 fewer cards, but restore 1 Energy after playing.",
+  "STS2_AYAKA_CARD_FROSTWIND_DANCE.title": "Frostwind Dance",
+  "STS2_AYAKA_CARD_FROSTWIND_DANCE.description": "Add {Cards:diff()} [gold]Frostwind Howls[/gold] to your hand. When you play a [gold]Frostwind[/gold] card, draw 1 card.",
+  "STS2_AYAKA_CARD_BINGHUA_GUARD.title": "Frostbloom Guard",
+  "STS2_AYAKA_CARD_BINGHUA_GUARD.description": "Place 1 [gold]Frostbloom[/gold] into your draw pile. This turn, when you play a [gold]Frostbloom[/gold] card, gain {BinghuaGuardPower:diff()} Strength.",
+  "STS2_AYAKA_CARD_TEST_THE_EDGE.title": "Test the Edge",
+  "STS2_AYAKA_CARD_TEST_THE_EDGE.description": "Discard up to {Cards:diff()} cards, then gain that much [gold]Strength[/gold].",
+  "STS2_AYAKA_CARD_HERON_COMPASSION.title": "Heron's Compassion",
+  "STS2_AYAKA_CARD_HERON_COMPASSION.description": "Exhaust up to {Cards:diff()} cards each from your draw pile and discard pile. For every 2 cards Exhausted in total, draw 1 card."
 }

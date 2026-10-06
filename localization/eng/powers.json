@@ -64,5 +64,11 @@
   "STS2_AYAKA_POWER_DENSE_FOOTWORK_POWER.smartDescription": "Whenever you draw a card during your turn, deal [blue]{Amount}[/blue] damage to ALL enemies.",
   "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.title": "Blade Resolve",
   "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.description": "Your Strikes gain: Heavy Hit: Deal +{Amount} damage.",
-  "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.smartDescription": "Your Strikes gain: Heavy Hit: Deal +[blue]{Amount}[/blue] damage."
+  "STS2_AYAKA_POWER_BLADE_RESOLVE_POWER.smartDescription": "Your Strikes gain: Heavy Hit: Deal +[blue]{Amount}[/blue] damage.",
+  "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.title": "Frostwind Dance",
+  "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.description": "When you play a [gold]Frostwind[/gold] card, draw 1 card.",
+  "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.smartDescription": "When you play a [gold]Frostwind[/gold] card, draw [blue]1[/blue] card.",
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.title": "Frostbloom Guard",
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.description": "This turn, when you play a [gold]Frostbloom[/gold] card, gain {Amount} Strength.",
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.smartDescription": "This turn, when you play a [gold]Frostbloom[/gold] card, gain [blue]{Amount}[/blue] Strength."
 }
