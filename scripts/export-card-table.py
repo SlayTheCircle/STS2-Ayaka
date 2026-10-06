@@ -15,9 +15,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOC_PREFIX = modmeta.loc_prefix(Path(ROOT))
 OUT = os.path.join(ROOT, 'docs', 'design', 'cards.md')
 
-TYPE_LABEL = {'Attack': '攻击', 'Skill': '技能', 'Power': '能力'}
-RARITY_LABEL = {'Basic': '初始', 'Common': '普通', 'Uncommon': '罕见', 'Rare': '稀有', 'Ancient': '先古', 'Token': '衍生'}
-RARITY_ORDER = {r: i for i, r in enumerate(['Basic', 'Common', 'Uncommon', 'Rare', 'Ancient', 'Token'])}
+TYPE_LABEL = {'Attack': '攻击', 'Skill': '技能', 'Power': '能力', 'Status': '状态'}
+RARITY_LABEL = {'Basic': '初始', 'Common': '普通', 'Uncommon': '罕见', 'Rare': '稀有', 'Ancient': '先古', 'Token': '衍生', 'Status': '生成'}
+RARITY_ORDER = {r: i for i, r in enumerate(['Basic', 'Common', 'Uncommon', 'Rare', 'Ancient', 'Token', 'Status'])}
 SECTION_ORDER = [('Basic', '初始卡'), ('Attacks', '攻击'), ('Skills', '技能'), ('Powers', '能力'), ('Ancient', '先古强化'), ('Tokens', '衍生')]
 
 # 本地化:<LOC_PREFIX>CARD_<类名大写下划线>.title/.description
@@ -35,8 +35,9 @@ for model in index.family('card'):
         cost, ctype, rarity = card_fields(index.lineage(model))
     except ValueError as error:
         sys.exit(f'错误: {error}')
-    section = {'Basic': 'Basic', 'Ancient': 'Ancient', 'Token': 'Tokens'}.get(
-        rarity, {'Attack': 'Attacks', 'Skill': 'Skills', 'Power': 'Powers'}[ctype])
+    # 注意不能用 .get(rarity, {..}[ctype]):default 实参是急切求值的,Status 类型会在命中前就炸。
+    section = {'Basic': 'Basic', 'Ancient': 'Ancient', 'Token': 'Tokens', 'Status': 'Tokens'}.get(rarity) \
+        or {'Attack': 'Attacks', 'Skill': 'Skills', 'Power': 'Powers'}.get(ctype, 'Tokens')
     title = loc.get(loc_key(cls, 'title'))
     desc = loc.get(loc_key(cls, 'description'))
     if not title or not desc:

@@ -27,6 +27,9 @@ public static class AyakaFamilies
     private static readonly HashSet<Type> FrostwindMembers = new HashSet<Type>
     {
         typeof(Cards.FrostwindHowl),
+        typeof(Cards.FrostwindTorrent),
+        typeof(Cards.FrostwindReturn),
+        typeof(Cards.FrostwindEdge),
     };
 
     public static bool IsBinghua(CardModel card) => BinghuaMembers.Contains(card.GetType());

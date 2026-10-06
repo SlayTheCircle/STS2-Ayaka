@@ -19,5 +19,17 @@
   "STS2_AYAKA_POWER_MUTUAL_BENEFIT_POWER.smartDescription": "The next card you play triggers both its Light Hit and Heavy Hit effects (Light first).",
   "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.title": "Maintenance Oil",
   "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.description": "The next Light Hit or Heavy Hit effect triggers 3 times instead.",
-  "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.smartDescription": "The next Light Hit or Heavy Hit effect triggers [blue]3[/blue] times instead."
+  "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.smartDescription": "The next Light Hit or Heavy Hit effect triggers [blue]3[/blue] times instead.",
+  "STS2_AYAKA_POWER_FROSTWIND_EDGE_POWER.title": "Frostwind Edge",
+  "STS2_AYAKA_POWER_FROSTWIND_EDGE_POWER.description": "[gold]Frostveil Gate[/gold] deals +{Amount} damage.",
+  "STS2_AYAKA_POWER_FROSTWIND_EDGE_POWER.smartDescription": "[gold]Frostveil Gate[/gold] deals +[blue]{Amount}[/blue] damage.",
+  "STS2_AYAKA_POWER_SNOWCREST_ICE_POWER.title": "Snowcrest Ice",
+  "STS2_AYAKA_POWER_SNOWCREST_ICE_POWER.description": "At the end of your turn, if you have at least 4 [gold]Frostveil Gates[/gold] in hand, deal {Amount} damage to ALL enemies.",
+  "STS2_AYAKA_POWER_SNOWCREST_ICE_POWER.smartDescription": "At the end of your turn, if you have at least [blue]4[/blue] [gold]Frostveil Gates[/gold] in hand, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+  "STS2_AYAKA_POWER_FROZEN_MILES_POWER.title": "Frozen Miles",
+  "STS2_AYAKA_POWER_FROZEN_MILES_POWER.description": "At the start of your turn, Exhaust 1 card in your hand, then add 1 [gold]Frostveil Gate[/gold] to your hand.",
+  "STS2_AYAKA_POWER_FROZEN_MILES_POWER.smartDescription": "At the start of your turn, Exhaust 1 card in your hand, then add 1 [gold]Frostveil Gate[/gold] to your hand.",
+  "STS2_AYAKA_POWER_FROSTVOW_POWER.title": "Frostvow",
+  "STS2_AYAKA_POWER_FROSTVOW_POWER.description": "Whenever you generate or Exhaust a Status card, apply 1 Vulnerable to a random enemy.",
+  "STS2_AYAKA_POWER_FROSTVOW_POWER.smartDescription": "Whenever you generate or Exhaust a Status card, apply [blue]1[/blue] Vulnerable to a random enemy."
 }

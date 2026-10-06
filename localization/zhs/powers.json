@@ -19,5 +19,17 @@
   "STS2_AYAKA_POWER_MUTUAL_BENEFIT_POWER.smartDescription": "下一张打出的牌会触发其轻击效果与重击效果（先轻后重）。",
   "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.title": "保养油膏",
   "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.description": "下一次触发的轻击或重击效果改为触发3次。",
-  "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.smartDescription": "下一次触发的轻击或重击效果改为触发[blue]3[/blue]次。"
+  "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.smartDescription": "下一次触发的轻击或重击效果改为触发[blue]3[/blue]次。",
+  "STS2_AYAKA_POWER_FROSTWIND_EDGE_POWER.title": "霜风锐势",
+  "STS2_AYAKA_POWER_FROSTWIND_EDGE_POWER.description": "[gold]霜见雪关扉[/gold]造成的伤害+{Amount}。",
+  "STS2_AYAKA_POWER_FROSTWIND_EDGE_POWER.smartDescription": "[gold]霜见雪关扉[/gold]造成的伤害+[blue]{Amount}[/blue]。",
+  "STS2_AYAKA_POWER_SNOWCREST_ICE_POWER.title": "覆雪成冰",
+  "STS2_AYAKA_POWER_SNOWCREST_ICE_POWER.description": "回合结束时，若你的手中至少有4张[gold]霜见雪关扉[/gold]，对所有敌人造成{Amount}点伤害。",
+  "STS2_AYAKA_POWER_SNOWCREST_ICE_POWER.smartDescription": "回合结束时，若手中至少有[blue]4[/blue]张[gold]霜见雪关扉[/gold]，对所有敌人造成[blue]{Amount}[/blue]点伤害。",
+  "STS2_AYAKA_POWER_FROZEN_MILES_POWER.title": "冰封千里",
+  "STS2_AYAKA_POWER_FROZEN_MILES_POWER.description": "回合开始时，选择1张手牌消耗，然后将1张[gold]霜见雪关扉[/gold]加入你的手牌。",
+  "STS2_AYAKA_POWER_FROZEN_MILES_POWER.smartDescription": "回合开始时，选择1张手牌消耗，然后将1张[gold]霜见雪关扉[/gold]加入你的手牌。",
+  "STS2_AYAKA_POWER_FROSTVOW_POWER.title": "霜雪誓约",
+  "STS2_AYAKA_POWER_FROSTVOW_POWER.description": "每当你生成或消耗状态牌，都给予随机敌人1层易伤。",
+  "STS2_AYAKA_POWER_FROSTVOW_POWER.smartDescription": "每当你生成或消耗状态牌，都给予随机敌人[blue]1[/blue]层易伤。"
 }
