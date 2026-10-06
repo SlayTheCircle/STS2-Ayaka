@@ -18,6 +18,6 @@ public sealed class FrostwindEdgePower : AyakaPowerBase
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    protected override decimal ModifyDamageAdditiveCore(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card)
+    protected override decimal ModifyDamageAdditiveCore(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card, CardPlay? cardPlay)
         => card is Cards.FrostveilGate ? base.Amount : 0m;
 }
