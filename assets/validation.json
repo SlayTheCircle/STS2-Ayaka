@@ -1,4 +1,71 @@
 {
-  "textures": {},
+  "textures": {
+    "res://STS2-Ayaka/images/events/DiligentSteps.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://STS2-Ayaka/images/events/RushingRiver.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://STS2-Ayaka/images/events/BeggersAlms.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://images/timeline/epoch_portraits/sts2_ayaka_epoch_1.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://STS2-Ayaka/images/timeline/sts2_ayaka_epoch_1_thumb.png": {
+      "size": [
+        272,
+        174
+      ]
+    },
+    "res://images/timeline/epoch_portraits/sts2_ayaka_epoch_2.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://STS2-Ayaka/images/timeline/sts2_ayaka_epoch_2_thumb.png": {
+      "size": [
+        272,
+        174
+      ]
+    },
+    "res://images/timeline/epoch_portraits/sts2_ayaka_epoch_3.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://STS2-Ayaka/images/timeline/sts2_ayaka_epoch_3_thumb.png": {
+      "size": [
+        272,
+        174
+      ]
+    },
+    "res://images/timeline/epoch_portraits/sts2_ayaka_epoch_4.png": {
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "res://STS2-Ayaka/images/timeline/sts2_ayaka_epoch_4_thumb.png": {
+      "size": [
+        272,
+        174
+      ]
+    }
+  },
   "files": []
 }

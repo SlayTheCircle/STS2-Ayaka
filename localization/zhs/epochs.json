@@ -1,1 +1,17 @@
-{}
+{
+  "STORY_AYAKA": "神里绫华",
+  "STS2_AYAKA_EPOCH_1.title": "高塔的传说",
+  "STS2_AYAKA_EPOCH_1.description": "高塔开放的消息随着南十字船队的停泊传到了稻妻。\n\n社奉行的白鹭公主神里绫华很快从兄长的口中得知了这个消息。\n\n比起道听途说的传闻，她更想亲自动身，去这传闻中的高塔亲自考察一番。\n\n在取得兄长的同意后，她简单打点了行装，乘船来到了尖塔。",
+  "STS2_AYAKA_EPOCH_1.unlockInfo": "使用神里绫华完成一次攀登。",
+  "STS2_AYAKA_EPOCH_1.unlockText": "解锁：神里绫华成为一名可玩角色。",
+  "STS2_AYAKA_EPOCH_1.unlock": "神里绫华来到了尖塔。",
+  "STS2_AYAKA_EPOCH_2.title": "荒疫的传播",
+  "STS2_AYAKA_EPOCH_2.description": "高塔虽然已经基本稳定了下来，但可怕的荒疫仍在尖塔中肆虐。\n\n绫华起初并不知道该如何应对这致死的疫病，甚至一度被荒疫所侵扰。\n\n不过高塔中似乎居住着许多拥有悠久历史的神奇人物。\n\n塔底的涅奥说，他们是先古之民，是高塔存在以前就存在的生物。\n\n那是一个什么样的时代呢？",
+  "STS2_AYAKA_EPOCH_2.unlockInfo": "使用神里绫华通关一次。",
+  "STS2_AYAKA_EPOCH_3.title": "无尽的秘宝",
+  "STS2_AYAKA_EPOCH_3.description": "尽管尖塔中的危险无处不在，但在涅奥的帮助下，绫华总是能发现许多有趣的宝物。\n\n她写了一封信寄回稻妻，信中提及近况，先古之民的传说，以及各种各样的遗物。\n\n她从各种琳琅满目的宝物中挑选了一件寄回稻妻。那是一朵小小的，纸折的花朵。",
+  "STS2_AYAKA_EPOCH_3.unlockInfo": "使用神里绫华累计击败 3 个首领。",
+  "STS2_AYAKA_EPOCH_4.title": "尽头的疑问",
+  "STS2_AYAKA_EPOCH_4.description": "绫华终于见到了建筑师，在高塔的最高处等候的男人。\n\n然而男人的态度并不友善，比起先古之民们的帮助，男人的冷漠让绫华心生不解。\n\n既然是高塔的主人，那么为什么却对这些爬塔的来客无动于衷？",
+  "STS2_AYAKA_EPOCH_4.unlockInfo": "使用神里绫华通关进阶 1。"
+}

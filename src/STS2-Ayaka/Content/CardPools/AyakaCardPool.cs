@@ -1,5 +1,9 @@
+using System.Linq;
 using Godot;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Unlocks;
 using STS2RitsuLib.Scaffolding.Content;
+using AyakaMod.Content.Timeline;
 
 namespace AyakaMod.Content.CardPools;
 
@@ -24,4 +28,17 @@ public sealed class AyakaCardPool : TypeListCardPoolModel
     public override Color EnergyOutlineColor => new Color("8A6210");
 
     public override bool IsColorless => false;
+
+    // 世界线门控:第二章·荒疫的传播揭示前,章内 3 卡(落雪成灰/白鹭之舞/雪漫山门)不进奖励/商店池。
+    protected override System.Collections.Generic.IEnumerable<CardModel> FilterThroughEpochs(
+        UnlockState unlockState,
+        System.Collections.Generic.IEnumerable<CardModel> cards)
+    {
+        var list = cards.ToList();
+        if (!unlockState.IsEpochRevealed<Ayaka2Epoch>())
+        {
+            list.RemoveAll(c => Ayaka2Epoch.CardUnlockTypes.Any(t => ModelDb.GetId(t) == c.Id));
+        }
+        return list;
+    }
 }

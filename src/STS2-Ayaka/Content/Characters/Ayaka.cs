@@ -11,15 +11,20 @@ using AyakaMod.Content.Cards;
 using AyakaMod.Content.PotionPools;
 using AyakaMod.Content.RelicPools;
 using AyakaMod.Content.Relics;
+using AyakaMod.Content.Timeline;
 
 namespace AyakaMod.Content.Characters;
 
 /// <summary>
 /// 神里绫华:初始卡组 打击×4/防御×4/冰华烂漫/霜风呼啸,生命 80(原案)。
 /// 资产档案由 AyakaCharacterAssets 显式借用铁甲,见 ModEntry 的接线(美术批次落地后逐槽替换)。
-/// 世界线等深层模块为可选代码(见 docs/dev/worldline.md)。
+/// 世界线四章见 Content/Timeline(揭示条件挂本类特性)。
 /// </summary>
 [RegisterCharacter]
+[UnlockEpochAfterRunAs(typeof(Ayaka1Epoch))]        // 第一章·高塔的传说:完成一局绫华
+[UnlockEpochAfterWinAs(typeof(Ayaka2Epoch))]        // 第二章·荒疫的传播:首次通关
+[UnlockEpochAfterBossVictories(typeof(Ayaka3Epoch), 3)] // 第三章·无尽的秘宝:累计击败 3 首领
+[UnlockEpochAfterAscensionOneWin(typeof(Ayaka4Epoch))]  // 第四章·尽头的疑问:进阶 1 通关
 public sealed class Ayaka : CharacterModel
 {
     public override Color NameColor => new Color("E8B23AFF");

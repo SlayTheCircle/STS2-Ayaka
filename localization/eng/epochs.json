@@ -1,1 +1,17 @@
-{}
+{
+  "STORY_AYAKA": "Kamisato Ayaka",
+  "STS2_AYAKA_EPOCH_1.title": "Legend of the Tower",
+  "STS2_AYAKA_EPOCH_1.description": "News of the opening Spire reached Inazuma with the mooring of the Crux Fleet.\n\nKamisato Ayaka, the Shirasagi Himegimi of the Yashiro Commission, soon heard of it from her brother.\n\nRather than rely on hearsay, she wished to see this legendary tower for herself.\n\nWith her brother's blessing, she packed lightly and sailed for the Spire.",
+  "STS2_AYAKA_EPOCH_1.unlockInfo": "Complete a run as Kamisato Ayaka.",
+  "STS2_AYAKA_EPOCH_1.unlockText": "Unlock: Kamisato Ayaka becomes a playable character.",
+  "STS2_AYAKA_EPOCH_1.unlock": "Ayaka arrives at the Spire.",
+  "STS2_AYAKA_EPOCH_2.title": "The Withering's Spread",
+  "STS2_AYAKA_EPOCH_2.description": "Though the tower has mostly stabilized, the terrifying Withering still runs rampant within.\n\nAt first Ayaka knew not how to counter the deadly blight, and was even afflicted by it herself.\n\nYet the tower seems to house many beings of long and wondrous history.\n\nNeo at its base says they are the Ancients, creatures that existed before the tower itself.\n\nWhat kind of era was that, she wonders?",
+  "STS2_AYAKA_EPOCH_2.unlockInfo": "Win a run as Kamisato Ayaka.",
+  "STS2_AYAKA_EPOCH_3.title": "Endless Treasures",
+  "STS2_AYAKA_EPOCH_3.description": "Though danger lurks everywhere in the Spire, with Neo's help Ayaka always finds remarkable treasures.\n\nShe wrote a letter home to Inazuma, telling of her days, the legends of the Ancients, and relics of every kind.\n\nFrom the dazzling array of treasures she chose one to send home. A small flower, folded from paper.",
+  "STS2_AYAKA_EPOCH_3.unlockInfo": "Defeat 3 bosses as Kamisato Ayaka.",
+  "STS2_AYAKA_EPOCH_4.title": "Questions at the End",
+  "STS2_AYAKA_EPOCH_4.description": "Ayaka finally meets the Architect, the man waiting at the tower's very top.\n\nBut the man is hardly welcoming. Compared with the Ancients' kindness, his coldness leaves her puzzled.\n\nIf he is the master of this tower, why does he remain indifferent to the climbers who visit it?",
+  "STS2_AYAKA_EPOCH_4.unlockInfo": "Win an Ascension 1 run as Kamisato Ayaka."
+}
