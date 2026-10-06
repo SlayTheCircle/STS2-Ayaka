@@ -108,5 +108,19 @@
   "STS2_AYAKA_CARD_TEST_THE_EDGE.title": "一试锋芒",
   "STS2_AYAKA_CARD_TEST_THE_EDGE.description": "丢弃最多{Cards:diff()}张牌，然后获得等额的[gold]力量[/gold]。",
   "STS2_AYAKA_CARD_HERON_COMPASSION.title": "白鹭垂怜",
-  "STS2_AYAKA_CARD_HERON_COMPASSION.description": "从你的抽牌堆与弃牌堆各选择至多{Cards:diff()}张牌消耗。每总计消耗2张，就抽1张牌。"
+  "STS2_AYAKA_CARD_HERON_COMPASSION.description": "从你的抽牌堆与弃牌堆各选择至多{Cards:diff()}张牌消耗。每总计消耗2张，就抽1张牌。",
+  "STS2_AYAKA_CARD_FROZEN_EXPANSE.title": "寒天雪地",
+  "STS2_AYAKA_CARD_FROZEN_EXPANSE.description": "对所有敌人造成{Damage:diff()}点伤害X次。\n重击：攻击次数+2。",
+  "STS2_AYAKA_CARD_BLIZZARD_BLIND.title": "风雪蔽目",
+  "STS2_AYAKA_CARD_BLIZZARD_BLIND.description": "造成{Damage:diff()}点伤害X次。\n轻击：X的值+2，但造成伤害-2。\n重击：造成的伤害+5，但X的值-1。",
+  "STS2_AYAKA_CARD_TANGLE_SLASH.title": "绞剑迅击",
+  "STS2_AYAKA_CARD_TANGLE_SLASH.description": "造成{Damage:diff()}点伤害3次。在本回合内失去2点[gold]力量[/gold]。",
+  "STS2_AYAKA_CARD_LAST_STAND.title": "背水一战",
+  "STS2_AYAKA_CARD_LAST_STAND.description": "造成{Damage:diff()}点伤害。\n轻击：失去9点生命，然后消耗此卡。\n重击：此牌造成的伤害减半。",
+  "STS2_AYAKA_CARD_SHATTER_SHACKLES.title": "斩破枷锁",
+  "STS2_AYAKA_CARD_SHATTER_SHACKLES.description": "造成{CalculatedDamage:diff()}点伤害。目标每有1层[gold]易伤[/gold]，此卡的伤害+{ExtraDamage:diff()}。",
+  "STS2_AYAKA_CARD_TOTAL_OFFENSIVE.title": "全面进攻",
+  "STS2_AYAKA_CARD_TOTAL_OFFENSIVE.description": "轻击：你本回合每打出1张[gold]防御[/gold]，就造成{LightDamagePerDefend:diff()}点伤害1次。\n重击：你本回合每打出1张[gold]打击[/gold]，就造成{HeavyDamagePerStrike:diff()}点伤害1次。",
+  "STS2_AYAKA_CARD_FROSTGLINT_DRAW.title": "寒芒出鞘",
+  "STS2_AYAKA_CARD_FROSTGLINT_DRAW.description": "固有。保留。轻击：恢复{Energy:diff()}点能量。重击：抽{Cards:diff()}张牌。消耗。"
 }

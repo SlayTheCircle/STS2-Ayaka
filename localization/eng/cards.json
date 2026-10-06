@@ -108,5 +108,19 @@
   "STS2_AYAKA_CARD_TEST_THE_EDGE.title": "Test the Edge",
   "STS2_AYAKA_CARD_TEST_THE_EDGE.description": "Discard up to {Cards:diff()} cards, then gain that much [gold]Strength[/gold].",
   "STS2_AYAKA_CARD_HERON_COMPASSION.title": "Heron's Compassion",
-  "STS2_AYAKA_CARD_HERON_COMPASSION.description": "Exhaust up to {Cards:diff()} cards each from your draw pile and discard pile. For every 2 cards Exhausted in total, draw 1 card."
+  "STS2_AYAKA_CARD_HERON_COMPASSION.description": "Exhaust up to {Cards:diff()} cards each from your draw pile and discard pile. For every 2 cards Exhausted in total, draw 1 card.",
+  "STS2_AYAKA_CARD_FROZEN_EXPANSE.title": "Frozen Expanse",
+  "STS2_AYAKA_CARD_FROZEN_EXPANSE.description": "Deal {Damage:diff()} damage to ALL enemies X times.\nHeavy Hit: Attack 2 more times.",
+  "STS2_AYAKA_CARD_BLIZZARD_BLIND.title": "Blizzard Blind",
+  "STS2_AYAKA_CARD_BLIZZARD_BLIND.description": "Deal {Damage:diff()} damage X times.\nLight Hit: X +2, but deal 2 less damage.\nHeavy Hit: Deal +5 damage, but X -1.",
+  "STS2_AYAKA_CARD_TANGLE_SLASH.title": "Tangle Slash",
+  "STS2_AYAKA_CARD_TANGLE_SLASH.description": "Deal {Damage:diff()} damage 3 times. Lose 2 [gold]Strength[/gold] this turn.",
+  "STS2_AYAKA_CARD_LAST_STAND.title": "Last Stand",
+  "STS2_AYAKA_CARD_LAST_STAND.description": "Deal {Damage:diff()} damage.\nLight Hit: Lose 9 HP, then Exhaust this card.\nHeavy Hit: This card deals half damage.",
+  "STS2_AYAKA_CARD_SHATTER_SHACKLES.title": "Shatter Shackles",
+  "STS2_AYAKA_CARD_SHATTER_SHACKLES.description": "Deal {CalculatedDamage:diff()} damage. This card's damage increases by {ExtraDamage:diff()} for each [gold]Vulnerable[/gold] on the target.",
+  "STS2_AYAKA_CARD_TOTAL_OFFENSIVE.title": "Total Offensive",
+  "STS2_AYAKA_CARD_TOTAL_OFFENSIVE.description": "Light Hit: Deal {LightDamagePerDefend:diff()} damage once for each [gold]Defend[/gold] you played this turn.\nHeavy Hit: Deal {HeavyDamagePerStrike:diff()} damage once for each [gold]Strike[/gold] you played this turn.",
+  "STS2_AYAKA_CARD_FROSTGLINT_DRAW.title": "Frostglint Draw",
+  "STS2_AYAKA_CARD_FROSTGLINT_DRAW.description": "Innate. Retain. Light Hit: Gain {Energy:diff()} Energy. Heavy Hit: Draw {Cards:diff()} cards. Exhaust."
 }
