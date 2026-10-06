@@ -1,0 +1,63 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Scaffolding.Content;
+using STS2RitsuLib.Interop.AutoRegistration;
+using AyakaMod.Content.CardPools;
+using AyakaMod.Content.Keywords;
+using AyakaMod.Content.Mechanics;
+
+namespace AyakaMod.Content.Cards;
+
+/// <summary>
+/// 奉行手段(普通技能):给予 3 层易伤。轻击:给予的易伤减少 1 层,额外给予 1 层虚弱。
+/// 升级 4 层易伤 / 轻击额外 2 层虚弱。
+/// </summary>
+[RegisterCard(typeof(AyakaCardPool))]
+public sealed class RetainerMeans : AyakaCardBase
+{
+    private const decimal LightVulnerablePenalty = 1m;
+
+    private HashSet<CardKeyword>? _keywords;
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit);
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
+    {
+        new PowerVar<VulnerablePower>(3m),
+        new PowerVar<WeakPower>(1m),
+    };
+
+    public RetainerMeans()
+        : base(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+    {
+    }
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        decimal vulnerable = base.DynamicVars.Vulnerable.BaseValue;
+        if (AyakaParity.IsLightHit(cardPlay))
+        {
+            vulnerable -= LightVulnerablePenalty;
+        }
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, vulnerable, base.Owner.Creature, this);
+        if (AyakaParity.IsLightHit(cardPlay))
+        {
+            await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, base.DynamicVars.Weak.BaseValue, base.Owner.Creature, this);
+        }
+    }
+
+    protected override void OnUpgrade()
+    {
+        base.DynamicVars.Vulnerable.UpgradeValueBy(1m);
+        base.DynamicVars.Weak.UpgradeValueBy(1m);
+    }
+}

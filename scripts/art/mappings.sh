@@ -1,6 +1,6 @@
 # 母版映射表：ART_SOURCE_DIR 下完整相对路径（含扩展名）→ 实现类名。
 # 不要求设计者改目录或文件名；格式由 ImageMagick 解码。右侧必须等于内容类名。
-declare -A CARDS=([卡图/打击.png]=AyakaStrike [卡图/防御.png]=AyakaDefend [卡图/冰华烂漫.png]=BinghuaBloom [卡图/霜风呼啸.png]=FrostwindHowl)
+declare -A CARDS=([卡图/打击.png]=AyakaStrike [卡图/防御.png]=AyakaDefend [卡图/冰华烂漫.png]=BinghuaBloom [卡图/霜风呼啸.png]=FrostwindHowl [卡图/双旋飞刺.png]=TwinSpiralStab [卡图/剑势如虹.png]=BladeSurge [卡图/剑脊钝击.png]=BladeSpineBlow [卡图/寒霜漫卷.png]=FroststormSweep [卡图/锋芒毕露.png]=EdgeUnsheathed [卡图/有得有失.png]=GiveAndTake [卡图/冰华打击.png]=BinghuaStrike [卡图/寒意蚀骨.png]=BitingChill [卡图/奉行手段.png]=RetainerMeans [卡图/权衡利弊.png]=WeighProsCons [卡图/淬炼刀锋.png]=QuenchTheEdge [卡图/心沉如水.png]=SettledMind)
 declare -A RELICS=([遗物/白鹭发簪.png]=HeronHairpin)  # 其余遗物随批次登记。
 declare -A POTIONS=()  # 同上,药水批次落地时登记。
 declare -A POWERS=()  # 防御重击的临时力量走原版词条,无独立图标;后续可见 Power 逐批登记。

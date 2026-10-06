@@ -21,6 +21,7 @@ public static class AyakaFamilies
     private static readonly HashSet<Type> BinghuaMembers = new HashSet<Type>
     {
         typeof(Cards.BinghuaBloom),
+        typeof(Cards.BinghuaStrike),
     };
 
     private static readonly HashSet<Type> FrostwindMembers = new HashSet<Type>
