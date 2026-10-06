@@ -6,6 +6,7 @@
 
 ### 新增
 
+- 批次 B2g-1 · 奇数卡前半：责任所在/凛冬刺骨（R8 敌回合开始）/凌冬不凋（R1 定序）/破绽分析/挺身而出/强攻代守/灵巧回避/气定神闲/冒险决策/临危不乱/孤注一掷（R5 复用原版 BorrowedTimePower）/殚精竭虑（R6 下回合禁格挡：NextTurnNoBlock+NoBlockThisTurn 双标记）；6 个配套 Power。
 - 批次 B2f · X 费与大攻击：寒天雪地/风雪蔽目（X 费双卡）/绞剑迅击/背水一战/斩破枷锁/全面进攻/寒芒出鞘；移植 Dehya HpLossCmd 跨版本垫片（0.107.1 失去生命重载差异，模板回流候补）。
 - 批次 B2e · 抽弃/回收家族：居合拔刀/冰华霰步/霜风雪舞/冰华护体/一试锋芒/白鹭垂怜（6 张 + 2 Power）；弃/抽堆选牌走 FromSimpleGrid 预滤清单（编译引用无 FromCombatPile 过滤重载）。
 - 批次 B2d · 打击/防御增益家族：招架防御/技巧打击/平心静气/屏息凝神/弱点防御/神里剑道/日日精进/流转不息/冰华绚烂/绵密舞步/剑意凛然（11 张 + 11 Power）；费用修改走 BorrowedTime 同款 TryModifyEnergyCostInCombat，自消耗走 ExhaustOnNextPlay；PowerBase 伤害垫片 Core 增加 cardPlay 形参（0.107.1 降级记录）。

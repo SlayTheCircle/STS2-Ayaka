@@ -70,5 +70,20 @@
   "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.smartDescription": "当你打出[gold]霜风[/gold]牌时，抽[blue]1[/blue]张牌。",
   "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.title": "冰华护体",
   "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.description": "本回合你打出[gold]冰华[/gold]时，获得{Amount}点力量。",
-  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.smartDescription": "本回合你打出[gold]冰华[/gold]时，获得[blue]{Amount}[/blue]点力量。"
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.smartDescription": "本回合你打出[gold]冰华[/gold]时，获得[blue]{Amount}[/blue]点力量。",
+  "STS2_AYAKA_POWER_DUTY_BOUND_POWER.title": "责任所在",
+  "STS2_AYAKA_POWER_DUTY_BOUND_POWER.description": "回合开始时，额外抽{Amount}张牌，然后消耗至多2张手牌。",
+  "STS2_AYAKA_POWER_DUTY_BOUND_POWER.smartDescription": "回合开始时，额外抽[blue]{Amount}[/blue]张牌，然后消耗至多[blue]2[/blue]张手牌。",
+  "STS2_AYAKA_POWER_WINTER_BITE_POWER.title": "凛冬刺骨",
+  "STS2_AYAKA_POWER_WINTER_BITE_POWER.description": "敌人的回合开始时，所有敌人受到等同于其易伤数值2倍的伤害。",
+  "STS2_AYAKA_POWER_WINTER_BITE_POWER.smartDescription": "敌人的回合开始时，所有敌人受到等同于其易伤数值[blue]2[/blue]倍的伤害。",
+  "STS2_AYAKA_POWER_EVERGREEN_FROST_POWER.title": "凌冬不凋",
+  "STS2_AYAKA_POWER_EVERGREEN_FROST_POWER.description": "回合结束时，你的手牌中每有1张状态牌，就获得{Amount}点格挡。",
+  "STS2_AYAKA_POWER_EVERGREEN_FROST_POWER.smartDescription": "回合结束时，你的手牌中每有[blue]1[/blue]张状态牌，就获得[blue]{Amount}[/blue]点格挡。",
+  "STS2_AYAKA_POWER_NIMBLE_RECOVERY_POWER.title": "灵巧回避",
+  "STS2_AYAKA_POWER_NIMBLE_RECOVERY_POWER.description": "你打出下一张牌后，恢复4点生命。如果那张牌触发了重击效果，再恢复3点。",
+  "STS2_AYAKA_POWER_NIMBLE_RECOVERY_POWER.smartDescription": "你打出下一张牌后，恢复[blue]4[/blue]点生命。若触发重击效果，再恢复[blue]3[/blue]点。",
+  "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.title": "殚精竭虑",
+  "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.description": "你下个回合不能获得格挡。",
+  "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.smartDescription": "你下个回合不能获得格挡。"
 }

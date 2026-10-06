@@ -70,5 +70,20 @@
   "STS2_AYAKA_POWER_FROSTWIND_DANCE_POWER.smartDescription": "When you play a [gold]Frostwind[/gold] card, draw [blue]1[/blue] card.",
   "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.title": "Frostbloom Guard",
   "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.description": "This turn, when you play a [gold]Frostbloom[/gold] card, gain {Amount} Strength.",
-  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.smartDescription": "This turn, when you play a [gold]Frostbloom[/gold] card, gain [blue]{Amount}[/blue] Strength."
+  "STS2_AYAKA_POWER_BINGHUA_GUARD_POWER.smartDescription": "This turn, when you play a [gold]Frostbloom[/gold] card, gain [blue]{Amount}[/blue] Strength.",
+  "STS2_AYAKA_POWER_DUTY_BOUND_POWER.title": "Duty Bound",
+  "STS2_AYAKA_POWER_DUTY_BOUND_POWER.description": "At the start of your turn, draw {Amount} additional card(s), then Exhaust up to 2 cards in your hand.",
+  "STS2_AYAKA_POWER_DUTY_BOUND_POWER.smartDescription": "At the start of your turn, draw [blue]{Amount}[/blue] additional card(s), then Exhaust up to [blue]2[/blue] cards.",
+  "STS2_AYAKA_POWER_WINTER_BITE_POWER.title": "Winter Bite",
+  "STS2_AYAKA_POWER_WINTER_BITE_POWER.description": "At the start of the enemy turn, ALL enemies take damage equal to twice their Vulnerable.",
+  "STS2_AYAKA_POWER_WINTER_BITE_POWER.smartDescription": "At the start of the enemy turn, ALL enemies take damage equal to [blue]2[/blue]x their Vulnerable.",
+  "STS2_AYAKA_POWER_EVERGREEN_FROST_POWER.title": "Evergreen Frost",
+  "STS2_AYAKA_POWER_EVERGREEN_FROST_POWER.description": "At the end of your turn, gain {Amount} Block for each Status card in your hand.",
+  "STS2_AYAKA_POWER_EVERGREEN_FROST_POWER.smartDescription": "At the end of your turn, gain [blue]{Amount}[/blue] Block for each Status card in your hand.",
+  "STS2_AYAKA_POWER_NIMBLE_RECOVERY_POWER.title": "Nimble Evade",
+  "STS2_AYAKA_POWER_NIMBLE_RECOVERY_POWER.description": "After you play your next card, heal 4 HP. If that card triggered a Heavy Hit effect, heal 3 more.",
+  "STS2_AYAKA_POWER_NIMBLE_RECOVERY_POWER.smartDescription": "After you play your next card, heal [blue]4[/blue] HP. If it triggered a Heavy Hit effect, heal [blue]3[/blue] more.",
+  "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.title": "Exhaustion Guard",
+  "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.description": "You cannot gain Block next turn.",
+  "STS2_AYAKA_POWER_NEXT_TURN_NO_BLOCK_POWER.smartDescription": "You cannot gain Block next turn."
 }
