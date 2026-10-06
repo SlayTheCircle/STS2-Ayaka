@@ -32,14 +32,10 @@ public sealed class WeighProsCons : AyakaCardBase
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (AyakaParity.IsLightHit(cardPlay))
-        {
-            await PlayerCmd.GainEnergy(LightEnergy, base.Owner);
-        }
-        else
-        {
-            await CardPileCmd.Draw(choiceContext, HeavyCardsDrawn, base.Owner);
-        }
+        await AyakaParity.ApplyEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light,
+            () => PlayerCmd.GainEnergy(LightEnergy, base.Owner));
+        await AyakaParity.ApplyEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy,
+            () => CardPileCmd.Draw(choiceContext, HeavyCardsDrawn, base.Owner));
     }
 
     protected override void OnUpgrade()

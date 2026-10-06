@@ -43,9 +43,11 @@ public sealed class BinghuaBloom : AyakaCardBase
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        if (AyakaParity.IsHeavyHit(cardPlay))
+        int heavyFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Heavy);
+        if (heavyFires > 0)
         {
-            await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner.Creature, HeavyStrength, base.Owner.Creature, this);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner.Creature, HeavyStrength * heavyFires, base.Owner.Creature, this);
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
         }
     }
 

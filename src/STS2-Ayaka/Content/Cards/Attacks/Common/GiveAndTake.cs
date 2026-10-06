@@ -46,18 +46,28 @@ public sealed class GiveAndTake : AyakaCardBase
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (AyakaParity.IsLightHit(cardPlay))
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
+        int heavyFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Heavy);
+        if (lightFires > 0)
         {
-            ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-            await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-                .WithHitFx("vfx/vfx_attack_slash")
-                .Execute(choiceContext);
-            await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, LightVulnerableStacks, base.Owner.Creature, this);
+            for (int i = 0; i < lightFires; i++)
+            {
+                await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
+                    .WithHitFx("vfx/vfx_attack_slash")
+                    .Execute(choiceContext);
+                await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, LightVulnerableStacks, base.Owner.Creature, this);
+            }
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, lightFires);
         }
-        else
+        if (heavyFires > 0)
         {
-            await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
-            await PowerCmd.Apply<WeakPower>(choiceContext, base.Owner.Creature, HeavyWeakStacks, base.Owner.Creature, this);
+            for (int i = 0; i < heavyFires; i++)
+            {
+                await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
+                await PowerCmd.Apply<WeakPower>(choiceContext, base.Owner.Creature, HeavyWeakStacks, base.Owner.Creature, this);
+            }
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
         }
     }
 

@@ -43,15 +43,16 @@ public sealed class RetainerMeans : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        decimal vulnerable = base.DynamicVars.Vulnerable.BaseValue;
-        if (AyakaParity.IsLightHit(cardPlay))
-        {
-            vulnerable -= LightVulnerablePenalty;
-        }
+        int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
+        decimal vulnerable = base.DynamicVars.Vulnerable.BaseValue - LightVulnerablePenalty * lightFires;
         await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, vulnerable, base.Owner.Creature, this);
-        if (AyakaParity.IsLightHit(cardPlay))
+        for (int i = 0; i < lightFires; i++)
         {
             await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, base.DynamicVars.Weak.BaseValue, base.Owner.Creature, this);
+        }
+        if (lightFires > 0)
+        {
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, lightFires);
         }
     }
 

@@ -43,15 +43,16 @@ public sealed class AyakaStrike : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        bool lightHit = AyakaParity.IsLightHit(cardPlay);
-        decimal damage = base.DynamicVars.Damage.BaseValue - (lightHit ? LightDamagePenalty : 0m);
+        int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
+        decimal damage = base.DynamicVars.Damage.BaseValue - LightDamagePenalty * lightFires;
         await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        if (lightHit)
+        if (lightFires > 0)
         {
             // 裁定 K3:先结算伤害,后施加易伤(原版痛击先例,易伤不影响本次伤害)。
-            await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, LightVulnerableStacks, base.Owner.Creature, this);
+            await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, LightVulnerableStacks * lightFires, base.Owner.Creature, this);
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, lightFires);
         }
     }
 

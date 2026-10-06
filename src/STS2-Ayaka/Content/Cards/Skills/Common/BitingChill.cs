@@ -43,13 +43,13 @@ public sealed class BitingChill : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
-        if (AyakaParity.IsLightHit(cardPlay))
+        await AyakaParity.ApplyEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, async () =>
         {
             await Compat.AyakaCreatureCmdShim.LoseBlock(choiceContext, base.Owner.Creature, base.DynamicVars["LightBlockLoss"].BaseValue, base.Owner.Creature);
             await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState!)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
-        }
+        });
     }
 
     protected override void OnUpgrade()

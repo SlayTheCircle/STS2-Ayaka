@@ -42,13 +42,17 @@ public sealed class QuenchTheEdge : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Strength.BaseValue, base.Owner.Creature, this);
-        if (AyakaParity.IsLightHit(cardPlay))
+        int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
+        int heavyFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Heavy);
+        if (lightFires > 0)
         {
-            await PowerCmd.Apply<DexterityPower>(choiceContext, base.Owner.Creature, -LightDexterityLoss, base.Owner.Creature, this);
+            await PowerCmd.Apply<DexterityPower>(choiceContext, base.Owner.Creature, -LightDexterityLoss * lightFires, base.Owner.Creature, this);
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, lightFires);
         }
-        else
+        if (heavyFires > 0)
         {
-            await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner.Creature, -HeavyStrengthLoss, base.Owner.Creature, this);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner.Creature, -HeavyStrengthLoss * heavyFires, base.Owner.Creature, this);
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
         }
     }
 

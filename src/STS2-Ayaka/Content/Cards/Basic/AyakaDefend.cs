@@ -43,9 +43,11 @@ public sealed class AyakaDefend : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
-        if (AyakaParity.IsHeavyHit(cardPlay))
+        int heavyFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Heavy);
+        if (heavyFires > 0)
         {
-            await PowerCmd.Apply<AyakaDefendStrengthPower>(choiceContext, base.Owner.Creature, HeavyTempStrength, base.Owner.Creature, this);
+            await PowerCmd.Apply<AyakaDefendStrengthPower>(choiceContext, base.Owner.Creature, HeavyTempStrength * heavyFires, base.Owner.Creature, this);
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
         }
     }
 

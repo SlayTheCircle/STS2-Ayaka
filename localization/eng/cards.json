@@ -30,5 +30,19 @@
   "STS2_AYAKA_CARD_QUENCH_THE_EDGE.title": "Quench the Edge",
   "STS2_AYAKA_CARD_QUENCH_THE_EDGE.description": "Gain {StrengthPower:diff()} [gold]Strength[/gold].\nLight Hit: Lose 1 [gold]Dexterity[/gold]. Heavy Hit: Lose 1 [gold]Strength[/gold].",
   "STS2_AYAKA_CARD_SETTLED_MIND.title": "Settled Mind",
-  "STS2_AYAKA_CARD_SETTLED_MIND.description": "Draw {Cards:diff()} cards. Exhaust."
+  "STS2_AYAKA_CARD_SETTLED_MIND.description": "Draw {Cards:diff()} cards. Exhaust.",
+  "STS2_AYAKA_CARD_LIGHT_RULES_HEAVY.title": "Light Rules Heavy",
+  "STS2_AYAKA_CARD_LIGHT_RULES_HEAVY.description": "The first time you trigger a Light Hit effect each turn, gain 1 Energy.",
+  "STS2_AYAKA_CARD_COMBO_MOMENTUM.title": "Combo Momentum",
+  "STS2_AYAKA_CARD_COMBO_MOMENTUM.description": "This turn, every time you trigger a Light Hit effect, gain 1 Strength this turn.",
+  "STS2_AYAKA_CARD_BLADE_ECHO.title": "Blade Echo",
+  "STS2_AYAKA_CARD_BLADE_ECHO.description": "The first Heavy Hit effect you trigger each turn triggers an additional time.",
+  "STS2_AYAKA_CARD_BLADE_FINESSE.title": "Blade Finesse",
+  "STS2_AYAKA_CARD_BLADE_FINESSE.description": "Whenever you trigger a Heavy Hit effect, apply 1 [gold]Vulnerable[/gold] to ALL enemies.",
+  "STS2_AYAKA_CARD_HERON_DANCE.title": "Heron Dance",
+  "STS2_AYAKA_CARD_HERON_DANCE.description": "Retain. Draw {Cards:diff()} cards. This turn, Light Hit and Heavy Hit effects are not triggered.",
+  "STS2_AYAKA_CARD_MUTUAL_BENEFIT.title": "Mutual Benefit",
+  "STS2_AYAKA_CARD_MUTUAL_BENEFIT.description": "The next card you play triggers both its Light Hit and Heavy Hit effects, regardless of its order. (Light resolves first, then Heavy.)",
+  "STS2_AYAKA_CARD_UNEXPECTED_BLOW.title": "Unexpected Blow",
+  "STS2_AYAKA_CARD_UNEXPECTED_BLOW.description": "Deal {Damage:diff()} damage.\nLight Hit: Damage is reduced by 6 for each Light/Heavy Hit effect you triggered this turn (not below 0).\nHeavy Hit: Lose 1 additional Energy."
 }

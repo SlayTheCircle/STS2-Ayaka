@@ -1,2 +1,23 @@
 {
+  "STS2_AYAKA_POWER_LIGHT_RULES_HEAVY_POWER.title": "以轻驭重",
+  "STS2_AYAKA_POWER_LIGHT_RULES_HEAVY_POWER.description": "每回合你第一次触发轻击效果后，恢复1点能量。",
+  "STS2_AYAKA_POWER_LIGHT_RULES_HEAVY_POWER.smartDescription": "每回合你第一次触发轻击效果后，恢复[blue]1[/blue]点能量。",
+  "STS2_AYAKA_POWER_COMBO_MOMENTUM_POWER.title": "连击之势",
+  "STS2_AYAKA_POWER_COMBO_MOMENTUM_POWER.description": "本回合内，你每触发一次轻击效果，便在本回合内获得1点力量。",
+  "STS2_AYAKA_POWER_COMBO_MOMENTUM_POWER.smartDescription": "本回合内，你每触发一次轻击效果，便在本回合内获得[blue]1[/blue]点力量。",
+  "STS2_AYAKA_POWER_BLADE_ECHO_POWER.title": "刀光剑影",
+  "STS2_AYAKA_POWER_BLADE_ECHO_POWER.description": "你每回合第一次触发的重击效果会额外触发一次。",
+  "STS2_AYAKA_POWER_BLADE_ECHO_POWER.smartDescription": "你每回合第一次触发的重击效果会额外触发一次。",
+  "STS2_AYAKA_POWER_BLADE_FINESSE_POWER.title": "剑走偏锋",
+  "STS2_AYAKA_POWER_BLADE_FINESSE_POWER.description": "每当你触发重击效果，给予全体敌人1层易伤。",
+  "STS2_AYAKA_POWER_BLADE_FINESSE_POWER.smartDescription": "每当你触发重击效果，给予全体敌人[blue]1[/blue]层易伤。",
+  "STS2_AYAKA_POWER_HERON_DANCE_VEIL_POWER.title": "白鹭之舞",
+  "STS2_AYAKA_POWER_HERON_DANCE_VEIL_POWER.description": "本回合内，轻击与重击效果都不会被触发。",
+  "STS2_AYAKA_POWER_HERON_DANCE_VEIL_POWER.smartDescription": "本回合内，轻击与重击效果都不会被触发。",
+  "STS2_AYAKA_POWER_MUTUAL_BENEFIT_POWER.title": "相得益彰",
+  "STS2_AYAKA_POWER_MUTUAL_BENEFIT_POWER.description": "下一张打出的牌会触发其轻击效果与重击效果（先轻后重）。",
+  "STS2_AYAKA_POWER_MUTUAL_BENEFIT_POWER.smartDescription": "下一张打出的牌会触发其轻击效果与重击效果（先轻后重）。",
+  "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.title": "保养油膏",
+  "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.description": "下一次触发的轻击或重击效果改为触发3次。",
+  "STS2_AYAKA_POWER_MAINTENANCE_OIL_POWER.smartDescription": "下一次触发的轻击或重击效果改为触发[blue]3[/blue]次。"
 }
