@@ -2,6 +2,14 @@
 
 本页记录事故案例：现象、根因、修复与防再生约束。案例用于保护通用工程契约；衍生仓按自己的实现持续补充证据。历史案例不表示模板已经逐项进行游戏内复验。当前验收见 [STATUS](../../STATUS.md)。
 
+## RitsuLib 被 workshop 自动更新造成编译/运行时版本偏斜
+
+现象（2026-10-07 验收）：首场战斗回合循环即死（`Combat #1 turn loop died`，卡牌悬停左上角、战斗卡死），日志 `MissingMethodException: Hook.ModifyDamage(…不带 CardPlay 的 0.107.1 旧签名…)`，堆栈落在自研 `ParityDamageVar.UpdateCardPreview`——但反编译部署 DLL 证实其调用的是 0.111.0 新签名、游戏本体与编译引用哈希一致。真因：workshop 的 RitsuLib 已自动升到 0.6.6（日志 `[RitsuLib.Loader]` 行可见 `Version: 0.6.6 [compat branch: 0.111.0]`），本仓编译基线仍为 third-party 的 0.6.2；运行时补丁/引流层与旧编译期望错位在首次直调预览重载时炸裂。
+
+修复：用 workshop 条目（含完整开发包结构 compat/props）同步本地 third-party/RitsuLib 至 0.6.6（旧版留 `RitsuLib-0.6.2.bak`），双目标重建零告警后重部署。
+
+防再生：验收前核对 godot.log 的 RitsuLib 版本行与 `third-party/RitsuLib/mod_manifest.json` 一致；RitsuLib 大版本变更后必须先双目标重建再部署。build.sh 两个目标共用平铺产物目录——**部署前必须以默认目标再跑一次 build.sh**，防止上一次验证构建（如 0.107.1）的产物被部署。
+
 ## 游戏运行中覆盖 PCK
 
 现象：覆盖运行中的 PCK 后卡图消失并闪退。DLL 的文件占用不能保护 PCK；游戏懒加载时可能读到被截断的包。

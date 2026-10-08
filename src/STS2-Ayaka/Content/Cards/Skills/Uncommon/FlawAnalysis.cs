@@ -15,14 +15,12 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 破绽分析(罕见技能):获得 8 点格挡,给予 2 层易伤。目标每有 1 层易伤,你获得 1 点力量。消耗。
-/// 升级格挡 10。力量按施加易伤后的层数计(实现口径,记裁定档)。
+/// 破绽分析(罕见技能):获得 8 点格挡,给予 1 层易伤。目标每有 1 层易伤,你获得 1 点力量。消耗。
+/// 升级格挡 10、易伤 2 层(主表/升级表口径)。力量按施加易伤后的层数计(实现口径,记裁定档)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class FlawAnalysis : AyakaCardBase
 {
-    private const int VulnerableStacks = 2;
-
     public override bool GainsBlock => true;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => new HashSet<CardKeyword> { CardKeyword.Exhaust };
@@ -30,6 +28,7 @@ public sealed class FlawAnalysis : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new BlockVar(8m, ValueProp.Move),
+        new PowerVar<VulnerablePower>(1m),
         new PowerVar<StrengthPower>(1m),
     };
 
@@ -42,7 +41,7 @@ public sealed class FlawAnalysis : AyakaCardBase
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, VulnerableStacks, base.Owner.Creature, this);
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, base.DynamicVars["VulnerablePower"].BaseValue, base.Owner.Creature, this);
         int vulnerable = cardPlay.Target.GetPower<VulnerablePower>()?.Amount ?? 0;
         if (vulnerable > 0)
         {
@@ -53,5 +52,6 @@ public sealed class FlawAnalysis : AyakaCardBase
     protected override void OnUpgrade()
     {
         base.DynamicVars.Block.UpgradeValueBy(2m);
+        base.DynamicVars["VulnerablePower"].UpgradeValueBy(1m);
     }
 }

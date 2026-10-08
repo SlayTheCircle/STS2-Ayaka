@@ -12,8 +12,9 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 覆雪成冰(罕有能力):将 2 张[霜见雪关扉]置于你的抽牌堆。回合结束时,若你的手中至少有
-/// 4 张[霜见雪关扉],对所有敌人造成 8 点伤害。升级伤害 10。
+/// 覆雪成冰(稀有能力):将 2 张[霜见雪关扉]置于你的抽牌堆。回合结束时,若你的手中至少有
+/// 4 张[霜见雪关扉],对所有敌人造成 8 点伤害。升级伤害 10。稀有度按主表/花名册=稀有
+/// (2026-10-07 审查修正,原实现误写罕见)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class SnowcrestIce : AyakaCardBase
@@ -26,7 +27,7 @@ public sealed class SnowcrestIce : AyakaCardBase
     };
 
     public SnowcrestIce()
-        : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+        : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
     }
 

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -18,7 +20,15 @@ namespace AyakaMod.Content.Cards;
 /// 对所有敌人造成 5 点伤害。此卡被消耗时,将 1 张伤害提升 1 点的复制品加入你的弃牌堆
 /// (裁定 R2:复制品可叠加成长——复制品继承当前伤害再 +1,经 CreateClone 战斗克隆,
 /// BaseValue 直写随克隆持久,Dehya AscendingMastery 先例)。
-/// K10:任何结束回合时点(含主动结束)都触发——走引擎 OnTurnEndInHand 管线。
+/// 保留与触发的管线依据(2026-10-07 审查):原版回合末对 HasTurnEndInHandEffect 卡为
+/// 「移入 Play 堆 → OnTurnEndInHand → 无条件入弃牌堆」(CombatManager.ResolveTurnEndCardEffects
+/// 仅 Ethereal 分支例外,无任何 Retain 拦截),保留判定只在 PhaseTwo 的 FlushPlayerHand 读取
+/// ShouldRetainThisTurn,先走 OnTurnEndInHand 管线的卡永不可达——故不挂 HasTurnEndInHandEffect,
+/// 改由卡侧 BeforeSideTurnEnd 钩子结算伤害(卡在战斗堆即收钩,SkyCleaver/HowlFromBeyond 同款;
+/// 同钩子内 Power 先于卡牌派发,满足 R1「能力先于门扉」),卡留在手牌由 Retain 关键词经
+/// FlushPlayerHand 真正保留(原版 Retain 关键词卡/RunicPyramid/RetainHandPower 同一通道)。
+/// K10:任何结束回合时点(含闲暇时光主动结束)都触发——PlayerCmd.EndTurn 走同一
+/// EndPlayerTurnPhaseOne 管线,BeforeSideTurnEnd 照常派发。
 /// 伤害走 Unpowered 口径(原版 Burn 先例,状态牌不吃力量/虚弱);敌人清单读伤害前快照。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
@@ -39,17 +49,26 @@ public sealed class FrostveilGate : AyakaCardBase
         new DamageVar(5m, ValueProp.Unpowered | ValueProp.Move),
     };
 
-    public override bool HasTurnEndInHandEffect => true;
-
     public FrostveilGate()
         : base(-1, CardType.Status, CardRarity.Status, TargetType.None)
     {
     }
 
-    protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
+        if (side != CombatSide.Player || !participants.Contains(base.Owner.Creature) || base.Pile?.Type != PileType.Hand)
+        {
+            return;
+        }
         // The Bomb 同款 AoE 重载:伤害值带 Unpowered 口径,不吃力量/虚弱。
-        await CreatureCmd.Damage(choiceContext, base.CombatState!.HittableEnemies, base.DynamicVars.Damage, base.Owner.Creature);
+        // 卡牌身份必须随伤害传入(Burn 先例,0.111.0 六参/0.107.1 五参重载):霜风锐势按
+        // cardSource 识别门扉伤害,走 4 参重载时 cardSource 恒 null 其守卫永不命中——
+        // 2026-10-07 验收「锐势不生效」根因;预览管线同一入口问询,卡面数字随之吃到 +N。
+#if MOD_GAME_0107_1
+        await CreatureCmd.Damage(choiceContext, base.CombatState!.HittableEnemies, base.DynamicVars.Damage, base.Owner.Creature, this);
+#else
+        await CreatureCmd.Damage(choiceContext, base.CombatState!.HittableEnemies, base.DynamicVars.Damage, base.Owner.Creature, this, null);
+#endif
     }
 
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)

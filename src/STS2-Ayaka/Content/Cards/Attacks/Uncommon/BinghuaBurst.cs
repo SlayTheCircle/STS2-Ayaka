@@ -33,7 +33,8 @@ public sealed class BinghuaBurst : AyakaCardBase
     {
         new PowerVar<WeakPower>(2m),
         new PowerVar<VulnerablePower>(2m),
-        new DamageVar(5m, ValueProp.Move),
+        // 伤害只在重击面发生:非重击面预览归 0,避免瞄准数字撒谎(轻/弱化数字随其条件句展示,不门控)。
+        new GatedDamageVar(5m, ValueProp.Move, AyakaParity.HitKind.Heavy),
         new IntVar("HeavyHits", HeavyHitCount),
     };
 

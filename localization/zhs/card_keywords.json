@@ -1,6 +1,6 @@
 {
   "STS2_AYAKA_KEYWORD_LIGHT_HIT.title": "轻击",
-  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "若此牌是你本回合打出的第奇数张牌，则触发其轻击效果。轻击与重击都是额外效果，无论是否触发，都不影响卡牌原本的效果。",
+  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "你每回合打出的第1、3、5…张牌视为轻击，触发卡牌上「轻击时：」的效果。",
   "STS2_AYAKA_KEYWORD_HEAVY_HIT.title": "重击",
-  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "若此牌是你本回合打出的第偶数张牌，则触发其重击效果。轻击与重击都是额外效果，无论是否触发，都不影响卡牌原本的效果。"
+  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "你每回合打出的第2、4、6…张牌视为重击，触发卡牌上「重击时：」的效果。"
 }

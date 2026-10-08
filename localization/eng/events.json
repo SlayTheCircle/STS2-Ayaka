@@ -20,6 +20,8 @@
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.description": "A ragged beggar sits by the roadside, pleading for your charity.\n\nYou decide to...",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY.title": "Leave money",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY.description": "Lose 100 Gold. Remove 1 card from your deck.",
+  "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY_LOCKED.title": "Locked",
+  "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY_LOCKED.description": "Requires [blue]100[/blue] [gold]Gold[/gold].",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_KEEPSAKE.title": "Leave a keepsake",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_KEEPSAKE.description": "Gain 1 random Curse. Gain 1 Rare relic.",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.GAVE_MONEY.description": "The beggar is grateful for your charity and wishes you a safe journey.\n\nFeeling a little lighter, you continue on.",
@@ -29,5 +31,7 @@
   "SUNKEN_STATUE.pages.AYAKA_FREEZE.description": "You freeze the lake with your Cryo power and carefully approach the statue.\n\nThe moment you touch the hilt, ancient and profound memories flood your mind...\n\nLike an illusion, lasting only an instant, yet engraved in your mind.\n\nYou seem to have gained some insight.",
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET.title": "Contemplate quietly",
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET.description": "Choose 2 Strikes or Defends to enchant with Spiral.",
-  "SPIRALING_WHIRLPOOL.pages.AYAKA_QUIET.description": "You pack up and rest for a while.\n\nThe chill of the water stills your thoughts. You close your eyes...\n\nYour mind feels much clearer."
+  "SPIRALING_WHIRLPOOL.pages.AYAKA_QUIET.description": "You pack up and rest for a while.\n\nThe chill of the water stills your thoughts. You close your eyes...\n\nYour mind feels much clearer.",
+  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.title": "Locked",
+  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.description": "You have no Strikes or Defends that can be Enchanted."
 }

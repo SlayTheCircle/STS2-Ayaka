@@ -19,19 +19,24 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace AyakaMod.Content.Events;
 
 /// <summary>
-/// 给予乞者的施舍(三层事件,Hive):留下钱财——失去 100 金币,移除你卡组中的 1 张牌;
+/// 给予乞者的施舍(三层事件,Glory;2026-10-07 审查修正——原误挂 Hive(第 2 幕),第 3 幕是
+/// Glory(Index 2),姊妹仓三层事件同挂 Glory):留下钱财——失去 100 金币,移除你卡组中的 1 张牌;
 /// 留下信物——获得 1 张随机诅咒与 1 件稀有遗物。
-/// 随机诅咒从原版诅咒池抽取(排除不可移除的 AscendersBane,实现口径记裁定档);
+/// 金币不足 100 时「留下钱财」发锁定选项(null handler,WelcomeToWongos 先例),不再白嫖移除;
+/// 随机诅咒走 GetUnlockedCards+CanBeGeneratedByModifiers 过滤(原版 DistinguishedCape/CursedRun
+/// 同款,天然排除 AscendersBane 等不可生成诅咒,实现口径记裁定档);
 /// 稀有遗物走 RelicFactory 按稀有度抽取 + RelicCmd.Obtain(LuminousChoir 先例)。
 /// </summary>
-[RegisterActEvent(typeof(Hive))]
+[RegisterActEvent(typeof(Glory))]
 public sealed class BeggersAlms : AyakaEventBase
 {
     private const int GoldCost = 100;
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions() => new[]
     {
-        new EventOption(this, LeaveMoney, InitialOptionKey("LEAVE_MONEY")),
+        base.Owner!.Gold >= GoldCost
+            ? new EventOption(this, LeaveMoney, InitialOptionKey("LEAVE_MONEY"))
+            : new EventOption(this, null, InitialOptionKey("LEAVE_MONEY_LOCKED")),
         new EventOption(this, LeaveKeepsake, InitialOptionKey("LEAVE_KEEPSAKE")),
     };
 
@@ -41,10 +46,7 @@ public sealed class BeggersAlms : AyakaEventBase
     private async Task LeaveMoney()
     {
         Player player = base.Owner!;
-        if (player.Gold >= GoldCost)
-        {
-            await PlayerCmd.LoseGold(GoldCost, player, GoldLossType.Spent);
-        }
+        await PlayerCmd.LoseGold(GoldCost, player, GoldLossType.Spent);
         List<CardModel> deck = player.Deck.Cards.ToList();
         if (deck.Count > 0)
         {
@@ -58,8 +60,9 @@ public sealed class BeggersAlms : AyakaEventBase
     private async Task LeaveKeepsake()
     {
         Player player = base.Owner!;
-        List<CardModel> curses = ModelDb.CardPool<CurseCardPool>().AllCards
-            .Where((CardModel c) => c is not global::MegaCrit.Sts2.Core.Models.Cards.AscendersBane)
+        List<CardModel> curses = ModelDb.CardPool<CurseCardPool>()
+            .GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
+            .Where((CardModel c) => c.CanBeGeneratedByModifiers)
             .ToList();
         if (curses.Count > 0)
         {

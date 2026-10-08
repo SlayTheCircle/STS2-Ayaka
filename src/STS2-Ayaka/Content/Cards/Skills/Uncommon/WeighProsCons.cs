@@ -12,8 +12,8 @@ using AyakaMod.Content.Mechanics;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 权衡利弊(罕见技能,0 费):轻击恢复 2 点能量;重击抽 2 张牌。
-/// 升级表与基础完全相同——升级无效果(原案如此,不虚构收益)。
+/// 权衡利弊(罕见技能,1 费):轻击恢复 2 点能量;重击抽 2 张牌。
+/// 升级费用 1→0(主表 1 费、升级表 0 费,降费是唯一升级收益)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class WeighProsCons : AyakaCardBase
@@ -26,7 +26,7 @@ public sealed class WeighProsCons : AyakaCardBase
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit, AyakaKeywords.HeavyHit);
 
     public WeighProsCons()
-        : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+        : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
     }
 
@@ -40,6 +40,6 @@ public sealed class WeighProsCons : AyakaCardBase
 
     protected override void OnUpgrade()
     {
-        // 升级表(升级后数值一览)与基础数值完全一致:无升级收益,保持空实现。
+        base.EnergyCost.UpgradeBy(-1);
     }
 }

@@ -17,7 +17,11 @@ namespace AyakaMod.Content.Powers;
 
 /// <summary>
 /// 凌冬不凋(能力卡[凌冬不凋]施加):回合结束时,你的手牌中每有 1 张状态牌,就获得 N 点格挡。
-/// 友好效果走 AfterSideTurnEnd;裁定 R1:能力先于手牌状态牌(霜见雪关扉)结算。
+/// 裁定 R1:能力增益先于手牌状态牌(霜见雪关扉)结算——挂 BeforeSideTurnEnd:引擎回合末顺序为
+/// BeforeSideTurnEnd → DoTurnEnd(卡牌 OnTurnEndInHand 及强制入弃)→ FlushPlayerHand →
+/// AfterSideTurnEnd(CombatManager.EndPlayerTurnPhaseOne/Two),After 侧时点门扉已离手,
+/// 计数恒为 0;Before 侧同钩子内 Power 先于手牌卡牌派发(CombatState.IterateHookListeners
+/// 先遍历 Powers 后遍历卡牌堆),同体系覆雪成冰(The Bomb 先例)同挂本钩子。
 /// </summary>
 [RegisterPower]
 public sealed class EvergreenFrostPower : AyakaPowerBase
@@ -26,7 +30,7 @@ public sealed class EvergreenFrostPower : AyakaPowerBase
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side != CombatSide.Player || !participants.Contains(base.Owner))
         {

@@ -15,10 +15,12 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace AyakaMod.Content.Events;
 
 /// <summary>
-/// 湍急河流(二层事件,Underdocks):冻结湖面——失去 8 点生命;跋涉——随机 1 张攻击牌从卡组中移除。
-/// 事件场外失去生命走 CreatureCmd.Damage(Unblockable|Unpowered,无卡源)。
+/// 湍急河流(二层事件,Hive;2026-10-07 审查修正——原误挂 Underdocks(第 1 幕变体),
+/// 第 2 幕是 Hive(Index 1),姊妹仓二层事件同挂 Hive):冻结湖面——失去 8 点生命;跋涉——随机
+/// 1 张攻击牌从卡组中移除。事件场外失去生命走 CreatureCmd.Damage(Unblockable|Unpowered,
+/// 无卡源、不带 Move——原版事件扣血先例,SunkenStatue/WhisperingHollow 同口径)。
 /// </summary>
-[RegisterActEvent(typeof(Underdocks))]
+[RegisterActEvent(typeof(Hive))]
 public sealed class RushingRiver : AyakaEventBase
 {
     protected override IReadOnlyList<EventOption> GenerateInitialOptions() => new[]
@@ -33,7 +35,7 @@ public sealed class RushingRiver : AyakaEventBase
     private async Task FreezeCrossing()
     {
         await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), base.Owner!.Creature,
-            8m, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, null, null);
+            8m, ValueProp.Unblockable | ValueProp.Unpowered, null, null);
         SetEventFinished(PageDescription("FROZEN"));
     }
 

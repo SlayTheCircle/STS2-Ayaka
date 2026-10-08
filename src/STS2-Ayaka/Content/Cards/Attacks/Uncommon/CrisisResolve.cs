@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -51,16 +52,22 @@ public sealed class CrisisResolve : AyakaCardBase
         int heavyFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Heavy);
         if (lightFires > 0)
         {
-            ExhaustOnNextPlay = true;
+            // 消耗须在 OnPlay 内直接执行:引擎 OnPlayWrapper 在调 OnPlay 之前就缓存了结果牌堆
+            // (CardModel.GetResultLocationForCardPlay 已读取并复位 ExhaustOnNextPlay),此处置
+            // 标志对本次打出无效且会残留误伤本回合再次打出的实例(Dehya LionGlare 同款修正)。
+            await CardCmd.Exhaust(choiceContext, this);
             await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, lightFires);
         }
         if (heavyFires > 0)
         {
             for (int i = 0; i < heavyFires; i++)
             {
-                if (drawn.Count > 0)
+                // 只弃仍在手牌的牌:多段重击(油膏/刀光剑影)重复结算时,首轮已入弃牌堆的牌
+                // 不能再次「移动+触发弃牌钩子」,否则弃牌联动效果被重复多算。
+                List<CardModel> stillInHand = drawn.Where((CardModel c) => c.Pile?.Type == PileType.Hand).ToList();
+                if (stillInHand.Count > 0)
                 {
-                    await CardCmd.Discard(choiceContext, drawn);
+                    await CardCmd.Discard(choiceContext, stillInHand);
                 }
             }
             await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);

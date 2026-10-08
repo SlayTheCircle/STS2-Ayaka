@@ -26,11 +26,15 @@ public sealed class BinghuaFlurry : AyakaCardBase
     private const decimal LightEnergyRestored = 1m;
     private const decimal CostThreshold = 1m;
 
+    /// <summary>轻击少抽公式:实算与预览共用。</summary>
+    private static decimal AdjustCards(CardModel card, int lightFires, int heavyFires, decimal value)
+        => value - LightDrawReduction * lightFires;
+
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit);
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new CardsVar(4) };
+    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new ParityCardsVar(4, AdjustCards) };
 
     public BinghuaFlurry()
         : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
@@ -40,7 +44,7 @@ public sealed class BinghuaFlurry : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
-        int toDraw = base.DynamicVars.Cards.IntValue - LightDrawReduction * lightFires;
+        int toDraw = (int)AdjustCards(this, lightFires, 0, base.DynamicVars.Cards.BaseValue);
         if (toDraw > 0)
         {
             IEnumerable<CardModel> drawn = await CardPileCmd.Draw(choiceContext, toDraw, base.Owner);

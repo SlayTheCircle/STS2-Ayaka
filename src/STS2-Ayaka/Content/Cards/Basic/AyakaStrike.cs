@@ -27,13 +27,18 @@ public sealed class AyakaStrike : AyakaCardBase
     private const decimal LightDamagePenalty = 3m;
     private const int LightVulnerableStacks = 1;
 
+    /// <summary>轻击伤害公式(下限 0,K6 口径,与引擎 Hook.ModifyDamage 返回钳制一致;
+    /// 消除检视堆路径负数预览):OnPlay 实算与 ParityDamageVar 预览共用的单一来源。</summary>
+    private static decimal AdjustDamage(CardModel card, int lightFires, int heavyFires, decimal value)
+        => Math.Max(0m, value - LightDamagePenalty * lightFires);
+
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Strike };
 
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit);
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new DamageVar(6m, ValueProp.Move) };
+    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new ParityDamageVar(6m, ValueProp.Move, AdjustDamage) };
 
     public AyakaStrike()
         : base(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
@@ -44,7 +49,7 @@ public sealed class AyakaStrike : AyakaCardBase
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
-        decimal damage = base.DynamicVars.Damage.BaseValue - LightDamagePenalty * lightFires;
+        decimal damage = AdjustDamage(this, lightFires, 0, base.DynamicVars.Damage.BaseValue);
         await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);

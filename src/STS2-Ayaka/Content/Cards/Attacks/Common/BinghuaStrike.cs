@@ -30,12 +30,7 @@ public sealed class BinghuaStrike : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new DamageVar(7m, ValueProp.Move),
-        new CalculationBaseVar(0m),
         new ExtraDamageVar(3m),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            static (card, target) => card.CombatState is null || target is null || target.GetPower<VulnerablePower>() is null
-                ? 0m
-                : 1m),
     };
 
     public BinghuaStrike()

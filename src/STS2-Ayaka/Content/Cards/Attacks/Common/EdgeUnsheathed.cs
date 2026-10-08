@@ -16,8 +16,8 @@ namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 锋芒毕露(普通攻击):造成 11 点伤害。目标每有 1 层易伤,就再追加 2 点伤害 1 次。
-/// 升级 13 / 每层 3。追加伤害为独立小段(每层一段),走 DamageCmd 全修正;
-/// 面板显示用计算三件套(基准 0 + 每份 ExtraDamage × 易伤层数)。
+/// 升级仅每层 2→3(升级表口径:基础伤害保持 11)。追加伤害为独立小段(每层一段),
+/// 走 DamageCmd 全修正。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class EdgeUnsheathed : AyakaCardBase
@@ -25,12 +25,7 @@ public sealed class EdgeUnsheathed : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new DamageVar(11m, ValueProp.Move),
-        new CalculationBaseVar(0m),
         new ExtraDamageVar(2m),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            static (card, target) => card.CombatState is null || target is null
-                ? 0m
-                : target.GetPower<VulnerablePower>()?.Amount ?? 0),
     };
 
     public EdgeUnsheathed()
@@ -56,7 +51,7 @@ public sealed class EdgeUnsheathed : AyakaCardBase
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Damage.UpgradeValueBy(2m);
+        // 升级表:伤害保持 11,仅每层追加 2→3。
         base.DynamicVars.ExtraDamage.UpgradeValueBy(1m);
     }
 }

@@ -40,16 +40,18 @@ public sealed class FrozenExpanse : AyakaCardBase
         int hits = ResolveEnergyXValue();
         int heavyFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Heavy);
         hits += HeavyBonusHits * heavyFires;
-        if (heavyFires > 0)
-        {
-            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
-        }
         if (hits > 0)
         {
             await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState!)
                 .WithHitCount(hits)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
+        }
+        // 登记在攻击结算之后(内核「先结算后登记」既定模式,K3 方向;先登记会让本卡
+        // 吃到自己触发经剑走偏锋施加的易伤加成)。计数结果不受时点影响。
+        if (heavyFires > 0)
+        {
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
         }
     }
 

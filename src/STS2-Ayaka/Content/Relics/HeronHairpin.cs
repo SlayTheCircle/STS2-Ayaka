@@ -12,9 +12,11 @@ namespace AyakaMod.Content.Relics;
 /// <summary>
 /// 白鹭发簪(初始遗物,裁定 E3):每回合你第一次获得格挡时,在本回合内获得 1 点力量;
 /// 每回合你的攻击牌第一次命中敌人时,在本回合内获得 1 点敏捷。
-/// 共用逻辑与已知边界见 HeronTrinketBase;进阶版白鹭折扇为 +3/+3。
+/// 共用逻辑与已知边界见 HeronTrinketBase;进阶版白鹭折扇为 +3/+3,经先古事件
+/// 「欧洛巴斯之触」原位精炼获得([RegisterTouchOfOrobasRefinement],Dehya 炽热臂铠同款通道)。
 /// </summary>
 [RegisterRelic(typeof(AyakaRelicPool))]
+[RegisterTouchOfOrobasRefinement(typeof(HeronFan))]
 public sealed class HeronHairpin : HeronTrinketBase
 {
     protected override int TempStrengthPerFirstBlock => 1;

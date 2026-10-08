@@ -43,8 +43,9 @@ public sealed class ShieldForward : AyakaCardBase
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
-        Creature target = cardPlay.Target!;
+        Creature target = cardPlay.Target;
         if (lightFires > 0)
         {
             List<Creature> enemies = new List<Creature>(base.CombatState!.HittableEnemies);

@@ -15,15 +15,13 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 灵巧回避(普通技能):获得 6 点格挡。轻击:你打出下一张牌后,恢复 4 点生命。
-/// 如果这张牌触发了重击效果,再恢复 3 点。升级格挡 9。
+/// 灵巧回避(普通技能):获得 6 点格挡。轻击:你打出下一张牌后,恢复 3 点生命。
+/// 如果这张牌触发了重击效果,再恢复 3 点。升级格挡 9、回复 4(主表/升级表口径)。
 /// 延迟回复走一次性标记 Power(打出下一张牌即触发并自移除)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class NimbleEvade : AyakaCardBase
 {
-    private const decimal HealAfterNextCard = 4m;
-
     public override bool GainsBlock => true;
 
     private HashSet<CardKeyword>? _keywords;
@@ -33,6 +31,7 @@ public sealed class NimbleEvade : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new BlockVar(6m, ValueProp.Move),
+        new HealVar(3m),
     };
 
     public NimbleEvade()
@@ -45,12 +44,13 @@ public sealed class NimbleEvade : AyakaCardBase
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
         await AyakaParity.ApplyEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, async () =>
         {
-            await PowerCmd.Apply<NimbleRecoveryPower>(choiceContext, base.Owner.Creature, HealAfterNextCard, base.Owner.Creature, this);
+            await PowerCmd.Apply<NimbleRecoveryPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Heal.BaseValue, base.Owner.Creature, this);
         });
     }
 
     protected override void OnUpgrade()
     {
         base.DynamicVars.Block.UpgradeValueBy(3m);
+        base.DynamicVars.Heal.UpgradeValueBy(1m);
     }
 }

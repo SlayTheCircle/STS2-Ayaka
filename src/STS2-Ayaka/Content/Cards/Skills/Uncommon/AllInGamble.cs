@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -50,12 +52,20 @@ public sealed class AllInGamble : AyakaCardBase
         }
         if (heavyFires > 0)
         {
+            // 丢弃方式(Mirror 第二轮回执 #7:「丢弃是自选」):从手牌自选 5×fires 张(原为静默取前 N 张)。
             List<CardModel> hand = new List<CardModel>(PileType.Hand.GetPile(base.Owner).Cards);
-            if (hand.Count > 0)
+            int toDiscard = Math.Min(HeavyCardsDiscarded * heavyFires, hand.Count);
+            if (toDiscard > 0)
             {
-                await CardCmd.Discard(choiceContext, hand.Take(HeavyCardsDiscarded * heavyFires));
+                var selected = await CardSelectCmd.FromHandForDiscard(
+                    choiceContext, base.Owner,
+                    new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, toDiscard), null, this);
+                await CardCmd.Discard(choiceContext, selected);
             }
-            ExhaustOnNextPlay = true;
+            // 消耗须在 OnPlay 内直接执行:引擎 OnPlayWrapper 在调 OnPlay 之前就缓存了结果牌堆
+            // (CardModel.GetResultLocationForCardPlay 已读取并复位 ExhaustOnNextPlay),此处置
+            // 标志对本次打出无效且会残留误伤本回合再次打出的实例(Dehya LionGlare 同款修正)。
+            await CardCmd.Exhaust(choiceContext, this);
             await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
         }
     }

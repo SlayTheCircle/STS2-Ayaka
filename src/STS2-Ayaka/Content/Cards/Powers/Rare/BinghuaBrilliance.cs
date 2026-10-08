@@ -13,9 +13,9 @@ namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 冰华绚烂(稀有,系族[冰华] K5):你打出[打击]时,抽 1 张[防御]。你打出[防御]时,抽 1 张[打击]。
-/// 升级费用 2→1。
-/// 原案差异(记裁定档):基础表为「攻击/虚无/单向(打击→防御)」,升级表为「能力/双向」——
-/// 卡牌类型不可随升级变化,按升级表终态形状实现(能力,双向,无虚无),待 Mirror 复核。
+/// 形状(Mirror 第二轮回执 #6:主表「攻击/虚无」系笔误,定为能力牌):基础带虚无,
+/// 升级后移除虚无(「敲后去虚无」)——升级收益=从打完即弃变常驻引擎。
+/// 费用两档均 2(2026-10-07 审查:原实现凭空减 1 费已删)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class BinghuaBrilliance : AyakaCardBase
@@ -25,6 +25,11 @@ public sealed class BinghuaBrilliance : AyakaCardBase
         new PowerVar<BinghuaBrilliancePower>(1m),
     };
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords
+        => base.IsUpgraded
+            ? base.CanonicalKeywords
+            : new HashSet<CardKeyword> { CardKeyword.Ethereal };
+
     public BinghuaBrilliance()
         : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
@@ -33,10 +38,5 @@ public sealed class BinghuaBrilliance : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<BinghuaBrilliancePower>(choiceContext, base.Owner.Creature, 1, base.Owner.Creature, this);
-    }
-
-    protected override void OnUpgrade()
-    {
-        base.EnergyCost.UpgradeBy(-1);
     }
 }

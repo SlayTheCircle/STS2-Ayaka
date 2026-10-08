@@ -10,8 +10,10 @@ using AyakaMod.Content.RelicPools;
 namespace AyakaMod.Content.Relics;
 
 /// <summary>
-/// 白鹭折扇(白鹭发簪的进阶版,世界线解锁接线):每回合你第一次获得格挡时,在本回合内获得
+/// 白鹭折扇(白鹭发簪的进阶版):每回合你第一次获得格挡时,在本回合内获得
 /// 3 点力量;每回合你的攻击牌第一次命中敌人时,在本回合内获得 3 点敏捷(发簪逻辑 +3/+3 版)。
+/// 获取通道:先古事件「欧洛巴斯之触」把发簪原位精炼为本件(RelicCmd.Replace,Dehya 同款);
+/// Starter 稀有度不入掉落池。二次「之触」无折扇映射会兜底换成圆环饰(vanilla 既有行为,记边界)。
 /// 临时属性走原版 Temporary 族具名子类(折扇专属 OriginModel)。
 /// </summary>
 [RegisterRelic(typeof(AyakaRelicPool))]

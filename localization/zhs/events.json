@@ -20,6 +20,8 @@
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.description": "一名衣衫褴褛的乞者坐在路边，请求你的施舍。\n\n你决定……",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY.title": "留下钱财",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY.description": "失去100金币。移除你卡组中的1张牌。",
+  "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY_LOCKED.title": "锁定",
+  "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_MONEY_LOCKED.description": "需要[blue]100[/blue][gold]金币[/gold]。",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_KEEPSAKE.title": "留下信物",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.INITIAL.options.LEAVE_KEEPSAKE.description": "获得1张随机诅咒。获得1件稀有遗物。",
   "STS2_AYAKA_EVENT_BEGGERS_ALMS.pages.GAVE_MONEY.description": "乞者感恩你的施舍，衷心地祝你旅途顺利。\n\n你感到身上轻松了一些，继续前进了。",
@@ -29,5 +31,7 @@
   "SUNKEN_STATUE.pages.AYAKA_FREEZE.description": "你尝试用元素力将湖面冻结，然后小心翼翼地接近雕像。\n\n接触剑柄的那一刻，你感到某些古老而深刻的记忆涌入了你的脑海……\n\n宛如幻觉，只持续了一瞬，但那感受却如同铭刻在脑海中。\n\n你似乎有所感悟。",
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET.title": "安静思索",
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET.description": "选择2张打击或防御，为其附魔：涡旋。",
-  "SPIRALING_WHIRLPOOL.pages.AYAKA_QUIET.description": "你收拾行李，就地休整了一番。\n\n湖水的冷冽让你的思绪平静下来，你闭上眼睛……\n\n感觉思维清晰了很多。"
+  "SPIRALING_WHIRLPOOL.pages.AYAKA_QUIET.description": "你收拾行李，就地休整了一番。\n\n湖水的冷冽让你的思绪平静下来，你闭上眼睛……\n\n感觉思维清晰了很多。",
+  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.title": "锁定",
+  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.description": "你的卡组中没有可以附魔的打击或防御。"
 }

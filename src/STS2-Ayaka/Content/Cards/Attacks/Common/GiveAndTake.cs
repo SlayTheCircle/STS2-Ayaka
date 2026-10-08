@@ -35,8 +35,9 @@ public sealed class GiveAndTake : AyakaCardBase
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new DamageVar(10m, ValueProp.Move),
-        new BlockVar(10m, ValueProp.Move),
+        // 伤害/格挡分属轻/重面:非该面预览归 0,避免「看是攻击牌却只挡不打的数字」误导。
+        new GatedDamageVar(10m, ValueProp.Move, AyakaParity.HitKind.Light),
+        new GatedBlockVar(10m, ValueProp.Move, AyakaParity.HitKind.Heavy),
     };
 
     public GiveAndTake()

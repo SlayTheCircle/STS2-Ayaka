@@ -23,8 +23,11 @@ namespace AyakaMod.Content.Mechanics;
 /// 实际结算段,双重结算时轻段先吃)、[刀光剑影]每回合首次重击额外一次(K9);并在每次实际触发后
 /// 登记计数与通知 <see cref="IParityListener"/> 监听 Power(以轻驭重/连击之势/剑走偏锋等)。
 /// 出其不意读 TriggersThisTurn(K6:随回合重置,含轻+重)。
+/// 预览侧:NextHitKind/PreviewKind/PreviewFires 为无副作用纯查询,供卡牌数字预览
+/// (ParityVars)、白鹭发簪/折扇角标与 Power 预览兜底(剑意凛然/弱点防御)共用。
 /// 已知边界(与白鹭发簪闩锁同类,记 STATUS 证据边界):触发计数为静态字典,战斗中读档会清零
-/// (本回合已触发计数丢失、每回合首次类门限可能重开);多人模式同一轮内两侧玩家共享轮号,
+/// (本回合已触发计数丢失、每回合首次类门限可能重开);跨战斗残留已按 CombatState 实例变更清零
+/// (见 StateFor,2026-10-07 审查);多人模式同一轮内两侧玩家共享轮号,
 /// 后手玩家回合不重置计数(单人为主目标,记录待观察)。
 /// </summary>
 public static class AyakaParity
@@ -44,15 +47,89 @@ public static class AyakaParity
 
     public static HitKind KindOf(CardPlay cardPlay)
     {
-        int playsThisTurn = CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) =>
-            e.CardPlay.GetPlayer() == cardPlay.GetPlayer()
-            && e.HappenedThisTurn(cardPlay.Card.CombatState));
+        int playsThisTurn = OwnPlaysThisTurn(cardPlay.GetPlayer(), cardPlay.Card.CombatState);
         return (playsThisTurn & 1) == 1 ? HitKind.Light : HitKind.Heavy;
     }
+
+    private static int OwnPlaysThisTurn(Player player, ICombatState? combatState)
+        => CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) =>
+            e.CardPlay.GetPlayer() == player
+            && e.HappenedThisTurn(combatState));
 
     public static bool IsLightHit(CardPlay cardPlay) => KindOf(cardPlay) == HitKind.Light;
 
     public static bool IsHeavyHit(CardPlay cardPlay) => KindOf(cardPlay) == HitKind.Heavy;
+
+    // ---- 预览(无副作用,供卡牌数字预览/遗物角标/Power 预览兜底) ----
+
+    /// <summary>
+    /// 假想「该玩家现在打出下一张牌」的判定:本回合已开始结算的打出数 +1 的奇偶。
+    /// 与 <see cref="KindOf(CardPlay)"/> 同源(引擎在结算前入史,实算时自身那张已在计数里,
+    /// 预览时那张还没打,故 +1 对齐)。白鹭发簪/折扇的角标也读本查询。
+    /// </summary>
+    public static HitKind NextHitKind(Player player)
+    {
+        int ordinal = OwnPlaysThisTurn(player, player.Creature.CombatState) + 1;
+        return (ordinal & 1) == 1 ? HitKind.Light : HitKind.Heavy;
+    }
+
+    /// <summary>假想「这张牌现在打出」的判定(NextHitKind 的按卡便捷入口)。</summary>
+    public static HitKind PreviewKind(CardModel card) => NextHitKind(card.Owner);
+
+    /// <summary>
+    /// 伤害/格挡加成类 Power(剑意凛然/弱点防御)的重击判据:有 cardPlay(0.111 实算)按本次打出判定;
+    /// 无 cardPlay 时两种情况——预览管线两版都传 null,按「假想下一张」(+1)判定;
+    /// 0.107.1 实算垫片同样传 null,但此时该卡本回合已有入史打出(K1/K2:入史先于结算),
+    /// 按「已打出」口径(不加 1)判定——顺带修复 0.107.1 实算不加成的已知降级。
+    /// 已打出又回手的卡余响内预览会误按已打出口径,偏差可忽略(记边界)。
+    /// </summary>
+    public static bool IsHeavyFor(CardModel? card, CardPlay? cardPlay)
+    {
+        if (card is null || card.CombatState is null)
+        {
+            return false;
+        }
+        if (cardPlay is not null)
+        {
+            return KindOf(cardPlay) == HitKind.Heavy;
+        }
+        bool alreadyStarted = CombatManager.Instance.History.CardPlaysStarted.Any((CardPlayStartedEntry e) =>
+            ReferenceEquals(e.CardPlay.Card, card)
+            && e.HappenedThisTurn(card.CombatState));
+        int ordinal = OwnPlaysThisTurn(card.Owner, card.CombatState) + (alreadyStarted ? 0 : 1);
+        return (ordinal & 1) == 0;
+    }
+
+    /// <summary>
+    /// <see cref="EffectFires"/> 的无副作用镜像,供伤害/格挡预览取数:白鹭之舞抑制→0;
+    /// 相得益彰待定(_power 仍在)→双面都结算;保养油膏→首段侧 ×3(双面卡按轻段为首段,
+    /// 与 R4 实算一致;「重侧独占卡 + 双重 + 油膏」的罕见组合预览按 ×1 近似,当前无此卡);
+    /// 刀光剑影→本回合首次重击 +1(按已登记计数,同 K9)。不消耗待定标记、不移除油膏。
+    /// </summary>
+    public static int PreviewFires(CardModel card, HitKind kind)
+    {
+        Player player = card.Owner;
+        if (IsSuppressed(player))
+        {
+            return 0;
+        }
+        bool isDual = player.Creature.GetPower<MutualBenefitPower>() is not null;
+        if (!isDual && PreviewKind(card) != kind)
+        {
+            return 0;
+        }
+        int fires = 1;
+        if ((!isDual || kind == HitKind.Light) && player.Creature.GetPower<MaintenanceOilPower>() is not null)
+        {
+            fires = OilTriggerTimes;
+        }
+        if (kind == HitKind.Heavy && StateFor(player).Heavy == 0
+            && player.Creature.GetPower<BladeEchoPower>() is not null)
+        {
+            fires += 1;
+        }
+        return fires;
+    }
 
     // ---- 效果结算调度 ----
 
@@ -72,6 +149,11 @@ public static class AyakaParity
         TurnState state = StateFor(player);
         if (IsSuppressed(player))
         {
+            // K7×K8 裁定(Mirror 第二轮回执):相得益彰的待定标记被白鹭之舞直接吞掉,不顺延。
+            if (player.Creature.GetPower<MutualBenefitPower>() is { } swallowed)
+            {
+                await PowerCmd.Remove(swallowed);
+            }
             return 0;
         }
         DualState dual = DualStateFor(player);
@@ -167,6 +249,7 @@ public static class AyakaParity
 
     private sealed class TurnState
     {
+        public ICombatState? Combat;
         public int Round = NoRound;
         public int Light;
         public int Heavy;
@@ -188,9 +271,15 @@ public static class AyakaParity
             state = new TurnState();
             TurnStates[player] = state;
         }
+        ICombatState? combat = player.Creature.CombatState;
         int round = CurrentRound(player);
-        if (state.Round != round)
+        // 跨战斗清零(2026-10-07 审查):以 CombatState 实例变更判定新战斗——上一场若在第 1 轮
+        // 结束且已有触发计数,下一场第 1 轮轮号不变,仅按轮号判定会把陈旧计数漏进新战斗,
+        // 污染 K6 出其不意 TriggersThisTurn 与 K9 首次重击门限;战斗结束(CombatState 归空)
+        // 同样触发清零,顺带释放对旧战斗对象的引用。
+        if (!ReferenceEquals(state.Combat, combat) || state.Round != round)
         {
+            state.Combat = combat;
             state.Round = round;
             state.Light = 0;
             state.Heavy = 0;

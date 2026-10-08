@@ -12,7 +12,7 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 霜雪誓约(稀有能力):每当你生成或消耗状态牌,都给予随机敌人 1 层易伤。升级费用 1→0。
+/// 霜雪誓约(稀有能力,2 费):每当你生成或消耗状态牌,都给予随机敌人 1 层易伤。升级费用 2→1。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class Frostvow : AyakaCardBase
@@ -23,7 +23,7 @@ public sealed class Frostvow : AyakaCardBase
     };
 
     public Frostvow()
-        : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+        : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
     }
 

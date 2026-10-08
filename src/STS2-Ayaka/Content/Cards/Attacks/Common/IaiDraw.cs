@@ -21,15 +21,14 @@ namespace AyakaMod.Content.Cards;
 /// <summary>
 /// 居合拔刀(普通攻击,0 费):造成 3 点伤害。将你弃牌堆的至多 3 张[打击]返回手牌。
 /// 重击:可以额外回收弃牌堆中 1 张[防御]。升级获得[保留]。
-/// 系族:[打击](K5)。两段回收均为可选(至多);重击段在[打击]回收后结算。
+/// 非系族卡:卡名不含「打击」子串,按 K5 不挂 [打击] 字段(2026-10-07 审查移除无依据标签;
+/// 回收语义只需读他人标签,自身不挂标)。两段回收均为可选(至多);重击段在[打击]回收后结算。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class IaiDraw : AyakaCardBase
 {
     private const int StrikesToRecover = 3;
     private const int HeavyDefendsToRecover = 1;
-
-    protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Strike };
 
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>

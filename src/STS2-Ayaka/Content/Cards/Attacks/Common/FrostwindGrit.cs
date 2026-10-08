@@ -27,7 +27,6 @@ public sealed class FrostwindGrit : AyakaCardBase
     {
         new BlockVar(3m, ValueProp.Move),
         new DamageVar(3m, ValueProp.Move),
-        new PowerVar<FrostwindGritPower>(1m),
     };
 
     public FrostwindGrit()

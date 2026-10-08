@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -25,13 +26,17 @@ public sealed class RetainerMeans : AyakaCardBase
 {
     private const decimal LightVulnerablePenalty = 1m;
 
+    /// <summary>轻击易伤减层公式:实算与预览共用。</summary>
+    private static decimal AdjustVulnerable(CardModel card, int lightFires, int heavyFires, decimal value)
+        => value - LightVulnerablePenalty * lightFires;
+
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit);
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<VulnerablePower>(3m),
+        new ParityPowerVar<VulnerablePower>(3m, AdjustVulnerable),
         new PowerVar<WeakPower>(1m),
     };
 
@@ -44,7 +49,7 @@ public sealed class RetainerMeans : AyakaCardBase
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         int lightFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Light);
-        decimal vulnerable = base.DynamicVars.Vulnerable.BaseValue - LightVulnerablePenalty * lightFires;
+        decimal vulnerable = AdjustVulnerable(this, lightFires, 0, base.DynamicVars.Vulnerable.BaseValue);
         await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, vulnerable, base.Owner.Creature, this);
         for (int i = 0; i < lightFires; i++)
         {

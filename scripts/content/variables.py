@@ -8,6 +8,9 @@ INTRINSIC = {
     'ExtraDamageVar': 'ExtraDamage', 'CalculatedDamageVar': 'CalculatedDamage',
     'CalculatedBlockVar': 'CalculatedBlock', 'DamageVar': 'Damage', 'BlockVar': 'Block',
     'CardsVar': 'Cards', 'EnergyVar': 'Energy', 'GoldVar': 'Gold', 'HealVar': 'Heal',
+    # 轻重击感知子类(Content/Mechanics/ParityVars.cs):沿用基类的内建变量名。
+    'ParityDamageVar': 'Damage', 'ParityBlockVar': 'Block', 'ParityCardsVar': 'Cards',
+    'GatedDamageVar': 'Damage', 'GatedBlockVar': 'Block',
 }
 DEPENDENCIES = {
     'CalculatedVar': {'CalculationBase', 'CalculationExtra'},
@@ -39,7 +42,7 @@ def variable_contract(lineage) -> tuple[set[str], list[str]]:
         kind = match[1]
         if explicit:
             key = explicit[1]
-        elif kind == 'PowerVar':
+        elif kind in ('PowerVar', 'ParityPowerVar'):
             key = match[2]
         else:
             key = INTRINSIC.get(kind)

@@ -58,9 +58,9 @@ internal static class VanillaEventAyakaOptions
             EventOption? extra = __instance switch
             {
                 SunkenStatue => new EventOption(__instance, () => FreezeTheLakeAsync(__instance),
-                    "SUNKEN_STATUE.pages.INITIAL.options.AYAKA_FREEZE"),
-                SpiralingWhirlpool => new EventOption(__instance, () => ContemplateAsync(__instance),
-                    "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET"),
+                    "SUNKEN_STATUE.pages.INITIAL.options.AYAKA_FREEZE")
+                    .ThatDecreasesMaxHp(9m),
+                SpiralingWhirlpool => BuildQuietOption(__instance),
                 _ => null,
             };
             if (extra == null)
@@ -82,7 +82,21 @@ internal static class VanillaEventAyakaOptions
         }
     }
 
-    /// <summary>石中剑·将湖面冻结:3 张稀有牌选 1 加入卡组(CardReward 默认入组),失去 9 点最大生命。</summary>
+    /// <summary>泉水·安静思索选项:卡组没有可附魔的[打击]/[防御]时发锁定选项(null handler,
+    /// WelcomeToWongos 先例)——原版事件本体 IsAllowed 只保证「有可附魔卡」,不保证有打击/防御,
+    /// 空集走完选牌只翻页无效果。</summary>
+    private static EventOption BuildQuietOption(EventModel evt)
+    {
+        Spiral spiral = ModelDb.Enchantment<Spiral>();
+        bool hasEnchantable = evt.Owner!.Deck.Cards.Any((CardModel c) =>
+            spiral.CanEnchant(c) && (AyakaFamilies.IsStrike(c) || AyakaFamilies.IsDefend(c)));
+        return hasEnchantable
+            ? new EventOption(evt, () => ContemplateAsync(evt), "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET")
+            : new EventOption(evt, null, "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED");
+    }
+
+    /// <summary>石中剑·将湖面冻结:3 张稀有牌选 1 加入卡组(CardReward 默认入组),失去 9 点最大生命
+    /// (选项挂 ThatDecreasesMaxHp 红闪警示,原版 TabletOfTruth/SunkenStatue 同款惯例)。</summary>
     private static async Task FreezeTheLakeAsync(EventModel evt)
     {
         CardCreationOptions rareOptions = new CardCreationOptions(

@@ -19,8 +19,9 @@ namespace AyakaMod.Content.Cards;
 /// <summary>
 /// 技巧打击(罕见攻击):造成 4 点伤害。你的[打击]牌费用减少 1。
 /// 重击:此卡费用降低 1,造成的伤害提升 3 点,然后消耗此卡(升级 6 伤害/重击 +4)。
-/// 系族:[打击](K5 名含子串)。重击段的伤害提升按本次结算追加 3 点一段;费用降低按
-/// 本场战斗修饰(ExhaustOnNextPlay 自消耗走引擎路由);重击三件事的顺序为伤害→费用→消耗。
+/// 系族:[打击](K5 名含子串)。重击段的伤害提升为独立追加一段 3 点伤害(Mirror 第二轮回执 #1:「这个是2段」,维持分段实现、卡面文案已改述);费用降低按
+/// 本场战斗修饰;重击三件事的顺序为伤害→费用→消耗,消耗在 OnPlay 内直接 CardCmd.Exhaust
+/// (引擎在 OnPlay 前已定好去向,事后置标志无效且会残留误伤,Dehya LionGlare 同款修正)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class TechniqueStrike : AyakaCardBase
@@ -62,7 +63,10 @@ public sealed class TechniqueStrike : AyakaCardBase
                     .Execute(choiceContext);
             }
             base.EnergyCost.AddThisCombat(-HeavyCostReduction);
-            ExhaustOnNextPlay = true;
+            // 消耗须在 OnPlay 内直接执行:引擎 OnPlayWrapper 在调 OnPlay 之前就缓存了结果牌堆
+            // (CardModel.GetResultLocationForCardPlay 已读取并复位 ExhaustOnNextPlay),此处置
+            // 标志对本次打出无效且会残留误伤本回合再次打出的实例(Dehya LionGlare 同款修正)。
+            await CardCmd.Exhaust(choiceContext, this);
             await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
         }
     }

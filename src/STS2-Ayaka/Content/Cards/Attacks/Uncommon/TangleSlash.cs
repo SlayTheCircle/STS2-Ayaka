@@ -16,7 +16,8 @@ namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 绞剑迅击(罕见攻击,裁定 B1):造成 10 点伤害 3 次。在本回合内失去 2 点力量。
-/// 升级 14。力量流失走临时族子类(先失后还)。
+/// 升级 14。力量流失走临时族 DOWN 子类(正数量施加 + IsPositive=false,
+/// 原版 PiercingWail/MonarchsGaze 约定:图标=减益、词条=「失去力量」、回合末自动恢复)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class TangleSlash : AyakaCardBase
@@ -38,7 +39,7 @@ public sealed class TangleSlash : AyakaCardBase
             .WithHitCount(HitCount)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await PowerCmd.Apply<TangleSlashStrengthPower>(choiceContext, base.Owner.Creature, -TemporaryStrengthLoss, base.Owner.Creature, this);
+        await PowerCmd.Apply<TangleSlashStrengthPower>(choiceContext, base.Owner.Creature, TemporaryStrengthLoss, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

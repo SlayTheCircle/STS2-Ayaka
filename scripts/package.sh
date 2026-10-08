@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# 双变体打包:对每个游戏目标完整构建一次,产出
-#   ① 每目标安装 ZIP(GitHub Release 用,平铺布局,清单 min_game_version 按目标改写)
-#   ② 工坊变体布局目录+ZIP(根引导壳 + lib/game-<目标>/,publish.sh 消费)
-# 命名从实际清单读取,不执行上传。MOD_PACKAGE_CHANNEL=release 时安装说明用公开渠道措辞。
+# 双变体打包:对每个游戏目标完整构建一次。默认(内部候选)只产出自适应单一安装包
+#   —— 工坊变体布局 ZIP(根引导壳按运行时游戏版本选 lib/game-<目标>/ 变体)。
+#   平铺单变体包有版本错配风险(2026-10-06「0.107.1 DLL 落进 0.111.0 运行时」事故类型),
+#   内部交付一律不用——Dehya/Charlotte/Navia 交付惯例。
+#   MOD_PACKAGE_CHANNEL=release 时额外产出每目标平铺安装 ZIP(GitHub Release 附件用,
+#   清单 min_game_version 按目标改写)。命名从实际清单读取,不执行上传。
 # 目标引用目录可用 MOD_GAME_REFS_1110 / MOD_GAME_REFS_1071 覆盖(默认本机 libs/,CI 指向 checkout)。
 set -euo pipefail
 source "$(dirname "$0")/dev-env.sh"
@@ -72,23 +74,36 @@ install_notice = (
 if not channel_release:
     install_notice += ' This is an internal candidate; see release notes for acceptance and compatibility.'
 
+# 内部交付说明:放自适应包 ZIP 根(模组文件夹外),依赖下限从清单派生避免硬编码腐化。
+dep = next((d for d in base.get('dependencies', []) if 'RitsuLib' in d['id']), None)
+dep_line = (f"依赖 {dep['id']} {dep['min_version']}+(创意工坊订阅并保持自动更新)。"
+            if dep else '安装 RitsuLib 依赖。')
+internal_handoff_notice = (
+    f'内部候选包(自适应游戏版本):把 {mod_id}/ 文件夹放进游戏 mods/ 目录即可;'
+    '0.107.1 与 0.111.0 运行时由根引导壳自动选择 lib/game-<目标>/ 变体,无需区分游戏版本。'
+    f'{dep_line}'
+    '先关闭游戏再安装。软件部分 MIT 授权,见包内 LICENSE / LICENSING.md / THIRD_PARTY_NOTICES.md;美术素材不在软件授权范围内。'
+)
+
 licenses = {name: root / name for name in ('LICENSE', 'LICENSING.md', 'THIRD_PARTY_NOTICES.md')}
 dist = root / 'mods-dist'
 artifacts = []
 
-# ① 每目标安装 ZIP(平铺,清单按目标改写 min_game_version)
-for target in targets:
-    src = stage / target
-    manifest = dict(base)
-    manifest['min_game_version'] = target
-    archive = dist / f'{mod_id}-{version}-game-{target}.zip'
-    pairs = [(src / f'{mod_id}.dll', f'{mod_id}/{mod_id}.dll'),
-             (src / f'{mod_id}.pck', f'{mod_id}/{mod_id}.pck')]
-    pairs += [(path, f'{mod_id}/{name}') for name, path in licenses.items()]
-    write_zip(archive, pairs,
-              {f'{mod_id}/{mod_id}.json': json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
-               f'{mod_id}/INSTALL.txt': install_notice + '\n'})
-    artifacts.append(archive)
+# ① 每目标安装 ZIP(平铺,清单按目标改写 min_game_version)——仅公开渠道产出;
+#    内部候选不出平铺包(单变体包装错游戏版本即崩,交付一律用 ② 的自适应单一包)。
+if channel_release:
+    for target in targets:
+        src = stage / target
+        manifest = dict(base)
+        manifest['min_game_version'] = target
+        archive = dist / f'{mod_id}-{version}-game-{target}.zip'
+        pairs = [(src / f'{mod_id}.dll', f'{mod_id}/{mod_id}.dll'),
+                 (src / f'{mod_id}.pck', f'{mod_id}/{mod_id}.pck')]
+        pairs += [(path, f'{mod_id}/{name}') for name, path in licenses.items()]
+        write_zip(archive, pairs,
+                  {f'{mod_id}/{mod_id}.json': json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
+                   f'{mod_id}/INSTALL.txt': install_notice + '\n'})
+        artifacts.append(archive)
 
 # ② 工坊变体布局:根 = 引导壳 dll + 与目标无关的共享 pck(has_pck=true 走游戏原生挂载);
 #    lib/game-<目标>/ 只放变体 dll。内容程序集须由 Loader 登记到游戏模型扫描通道。
@@ -121,23 +136,26 @@ with zipfile.ZipFile(workshop_zip, 'w', zipfile.ZIP_DEFLATED) as package:
     for path in sorted(workshop.rglob('*')):
         if path.is_file():
             package.write(path, path.relative_to(workshop.parent))
+    if not channel_release:
+        # 仅写入 ZIP,不落工坊布局目录——该目录由 publish.sh 消费,保持与线上一致。
+        package.writestr('INSTALL.txt', internal_handoff_notice + '\n')
 artifacts.append(workshop_zip)
 
 for archive in artifacts:
     checksum = sha256(archive)
     (archive.with_suffix(archive.suffix + '.sha256')).write_text(f'{checksum}  {archive.name}\n', encoding='utf-8')
-    print(f'{"公开渠道候选包" if channel_release else "内部候选包"}: {archive.name}  SHA-256 {checksum[:16]}…')
+    print(f'{"公开渠道候选包" if channel_release else "内部候选包(自适应单一包,交付用此包)"}: {archive.name}  SHA-256 {checksum[:16]}…')
 print(f'包内清单版本: {version}; 变体目标: {", ".join(targets)}')
 print(f'工坊布局目录: mods-dist/workshop/{mod_id}(根引导壳 + lib/game-<目标>/)')
 if channel_release:
     print('本脚本不上传,发布由 Release 工作流与维护者验收完成。')
 else:
-    print('未上传,素材授权与正式发布范围待确认。')
+    print('内部候选只产自适应单一包;平铺单变体包仅公开渠道(Release 工作流)产出。未上传。')
 PYCODE
 
 # 中间态清理:两次目标构建共用 build.sh 的平铺输出目录 mods-dist/$MOD_ID/,
 # 流程结束时其尾态恒为最后一个目标的产物——中性目录名装着特定目标的 DLL,
 # 是「拿错产物」陷阱(2026-10-06 实证:压测环境从该目录装配,0.107.1 DLL 落进
 # 0.111.0 运行时,攻击管线 MissingMethodException)。打包流程的产物以
-# variants/<目标>/ 与三份 ZIP 为准;单目标场景的平铺输出由 build.sh 自行生成,不受影响。
+# variants/<目标>/ 与对应通道的 ZIP 为准;单目标场景的平铺输出由 build.sh 自行生成,不受影响。
 rm -rf "$MOD_ROOT/mods-dist/$MOD_ID"
