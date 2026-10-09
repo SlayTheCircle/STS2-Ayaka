@@ -111,6 +111,83 @@
         64
       ],
       "transparent": true
+    },
+    "res://STS2-Ayaka/images/characters/ayaka_char_select.png": {
+      "size": [
+        264,
+        390
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/characters/ayaka_char_select_locked.png": {
+      "size": [
+        264,
+        390
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/hands/ayaka_point.png": {
+      "size": [
+        422,
+        1200
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/hands/ayaka_rock.png": {
+      "size": [
+        422,
+        1200
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/hands/ayaka_paper.png": {
+      "size": [
+        422,
+        1200
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/hands/ayaka_scissors.png": {
+      "size": [
+        422,
+        1200
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/powers/MutualBenefitPower.png": {
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/powers/MaintenanceOilPower.png": {
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/powers/WeakPointDefensePower.png": {
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/powers/BladeResolvePower.png": {
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/powers/StillnessEnergyPower.png": {
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true
     }
   },
   "files": [

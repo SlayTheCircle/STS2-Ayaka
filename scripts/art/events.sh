@@ -13,6 +13,9 @@ for pair in DiligentSteps:STS2_AYAKA_EVENT_DILIGENT_STEPS \
             BeggersAlms:STS2_AYAKA_EVENT_BEGGERS_ALMS; do
     cls="${pair%%:*}"
     entry="${pair#*:}"
-    cp "$DST/events/$cls.png" "$MOD_ROOT/assets/global/images/events/$(tr 'A-Z' 'a-z' <<< "$entry").png"
+    mirror="$MOD_ROOT/assets/global/images/events/$(tr 'A-Z' 'a-z' <<< "$entry").png"
+    if [[ ! -f "$mirror" ]] || ! cmp -s "$DST/events/$cls.png" "$mirror"; then
+        cp "$DST/events/$cls.png" "$mirror"
+    fi
 done
 echo "事件肖像: ${#EVENTS[@]} 张 + 罗盘全局镜像 3 张"
