@@ -13,18 +13,20 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
 using AyakaMod.Content.Keywords;
 using AyakaMod.Content.Mechanics;
+using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 剑影缭乱(罕见攻击):造成 5 点伤害,抽 1 张牌。轻击:额外抽 3 张牌,本回合内你不能再抽牌。
-/// 重击:造成 9 点伤害。升级 8 伤害 / 抽 2 张。禁抽走原版 NoDrawPower(回合末自移除)。
+/// 重击:额外造成一段 9 点伤害。升级 8 伤害 / 抽 2 张。禁抽走原版 NoDrawPower(回合末自移除)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class SwordShadowBlur : AyakaCardBase
 {
-    private const int LightBonusDraw = 3;
-    private const decimal HeavyBonusDamage = 9m;
+    public override ParityEffects NativeParityEffects => ParityEffects.Both;
+
+    internal const int LightBonusDraw = 3;
 
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
@@ -33,6 +35,7 @@ public sealed class SwordShadowBlur : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new DamageVar(5m, ValueProp.Move),
+        new ExtraDamageVar(9m),
         new CardsVar(1),
     };
 
@@ -55,7 +58,7 @@ public sealed class SwordShadowBlur : AyakaCardBase
         });
         await AyakaParity.ApplyEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, async () =>
         {
-            await DamageCmd.Attack(HeavyBonusDamage).FromCard(this, cardPlay).Targeting(cardPlay.Target)
+            await DamageCmd.Attack(base.DynamicVars["ExtraDamage"].BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
         });

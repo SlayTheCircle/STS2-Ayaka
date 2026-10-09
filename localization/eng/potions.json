@@ -1,6 +1,6 @@
 {
   "STS2_AYAKA_POTION_MAINTENANCE_OIL.title": "Maintenance Oil",
-  "STS2_AYAKA_POTION_MAINTENANCE_OIL.description": "When used, the next Light Hit or Heavy Hit effect triggers 3 times instead.",
+  "STS2_AYAKA_POTION_MAINTENANCE_OIL.description": "When used, the next [gold]Light Hit[/gold] or [gold]Heavy Hit[/gold] effect triggers 3 times instead.",
   "STS2_AYAKA_POTION_CLEAR_TEA.title": "Clear Tea",
   "STS2_AYAKA_POTION_CLEAR_TEA.description": "When used, heal {Heal:diff()} HP and gain {RegenPower:diff()} [gold]Regen[/gold].",
   "STS2_AYAKA_POTION_FONTAINE_INCENSE.title": "Fontaine Incense",

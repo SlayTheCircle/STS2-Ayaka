@@ -33,5 +33,7 @@
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET.description": "Choose 2 Strikes or Defends to enchant with Spiral.",
   "SPIRALING_WHIRLPOOL.pages.AYAKA_QUIET.description": "You pack up and rest for a while.\n\nThe chill of the water stills your thoughts. You close your eyes...\n\nYour mind feels much clearer.",
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.title": "Locked",
-  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.description": "You have no Strikes or Defends that can be Enchanted."
+  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.description": "You have no Strikes or Defends that can be Enchanted.",
+  "STS2_AYAKA_EVENT_RUSHING_RIVER.pages.INITIAL.options.WADE_FREE.title": "Wade across",
+  "STS2_AYAKA_EVENT_RUSHING_RIVER.pages.INITIAL.options.WADE_FREE.description": "Your deck has no Attack cards. Nothing needs to be removed."
 }

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -19,6 +20,11 @@ namespace AyakaMod.Content.Potions;
 [RegisterPotion(typeof(AyakaPotionPool))]
 public sealed class ClearTea : AyakaPotionBase
 {
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromPower<RegenPower>(),
+    };
+
     public override PotionRarity Rarity => PotionRarity.Common;
 
     public override PotionUsage Usage => PotionUsage.CombatOnly;

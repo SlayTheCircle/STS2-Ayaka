@@ -33,5 +33,6 @@ public static class ModEntry
         // 自带 Harmony 补丁:ModInitializer 通道与游戏自动 PatchAll 是官方二选一语义——
         // 本类有 [ModInitializer] 则游戏只调 Init() 不再自动 PatchAll;有补丁类时必须在此手动补。
         new Harmony(ModId + ".patches").PatchAll(typeof(ModEntry).Assembly);
+        Content.Integrations.RandomForeseer.ForeseerIntegration.Subscribe();
     }
 }

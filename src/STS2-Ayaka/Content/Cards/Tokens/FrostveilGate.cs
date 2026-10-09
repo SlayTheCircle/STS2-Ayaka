@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -44,6 +45,11 @@ public sealed class FrostveilGate : AyakaCardBase
         CardKeyword.Retain,
     };
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+    };
+
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new DamageVar(5m, ValueProp.Unpowered | ValueProp.Move),
@@ -79,6 +85,13 @@ public sealed class FrostveilGate : AyakaCardBase
         }
         CardModel copy = CreateClone();
         copy.DynamicVars.Damage.BaseValue = base.DynamicVars.Damage.BaseValue + GrowthPerExhaust;
-        await CardPileCmd.AddGeneratedCardToCombat(copy, PileType.Discard, base.Owner);
+        CardPileAddResult result = await CardPileCmd.AddGeneratedCardToCombat(copy, PileType.Discard, base.Owner);
+        // Both targets omit the animated add-finished callback for a new card going directly
+        // into discard (no old pile and no NCard). The instance/history are correct, but the
+        // combat pile counter listens to this completion event rather than ContentsChanged.
+        if (result.success && copy.Pile?.Type == PileType.Discard)
+        {
+            copy.Pile.InvokeCardAddFinished();
+        }
     }
 }

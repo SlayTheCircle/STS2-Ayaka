@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -14,17 +15,20 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
 using AyakaMod.Content.Keywords;
 using AyakaMod.Content.Mechanics;
+using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 强攻代守(稀有攻击):造成 16 点伤害,抽 1 张牌。轻击:造成的伤害下降 8 点。
-/// 如果你没有格挡,获得 15 点格挡,丢弃 1 张牌。升级 18 伤害。
-/// 「没有格挡」在伤害结算后判定(轻击段);弃 1 张为自选。
+/// 如果你没有格挡,获得 15 点格挡,可丢弃至多1张牌。升级 18 伤害。
+/// 「没有格挡」在伤害结算后判定(轻击段);弃牌可选0到1张。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class AssaultCover : AyakaCardBase
 {
+    public override ParityEffects NativeParityEffects => ParityEffects.Light;
+
     private const decimal LightDamagePenalty = 8m;
     private const decimal NoBlockCover = 15m;
     private const int CardsToDiscard = 1;
@@ -59,8 +63,8 @@ public sealed class AssaultCover : AyakaCardBase
         if (lightFires > 0 && base.Owner.Creature.Block <= 0m)
         {
             await CreatureCmd.GainBlock(base.Owner.Creature, new BlockVar(NoBlockCover, ValueProp.Move), cardPlay);
-            await CardCmd.Discard(choiceContext, await CardSelectCmd.FromHandForDiscard(
-                choiceContext, base.Owner, new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, CardsToDiscard), null, this));
+            await CardCmd.Discard(choiceContext, await OptionalSelection.FromHandForDiscard(
+                choiceContext, base.Owner, new CardSelectorPrefs(OptionalSelection.DiscardPrompt, 0, CardsToDiscard) { Cancelable = true }, null, this));
             await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, lightFires);
         }
         else if (lightFires > 0)

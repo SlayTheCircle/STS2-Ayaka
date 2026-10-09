@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -15,7 +16,7 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 剑势如虹(普通攻击):造成 12 点伤害,丢弃 1 张牌。升级 15。
+/// 剑势如虹(普通攻击):造成 12 点伤害,可丢弃至多1张牌。升级 15。
 /// 丢弃为玩家自选(原版 Prepared 弃牌选择先例)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
@@ -36,8 +37,8 @@ public sealed class BladeSurge : AyakaCardBase
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await CardCmd.Discard(choiceContext, await CardSelectCmd.FromHandForDiscard(
-            choiceContext, base.Owner, new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, CardsToDiscard), null, this));
+        await CardCmd.Discard(choiceContext, await OptionalSelection.FromHandForDiscard(
+            choiceContext, base.Owner, new CardSelectorPrefs(OptionalSelection.DiscardPrompt, 0, CardsToDiscard) { Cancelable = true }, null, this));
     }
 
     protected override void OnUpgrade()

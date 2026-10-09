@@ -11,6 +11,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
 using AyakaMod.Content.Keywords;
 using AyakaMod.Content.Mechanics;
+using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Cards;
 
@@ -22,6 +23,8 @@ namespace AyakaMod.Content.Cards;
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class BinghuaFlurry : AyakaCardBase
 {
+    public override ParityEffects NativeParityEffects => ParityEffects.Light;
+
     private const int LightDrawReduction = 2;
     private const decimal LightEnergyRestored = 1m;
     private const decimal CostThreshold = 1m;

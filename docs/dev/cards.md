@@ -20,6 +20,12 @@
   - **非卡牌模型（遗物／能力／药水／附魔）没有该管线**，须在 `AdditionalHoverTips`（模板基类）或 `ExtraHoverTips`（附魔）显式挂词条——`<Short>Keywords.HoverTips(...)` 助手转发 RitsuLib `ToHoverTips()`。
 - **卡牌名词**（token 卡等）→ **卡面预览**（原版「精准」引小刀同款）：`AdditionalHoverTips => new[] { HoverTipFactory.FromCard<TokenCard>() }`（IHoverTip 不可单值直赋，必须包数组）。
 
+原版两目标的「刀扇」同样用`FromCard<Shiv>()`显示小刀整卡；不能用同名文字解释替代卡面。`FromCard`只返回卡面，需要同时展开该卡词条时使用`FromCardWithCardHoverTips`。家族／标签名称不是一张具体卡名，应说明实际覆盖范围；一个句子同时引用家族并生成具体卡牌时分别表达这两层含义。
+
+原版力量／易伤等使用`HoverTipFactory.FromPower<T>()`；动作中引用／授予消耗、虚无、保留使用额外`FromKeyword`，不得为了解释把关键词加到施加卡本身而改变玩法。直接格挡由`GainsBlock`自动提供解释，延迟或Power提供的格挡另挂`Static(Block)`。`PowerVar<T>`只负责变量；RitsuLib有显式动态变量提示注册通道，本仓没有接入，不能假定它自动提供Power解释。金字只是富文本格式，不决定提示集合。
+
+本项目家族及初始四件套范围通过`Content/HoverTips/AyakaFamilyHoverTips`显式挂文字解释，双语词条位于`card_keywords.json`；这些词条不注册为卡牌关键词，不改变成员或玩法。正文中实际效果／引用术语使用gold；无额外效果占位行、能量消耗或效果消费不能机械当作轻重资格或Exhaust词条。两版原版卡面容器实际竖排，多个预览须评估视口高度；不把集合概念写成多个具体卡名后留下必然溢出的预览。
+
 解释文本的唯一权威来源：`localization/{lang}/card_keywords.json`（键 `STS2_<MOD>_KEYWORD_*.title/.description`，在 ModEntry 注册）。**修改机制实现时必须同步核对解释文本**，文案不准就是事故。描述正文里的名词用 `[gold]名词[/gold]` 高亮。
 
 ## 2. 支援系（附魔底盘，vanilla 原生）
@@ -50,6 +56,7 @@
 - 类型：攻击=Attack 技能=Skill 能力=Power
 - 稀有度：**普通=Common，罕见=Uncommon，稀有=Rare**（白卡／蓝卡／金卡）
 - 关键词（加进 `CanonicalKeywords`）：消耗=Exhaust 虚无=Ethereal 固有=Innate 保留=Retain
+- 原生关键词的独立卡面说明由游戏根据实际关键词自动插入，正文不要另写“消耗。”“保留。”“固有。”“虚无。”“不能被打出。”，避免重复和状态变化后说明失真。描述消耗其他牌、条件性消耗自身、保留整手牌或授予关键词的效果句仍须保留；此规则同时适用于两种语言。
 - 打击类卡必须显式声明 `protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Strike };`。原版打击木偶等联动读取 `Tags`，不按本地化名称或 C# 类名判断。新增或改名时按设计确认归属，不能按某种语言的标题自动推断。
 - 目标：自身=Self 单体敌人=AnyEnemy
 - 获得格挡的卡：`public override bool GainsBlock => true;`
@@ -70,6 +77,8 @@
 ## 5. 本地化
 
 卡牌键 `STS2_<MOD>_CARD_<类名蛇形大写>.{title,description}`；可见 Power 三键 `{title,description,smartDescription}`。描述里的动态数值用 `{VarName:diff()}`（audit-placeholders 校验变量存在）。**PowerVar 占位符用类名不经前缀**（`{LoadPower:diff()}` 形态）。中英两表键集必须一致（audit-assets 校验）。
+
+本Mod卡牌及配套Power的手动选择允许0到上限：`new CardSelectorPrefs(prompt, 0, max) { Cancelable = true }`。提示明确可选；空结果不提前终止整张卡的无条件后续，依动作量的收益按实际数量。轻重击卡在`NativeParityEffects`声明可执行侧，教学关键词不构成资格；原版生命周期与纯预览共用Parity子模块，费用查询不得消费状态。
 
 选牌提示由 CardModel.SelectionScreenPrompt 读取 cards 表的 `Entry.selectionScreenPrompt`，不是 card_selection 表的同名裸键。完整示例见 [ExampleCopyCard](../../examples/cards/ExampleCopyCard.cs)及其双语文本。
 

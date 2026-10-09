@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -27,7 +28,7 @@ public sealed class BladeFinessePower : AyakaPowerBase, AyakaParity.IParityListe
     public override PowerStackType StackType => PowerStackType.Single;
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        AyakaKeywords.HoverTips(Keywords.AyakaKeywords.HeavyHit);
+        AyakaKeywords.HoverTips(Keywords.AyakaKeywords.HeavyHit).Concat(new[] { HoverTipFactory.FromPower<VulnerablePower>() });
 
     public async Task OnParityTriggered(PlayerChoiceContext choiceContext, AyakaParity.HitKind kind, CardModel card)
     {

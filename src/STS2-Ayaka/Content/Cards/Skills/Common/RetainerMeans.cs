@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -14,6 +15,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
 using AyakaMod.Content.Keywords;
 using AyakaMod.Content.Mechanics;
+using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Cards;
 
@@ -24,6 +26,8 @@ namespace AyakaMod.Content.Cards;
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class RetainerMeans : AyakaCardBase
 {
+    public override ParityEffects NativeParityEffects => ParityEffects.Light;
+
     private const decimal LightVulnerablePenalty = 1m;
 
     /// <summary>轻击易伤减层公式:实算与预览共用。</summary>
@@ -33,6 +37,12 @@ public sealed class RetainerMeans : AyakaCardBase
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit);
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromPower<VulnerablePower>(),
+        HoverTipFactory.FromPower<WeakPower>(),
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {

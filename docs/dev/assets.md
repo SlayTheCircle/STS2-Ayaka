@@ -21,6 +21,8 @@
 | 能量图标 | big 256²，text 24² | images/energy/ |
 | 世界线立绘 | 1672×941 | 全局 images/timeline/epoch_portraits/ |
 | 事件肖像 | 1672×941 母版，由事件图窗适配 | images/events/类名.png |
+| 顶部头像／轮廓 | 88²，等比留边，头像场景消费 | images/characters/ |
+| 地图标记 | 64²，等比透明留边 | images/characters/ |
 | 选人半身 | 手工母版 637×917，派生宽 264 | images/characters/ |
 
 普通资源挂在 `res://$MOD_ID/`；世界线立绘按引擎推导使用全局路径。源图先由 Godot 导入，PCK 包含侧车和 .godot/imported 编译纹理；有侧车的源 PNG 不重复入包。

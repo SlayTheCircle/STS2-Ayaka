@@ -1,3 +1,6 @@
+using AyakaMod.Content.Keywords;
+using MegaCrit.Sts2.Core.HoverTips;
+using System.Collections.Generic;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
 
@@ -14,4 +17,7 @@ public sealed class MaintenanceOilPower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Single;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        AyakaKeywords.HoverTips(AyakaKeywords.LightHit, AyakaKeywords.HeavyHit);
 }

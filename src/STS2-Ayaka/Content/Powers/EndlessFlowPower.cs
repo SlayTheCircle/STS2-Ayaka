@@ -1,3 +1,6 @@
+using AyakaMod.Content.HoverTips;
+using MegaCrit.Sts2.Core.HoverTips;
+using System.Collections.Generic;
 using System.Linq;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
@@ -21,6 +24,12 @@ public sealed class EndlessFlowPower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Single;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Strike,
+        AyakaFamilyHoverTips.Defend,
+    };
 
     public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
     {

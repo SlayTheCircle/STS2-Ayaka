@@ -82,6 +82,13 @@ Loader 按两版共有的 API 下限 0.107.1 编译：`scripts/build-loader.sh` 
 
 `deploy.sh [游戏目录] [候选Mod目录]` 接受平铺或变体布局目录。两次进程检测分别在备份前和复制前执行，检测失败或游戏运行时停止。旧安装与 SHA-256 记录保存在 `local_dev/deployments/`，位于游戏扫描的 mods 树之外；完整复制嵌套目录后核对文件集合及字节。失败时保留备份和候选清单供诊断，再次部署前仍需关闭游戏。
 
+默认候选目录是单目标`build.sh`的`mods-dist/$MOD_ID/`。`package.sh`完成后会清理该平铺中间目录；部署双变体候选时明确指定工坊布局目录，并先取得部署授权：
+
+```bash
+source scripts/dev-env.sh
+./scripts/deploy.sh "$GAME_DIR" "$MOD_ROOT/mods-dist/workshop/$MOD_ID"
+```
+
 工坊脚手架要求显式 tag 和 `WORKSHOP_OWNER`。已有 `publishedfileid.txt` 必须是有效的非零 ID；上传前通过 Steam 官方元数据 API 核对 ID、应用、所有者、简介正文与链接。仅统一换行与首尾空白，正文变更需先同步。网络失败会中止本次发布；读取缓存登录状态由 SteamCMD 完成，脚本保留已有缓存。
 
 更新仅写入内容、已核对的简介及可选 `changenote.txt`，保留线上标题、封面和可见性。首次创建从 SteamCMD 回写的 VDF 提取物品 ID，随后执行线上核对；如未读到 ID，按提示查找已创建的物品并回填，避免重复首发。已有派生仓的私有脚本按差异更新，初始化保留已有文件。

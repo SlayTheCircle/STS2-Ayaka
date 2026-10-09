@@ -3,10 +3,13 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
+using AyakaMod.Content.HoverTips;
 using AyakaMod.Content.Powers;
 
 namespace AyakaMod.Content.Cards;
@@ -17,6 +20,12 @@ namespace AyakaMod.Content.Cards;
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class DailyDiligence : AyakaCardBase
 {
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromPower<StrengthPower>(),
+        AyakaFamilyHoverTips.Strike,
+    };
+
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new PowerVar<DailyDiligencePower>(1m),

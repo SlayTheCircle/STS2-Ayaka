@@ -1,3 +1,6 @@
+using AyakaMod.Content.HoverTips;
+using MegaCrit.Sts2.Core.HoverTips;
+using System.Collections.Generic;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -17,6 +20,11 @@ public sealed class TechniqueStrikePower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Strike,
+    };
 
     public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
     {

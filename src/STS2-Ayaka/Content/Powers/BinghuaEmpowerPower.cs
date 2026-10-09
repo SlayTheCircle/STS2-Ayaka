@@ -1,3 +1,5 @@
+using AyakaMod.Content.HoverTips;
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Linq;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -20,6 +22,11 @@ public sealed class BinghuaEmpowerPower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Binghua,
+    };
 
     protected override decimal ModifyDamageAdditiveCore(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card, CardPlay? cardPlay)
         => dealer == base.Owner && card is not null && card.Owner.Creature == base.Owner && AyakaFamilies.IsBinghua(card)

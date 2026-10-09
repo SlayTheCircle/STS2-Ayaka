@@ -83,7 +83,37 @@
         1672,
         941
       ]
+    },
+    "res://STS2-Ayaka/images/characters/ayaka_attack.png": {
+      "size": [
+        1024,
+        1536
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/characters/ayaka_icon.png": {
+      "size": [
+        88,
+        88
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/characters/ayaka_icon_outline.png": {
+      "size": [
+        88,
+        88
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/characters/ayaka_map_marker.png": {
+      "size": [
+        64,
+        64
+      ],
+      "transparent": true
     }
   },
-  "files": []
+  "files": [
+    "res://STS2-Ayaka/scenes/characters/ayaka_icon.tscn"
+  ]
 }

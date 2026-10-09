@@ -3,12 +3,14 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
 using AyakaMod.Content.Keywords;
 using AyakaMod.Content.Mechanics;
+using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Cards;
 
@@ -19,12 +21,19 @@ namespace AyakaMod.Content.Cards;
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class FrostwindTorrent : AyakaCardBase
 {
+    public override ParityEffects NativeParityEffects => ParityEffects.Heavy;
+
     private const int HeavyBonusDraw = 1;
     private const int HeavyGatesToDraw = 1;
 
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.HeavyHit);
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromCard<FrostveilGate>(),
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new CardsVar(2) };
 

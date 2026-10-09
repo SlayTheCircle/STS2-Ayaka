@@ -1,3 +1,5 @@
+using AyakaMod.Content.HoverTips;
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -25,6 +27,12 @@ public sealed class FrostwindWardPower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Frostwind,
+        HoverTipFactory.Static(StaticHoverTip.Block),
+    };
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

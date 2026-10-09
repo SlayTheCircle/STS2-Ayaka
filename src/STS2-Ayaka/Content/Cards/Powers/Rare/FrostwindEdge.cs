@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -12,33 +13,33 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 覆雪成冰(稀有能力):将 2 张[霜见雪关扉]置于你的抽牌堆。回合结束时,若你的手中至少有
-/// 4 张[霜见雪关扉],对所有敌人造成 8 点伤害。升级伤害 10。稀有度按主表/花名册=稀有
-/// (2026-10-07 审查修正,原实现误写罕见)。
+/// 霜风锐势(稀有能力):[霜见雪关扉]造成的伤害 +6。升级 +8。系族:[霜风](K5)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
-public sealed class SnowcrestIce : AyakaCardBase
+public sealed class FrostwindEdge : AyakaCardBase
 {
-    private const int GatesToDraw = 2;
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromCard<FrostveilGate>(),
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<SnowcrestIcePower>(8m),
+        new PowerVar<FrostwindEdgePower>(6m),
     };
 
-    public SnowcrestIce()
+    public FrostwindEdge()
         : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CardPileCmd.AddToCombatAndPreview<FrostveilGate>(base.Owner.Creature, PileType.Draw, GatesToDraw, base.Owner);
-        await PowerCmd.Apply<SnowcrestIcePower>(choiceContext, base.Owner.Creature, base.DynamicVars["SnowcrestIcePower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<FrostwindEdgePower>(choiceContext, base.Owner.Creature, base.DynamicVars["FrostwindEdgePower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["SnowcrestIcePower"].UpgradeValueBy(2m);
+        base.DynamicVars["FrostwindEdgePower"].UpgradeValueBy(2m);
     }
 }

@@ -1,3 +1,6 @@
+using AyakaMod.Content.HoverTips;
+using MegaCrit.Sts2.Core.HoverTips;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,7 +17,7 @@ namespace AyakaMod.Content.Powers;
 
 /// <summary>
 /// 冰华绚烂(能力卡[冰华绚烂]施加):你打出[打击]时,抽 1 张[防御];你打出[防御]时,抽 1 张[打击]。
-/// 「抽1张[防御]」按系族检索抽牌堆置入手牌实现(抽牌堆无该系族则跳过;实现口径记裁定档)。
+/// 真实定向抽牌；抽牌堆无目标而弃牌堆有时洗回一次，无目标不生成。
 /// </summary>
 [RegisterPower]
 public sealed class BinghuaBrilliancePower : AyakaPowerBase
@@ -23,6 +26,12 @@ public sealed class BinghuaBrilliancePower : AyakaPowerBase
 
     public override PowerStackType StackType => PowerStackType.Single;
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Strike,
+        AyakaFamilyHoverTips.Defend,
+    };
+
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         Player? player = base.Owner.Player;
@@ -30,18 +39,13 @@ public sealed class BinghuaBrilliancePower : AyakaPowerBase
         {
             return;
         }
-        CardModel? match = null;
         if (AyakaFamilies.IsStrike(cardPlay.Card))
         {
-            match = PileType.Draw.GetPile(player).Cards.FirstOrDefault((CardModel c) => AyakaFamilies.IsDefend(c));
+            await Mechanics.Draw.DirectedDraw.DrawFirst(choiceContext, player, AyakaFamilies.IsDefend);
         }
         else if (AyakaFamilies.IsDefend(cardPlay.Card))
         {
-            match = PileType.Draw.GetPile(player).Cards.FirstOrDefault((CardModel c) => AyakaFamilies.IsStrike(c));
-        }
-        if (match is not null)
-        {
-            await CardPileCmd.Add(match, PileType.Hand);
+            await Mechanics.Draw.DirectedDraw.DrawFirst(choiceContext, player, AyakaFamilies.IsStrike);
         }
     }
 }

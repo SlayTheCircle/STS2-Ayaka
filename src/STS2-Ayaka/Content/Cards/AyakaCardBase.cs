@@ -1,3 +1,4 @@
+using AyakaMod.Content.Mechanics.Parity;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -15,6 +16,8 @@ public abstract class AyakaCardBase : ModCardTemplate
         : base(cost, type, rarity, target)
     {
     }
+
+    public virtual ParityEffects NativeParityEffects => ParityEffects.None;
 
     public override string? CustomPortraitPath
     {

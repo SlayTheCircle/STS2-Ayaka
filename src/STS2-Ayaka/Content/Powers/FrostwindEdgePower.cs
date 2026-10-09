@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.HoverTips;
+using System.Collections.Generic;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -19,6 +21,11 @@ public sealed class FrostwindEdgePower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromCard<Cards.FrostveilGate>(),
+    };
 
     protected override decimal ModifyDamageAdditiveCore(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card, CardPlay? cardPlay)
         => dealer == base.Owner && card is Cards.FrostveilGate ? base.Amount : 0m;

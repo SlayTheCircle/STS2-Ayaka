@@ -1,7 +1,9 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -14,7 +16,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace AyakaMod.Content.Powers;
 
 /// <summary>
-/// 冰封千里(能力卡[冰封千里]施加):回合开始时,选择 1 张手牌消耗,然后将 1 张[霜见雪关扉]
+/// 冰封千里(能力卡[冰封千里]施加):回合开始时,可消耗至多1张手牌,然后将 1 张[霜见雪关扉]
 /// 加入你的手牌。手牌为空则跳过消耗段,仍生成雪关扉。
 /// 回合开始走 AfterPlayerTurnStart(需要玩家选择;AfterSideTurnStart 不带选择语境)。
 /// </summary>
@@ -25,6 +27,12 @@ public sealed class FrozenMilesPower : AyakaPowerBase
 
     public override PowerStackType StackType => PowerStackType.Single;
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+        HoverTipFactory.FromCard<Cards.FrostveilGate>(),
+    };
+
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if (player != base.Owner.Player)
@@ -34,8 +42,8 @@ public sealed class FrozenMilesPower : AyakaPowerBase
         List<CardModel> hand = new List<CardModel>(PileType.Hand.GetPile(base.Owner.Player!).Cards);
         if (hand.Count > 0)
         {
-            IEnumerable<CardModel> chosen = await CardSelectCmd.FromHand(choiceContext, base.Owner.Player!,
-                new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1), null, this);
+            IEnumerable<CardModel> chosen = await OptionalSelection.FromHand(choiceContext, base.Owner.Player!,
+                new CardSelectorPrefs(OptionalSelection.ExhaustPrompt, 0, 1) { Cancelable = true }, null, this);
             foreach (CardModel card in chosen)
             {
                 await CardCmd.Exhaust(choiceContext, card);

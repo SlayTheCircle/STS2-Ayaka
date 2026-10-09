@@ -1,6 +1,6 @@
 {
   "STS2_AYAKA_POTION_MAINTENANCE_OIL.title": "刀剑保养油膏",
-  "STS2_AYAKA_POTION_MAINTENANCE_OIL.description": "使用时，下一次触发的轻击或重击的效果改为触发3次。",
+  "STS2_AYAKA_POTION_MAINTENANCE_OIL.description": "使用时，下一次触发的[gold]轻击[/gold]或[gold]重击[/gold]的效果改为触发3次。",
   "STS2_AYAKA_POTION_CLEAR_TEA.title": "清茶",
   "STS2_AYAKA_POTION_CLEAR_TEA.description": "使用时，恢复{Heal:diff()}点生命值，获得{RegenPower:diff()}层[gold]再生[/gold]。",
   "STS2_AYAKA_POTION_FONTAINE_INCENSE.title": "来自枫丹的香薰",

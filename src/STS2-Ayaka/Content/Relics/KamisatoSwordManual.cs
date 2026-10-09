@@ -1,3 +1,6 @@
+using MegaCrit.Sts2.Core.HoverTips;
+using AyakaMod.Content.HoverTips;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,6 +19,11 @@ namespace AyakaMod.Content.Relics;
 [RegisterRelic(typeof(AyakaRelicPool))]
 public sealed class KamisatoSwordManual : AyakaRelicBase
 {
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.StartingCards,
+    };
+
     private const int CardsDrawn = 1;
 
     public override RelicRarity Rarity => RelicRarity.Rare;

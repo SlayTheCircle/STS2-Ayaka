@@ -12,3 +12,8 @@ validate_mapping() {
 }
 for family in CARDS RELICS POTIONS POWERS ENCHANTMENTS; do validate_mapping "$family"; done
 if [[ -n "$SUPPORT_BADGE_SOURCE" ]]; then require_art_source "$SUPPORT_BADGE_SOURCE"; fi
+
+# 角色母版必须在写入任何派生成品前齐全。
+for source in 立绘/站姿.png 立绘/受击.png 立绘/倒下.png 立绘/商店.png 立绘/技能.png 立绘/攻击.png 立绘/火堆.png 图片/选人界面大图.png 图片/地图标记兼用头像.png; do
+    require_art_source "$source"
+done

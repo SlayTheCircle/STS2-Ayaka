@@ -1,6 +1,16 @@
 {
   "STS2_AYAKA_KEYWORD_LIGHT_HIT.title": "Light Hit",
-  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "The 1st, 3rd, 5th… card you play each turn is a Light Hit — it triggers that card's \"On a Light Hit:\" effect.",
+  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "By default, the 1st, 3rd, 5th… card you play each turn is a Light Hit. Resolve its \"On a Light Hit:\" effects, including granted effects. All cards played count; other effects may change or prevent the trigger.",
   "STS2_AYAKA_KEYWORD_HEAVY_HIT.title": "Heavy Hit",
-  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "The 2nd, 4th, 6th… card you play each turn is a Heavy Hit — it triggers that card's \"On a Heavy Hit:\" effect."
+  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "By default, the 2nd, 4th, 6th… card you play each turn is a Heavy Hit. Resolve its \"On a Heavy Hit:\" effects, including granted effects. All cards played count; other effects may change or prevent the trigger.",
+  "STS2_AYAKA_KEYWORD_FAMILY_STRIKE.title": "Strike Family",
+  "STS2_AYAKA_KEYWORD_FAMILY_STRIKE.description": "Cards with the Strike tag, including basic Strikes and other Strike cards. Strike cards from other characters also count. Upgrading does not change membership.",
+  "STS2_AYAKA_KEYWORD_FAMILY_DEFEND.title": "Defend Family",
+  "STS2_AYAKA_KEYWORD_FAMILY_DEFEND.description": "Cards with the Defend tag, including basic Defends and other Defend cards. Defend cards from other characters also count. Upgrading does not change membership.",
+  "STS2_AYAKA_KEYWORD_FAMILY_BINGHUA.title": "Frostbloom Family",
+  "STS2_AYAKA_KEYWORD_FAMILY_BINGHUA.description": "Ayaka cards with Frostbloom in their names belong to this family. They may also belong to the Strike or Defend family. Upgrading does not change membership.",
+  "STS2_AYAKA_KEYWORD_FAMILY_FROSTWIND.title": "Frostwind Family",
+  "STS2_AYAKA_KEYWORD_FAMILY_FROSTWIND.description": "Ayaka cards with Frostwind in their names belong to this family. They may also belong to the Strike or Defend family. Upgrading does not change membership.",
+  "STS2_AYAKA_KEYWORD_FAMILY_STARTING_CARDS.title": "Ayaka Starting Cards",
+  "STS2_AYAKA_KEYWORD_FAMILY_STARTING_CARDS.description": "The four card types in Ayaka's starting deck. Upgraded, copied, and generated copies also count; other starting card types do not."
 }

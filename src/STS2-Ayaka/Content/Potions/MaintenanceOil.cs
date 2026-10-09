@@ -1,3 +1,4 @@
+using AyakaMod.Content.Keywords;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -20,6 +21,9 @@ namespace AyakaMod.Content.Potions;
 [RegisterPotion(typeof(AyakaPotionPool))]
 public sealed class MaintenanceOil : AyakaPotionBase
 {
+    protected override IEnumerable<string> RegisteredKeywordIds
+        => new[] { AyakaKeywords.LightHit, AyakaKeywords.HeavyHit };
+
     public override PotionRarity Rarity => PotionRarity.Rare;
 
     public override PotionUsage Usage => PotionUsage.CombatOnly;

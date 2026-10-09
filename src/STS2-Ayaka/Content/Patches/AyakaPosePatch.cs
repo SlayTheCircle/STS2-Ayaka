@@ -14,8 +14,7 @@ namespace AyakaMod.Content.Patches;
 /// 多形态立绘姿势切换(DehyaPosePatch 范式移植,Charlotte 非 Spine 路线):非 Spine 小人的
 /// NCreature.SetAnimationTrigger 对 Sprite2D 是 no-op——本补丁在绫华收到 Attack/Cast/Hit 触发时
 /// 切换战斗小人 Sprite 纹理,短暂展示对应姿势立绘后切回站立图。
-/// 攻击姿态(C4 攻击立绘在途,待 Mirror 答复是否补):暂以技能立现代替攻击展示,交付后替换
-/// Poses["Attack"] 一行即可。
+/// Attack与Cast分别使用攻击和技能立绘。
 /// 死亡姿态:StartDeathAnim 对非 Spine 小人不发 "Dead" 触发——postfix 直接换倒下立绘不回切;
 /// StartReviveAnim 恢复站立。版本号防竞态/朝向符号保护/横构图高度补偿机制沿用 Dehya 已验证实现,
 /// 各姿势横向偏移与倒下落地偏移待游戏内目检校准(初值沿用 Dehya)。
@@ -26,7 +25,7 @@ internal static class AyakaPosePatch
 {
     private static readonly Dictionary<string, Texture2D?> Poses = new()
     {
-        ["Attack"] = Load("ayaka_skill"),
+        ["Attack"] = Load("ayaka_attack"),
         ["Cast"] = Load("ayaka_skill"),
         ["Hit"] = Load("ayaka_hit"),
         ["Dead"] = Load("ayaka_down"),

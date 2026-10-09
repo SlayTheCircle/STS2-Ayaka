@@ -1,6 +1,16 @@
 {
   "STS2_AYAKA_KEYWORD_LIGHT_HIT.title": "轻击",
-  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "你每回合打出的第1、3、5…张牌视为轻击，触发卡牌上「轻击时：」的效果。",
+  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "默认情况下，你每回合打出的第1、3、5…张牌视为轻击，结算该牌的「轻击时：」效果（包括授予的效果）。所有打出的牌都计数；其他效果可能改变或阻止触发。",
   "STS2_AYAKA_KEYWORD_HEAVY_HIT.title": "重击",
-  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "你每回合打出的第2、4、6…张牌视为重击，触发卡牌上「重击时：」的效果。"
+  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "默认情况下，你每回合打出的第2、4、6…张牌视为重击，结算该牌的「重击时：」效果（包括授予的效果）。所有打出的牌都计数；其他效果可能改变或阻止触发。",
+  "STS2_AYAKA_KEYWORD_FAMILY_STRIKE.title": "打击系",
+  "STS2_AYAKA_KEYWORD_FAMILY_STRIKE.description": "带有打击标签的卡牌，包括基础打击及其他打击系卡牌。其他角色的同系卡牌也适用；升级不改变归属。",
+  "STS2_AYAKA_KEYWORD_FAMILY_DEFEND.title": "防御系",
+  "STS2_AYAKA_KEYWORD_FAMILY_DEFEND.description": "带有防御标签的卡牌，包括基础防御及其他防御系卡牌。其他角色的同系卡牌也适用；升级不改变归属。",
+  "STS2_AYAKA_KEYWORD_FAMILY_BINGHUA.title": "冰华系",
+  "STS2_AYAKA_KEYWORD_FAMILY_BINGHUA.description": "名称含「冰华」的绫华卡牌属于冰华系。它们也可以同时属于打击或防御系；升级不改变归属。",
+  "STS2_AYAKA_KEYWORD_FAMILY_FROSTWIND.title": "霜风系",
+  "STS2_AYAKA_KEYWORD_FAMILY_FROSTWIND.description": "名称含「霜风」的绫华卡牌属于霜风系。它们也可以同时属于打击或防御系；升级不改变归属。",
+  "STS2_AYAKA_KEYWORD_FAMILY_STARTING_CARDS.title": "绫华初始卡牌",
+  "STS2_AYAKA_KEYWORD_FAMILY_STARTING_CARDS.description": "绫华开局时使用的四种卡牌。升级、复制或生成的同款牌仍适用；其他初始牌不计入。"
 }

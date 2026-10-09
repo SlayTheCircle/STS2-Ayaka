@@ -29,7 +29,7 @@ public abstract class AyakaPowerBase : ModPowerTemplate
     /// <summary>
     /// 伤害加成统一入口:0.111 的 AbstractModel.ModifyDamageAdditive 带 CardPlay 第六参,0.107.1 没有。
     /// 差异吸收在本基线,子类只覆写 Core,两个游戏目标共用同一份逻辑。
-    /// 0.107.1 侧拿不到 cardPlay(重击判定需要者自行用 KindOf 的历史查询兜底或接受降级)。
+    /// 0.107.1 实算通过Parity的原版打出上下文解析，伤害预览模式用于排除纯查询。
     /// </summary>
 #if !MOD_GAME_0107_1
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card, CardPlay? cardPlay)

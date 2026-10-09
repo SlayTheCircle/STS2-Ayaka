@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models;
@@ -24,6 +26,8 @@ namespace AyakaMod.Content.Cards;
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class TestTheEdge : AyakaCardBase
 {
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new[] { HoverTipFactory.FromPower<StrengthPower>() };
+
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new CardsVar(3) };
 
     public TestTheEdge()
@@ -33,8 +37,8 @@ public sealed class TestTheEdge : AyakaCardBase
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        IEnumerable<CardModel> chosen = await CardSelectCmd.FromHand(choiceContext, base.Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, base.DynamicVars.Cards.IntValue) { Cancelable = true }, null, this);
+        IEnumerable<CardModel> chosen = await OptionalSelection.FromHand(choiceContext, base.Owner,
+            new CardSelectorPrefs(OptionalSelection.DiscardPrompt, 0, base.DynamicVars.Cards.IntValue) { Cancelable = true }, null, this);
         List<CardModel> discarded = new List<CardModel>(chosen);
         await CardCmd.Discard(choiceContext, discarded);
         if (discarded.Count > 0)

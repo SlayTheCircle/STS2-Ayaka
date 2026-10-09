@@ -4,12 +4,14 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
+using AyakaMod.Content.HoverTips;
 using AyakaMod.Content.Powers;
 
 namespace AyakaMod.Content.Cards;
@@ -22,6 +24,12 @@ namespace AyakaMod.Content.Cards;
 public sealed class FrostwindGrit : AyakaCardBase
 {
     public override bool GainsBlock => true;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Frostwind,
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {

@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using AyakaMod.Content.Compat;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Scaffolding.Content;
@@ -23,6 +26,11 @@ public sealed class HeronCompassion : AyakaCardBase
     private const int ExhaustPerPile = 1;
     private const int CardsDrawnPerTwo = 1;
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+    };
+
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new CardsVar(ExhaustPerPile) };
 
     public HeronCompassion()
@@ -40,13 +48,15 @@ public sealed class HeronCompassion : AyakaCardBase
             {
                 continue;
             }
-            IEnumerable<CardModel> chosen = await CardSelectCmd.FromSimpleGrid(choiceContext,
+            IEnumerable<CardModel> chosen = await OptionalSelection.FromSimpleGrid(choiceContext,
                 new List<CardModel>(pile.Cards), base.Owner,
-                new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, base.DynamicVars.Cards.IntValue) { Cancelable = true });
+                new CardSelectorPrefs(OptionalSelection.ExhaustPrompt, 0, base.DynamicVars.Cards.IntValue) { Cancelable = true });
             foreach (CardModel card in chosen)
             {
-                await CardCmd.Exhaust(choiceContext, card);
-                totalExhausted++;
+                if (await CardActionResults.Exhaust(choiceContext, card))
+                {
+                    totalExhausted++;
+                }
             }
         }
         int drawCount = totalExhausted / 2 * CardsDrawnPerTwo;

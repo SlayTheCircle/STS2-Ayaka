@@ -1,7 +1,9 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -25,6 +27,11 @@ public sealed class DutyBoundPower : AyakaPowerBase
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+    };
+
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if (player != base.Owner.Player)
@@ -35,8 +42,8 @@ public sealed class DutyBoundPower : AyakaPowerBase
         List<CardModel> hand = new List<CardModel>(PileType.Hand.GetPile(player).Cards);
         if (hand.Count > 0)
         {
-            IEnumerable<CardModel> chosen = await CardSelectCmd.FromHand(choiceContext, player,
-                new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, CardsToExhaust) { Cancelable = true }, null, this);
+            IEnumerable<CardModel> chosen = await OptionalSelection.FromHand(choiceContext, player,
+                new CardSelectorPrefs(OptionalSelection.ExhaustPrompt, 0, CardsToExhaust) { Cancelable = true }, null, this);
             foreach (CardModel card in chosen)
             {
                 await CardCmd.Exhaust(choiceContext, card);

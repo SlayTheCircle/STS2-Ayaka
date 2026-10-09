@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,6 +39,13 @@ namespace AyakaMod.Content.Relics;
 /// </summary>
 public abstract class HeronTrinketBase : AyakaRelicBase, IRelicExtraIconAmountLabelsProvider
 {
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.Static(StaticHoverTip.Block),
+        HoverTipFactory.FromPower<StrengthPower>(),
+        HoverTipFactory.FromPower<DexterityPower>(),
+    };
+
     protected abstract int TempStrengthPerFirstBlock { get; }
 
     protected abstract int TempDexterityPerFirstAttackHit { get; }
@@ -108,6 +117,8 @@ public abstract class HeronTrinketBase : AyakaRelicBase, IRelicExtraIconAmountLa
 
     public override Task BeforeCombatStart()
     {
+        _blockTriggerRound = -1;
+        _hitTriggerRound = -1;
         InvokeDisplayAmountChanged();
         return Task.CompletedTask;
     }
@@ -117,6 +128,9 @@ public abstract class HeronTrinketBase : AyakaRelicBase, IRelicExtraIconAmountLa
         InvokeDisplayAmountChanged();
         return Task.CompletedTask;
     }
+
+    internal bool BlockTriggeredThisRound => _blockTriggerRound == Owner.Creature.CombatState?.RoundNumber;
+    internal bool HitTriggeredThisRound => _hitTriggerRound == Owner.Creature.CombatState?.RoundNumber;
 
     private int _blockTriggerRound = -1;
     private int _hitTriggerRound = -1;

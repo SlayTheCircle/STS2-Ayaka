@@ -33,5 +33,7 @@
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET.description": "选择2张打击或防御，为其附魔：涡旋。",
   "SPIRALING_WHIRLPOOL.pages.AYAKA_QUIET.description": "你收拾行李，就地休整了一番。\n\n湖水的冷冽让你的思绪平静下来，你闭上眼睛……\n\n感觉思维清晰了很多。",
   "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.title": "锁定",
-  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.description": "你的卡组中没有可以附魔的打击或防御。"
+  "SPIRALING_WHIRLPOOL.pages.INITIAL.options.AYAKA_QUIET_LOCKED.description": "你的卡组中没有可以附魔的打击或防御。",
+  "STS2_AYAKA_EVENT_RUSHING_RIVER.pages.INITIAL.options.WADE_FREE.title": "跋涉",
+  "STS2_AYAKA_EVENT_RUSHING_RIVER.pages.INITIAL.options.WADE_FREE.description": "卡组没有攻击牌，无需移除。"
 }

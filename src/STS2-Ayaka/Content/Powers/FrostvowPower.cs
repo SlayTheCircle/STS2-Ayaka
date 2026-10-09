@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,17 +15,21 @@ using MegaCrit.Sts2.Core.Models;
 namespace AyakaMod.Content.Powers;
 
 /// <summary>
-/// 霜雪誓约(能力卡[霜雪誓约]施加):每当你生成或消耗状态牌,给予随机敌人 1 层易伤。
+/// 霜雪誓约(能力卡[霜雪誓约]施加):每当你生成或消耗状态牌,给予随机一个敌人Amount层易伤。
 /// 生成含一切来源(雪关扉复制品入弃牌堆也算);随机敌人走原版 BeatDown 的 CombatTargets 抽取。
 /// </summary>
 [RegisterPower]
 public sealed class FrostvowPower : AyakaPowerBase
 {
-    private const int VulnerableStacks = 1;
-
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromPower<VulnerablePower>(),
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+    };
 
     public override async Task AfterCardGeneratedForCombat(CardModel card, Player? creator)
     {
@@ -57,7 +62,7 @@ public sealed class FrostvowPower : AyakaPowerBase
         Creature? target = player.RunState.Rng.CombatTargets.NextItem(enemies);
         if (target is not null)
         {
-            await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), target, VulnerableStacks, base.Owner, source);
+            await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), target, base.Amount, base.Owner, source);
         }
     }
 }

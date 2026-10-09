@@ -8,16 +8,19 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
 using AyakaMod.Content.Keywords;
 using AyakaMod.Content.Mechanics;
+using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 权衡利弊(罕见技能,1 费):轻击恢复 2 点能量;重击抽 2 张牌。
+/// 权衡利弊(稀有技能,1 费):轻击恢复 2 点能量;重击抽 2 张牌。
 /// 升级费用 1→0(主表 1 费、升级表 0 费,降费是唯一升级收益)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class WeighProsCons : AyakaCardBase
 {
+    public override ParityEffects NativeParityEffects => ParityEffects.Both;
+
     private const decimal LightEnergy = 2m;
     private const int HeavyCardsDrawn = 2;
 
@@ -26,7 +29,7 @@ public sealed class WeighProsCons : AyakaCardBase
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit, AyakaKeywords.HeavyHit);
 
     public WeighProsCons()
-        : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+        : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
     }
 

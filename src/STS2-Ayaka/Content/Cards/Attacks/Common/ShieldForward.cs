@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
@@ -16,6 +18,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
 using AyakaMod.Content.Keywords;
 using AyakaMod.Content.Mechanics;
+using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Cards;
 
@@ -26,9 +29,13 @@ namespace AyakaMod.Content.Cards;
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class ShieldForward : AyakaCardBase
 {
+    public override ParityEffects NativeParityEffects => ParityEffects.Light;
+
     private HashSet<CardKeyword>? _keywords;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.LightHit);
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new[] { HoverTipFactory.FromKeyword(CardKeyword.Exhaust) };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
@@ -62,8 +69,8 @@ public sealed class ShieldForward : AyakaCardBase
         {
             for (int i = 0; i < lightFires; i++)
             {
-                IEnumerable<CardModel> chosen = await CardSelectCmd.FromHand(choiceContext, base.Owner,
-                    new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, base.DynamicVars.Cards.IntValue) { Cancelable = true }, null, this);
+                IEnumerable<CardModel> chosen = await OptionalSelection.FromHand(choiceContext, base.Owner,
+                    new CardSelectorPrefs(OptionalSelection.ExhaustPrompt, 0, base.DynamicVars.Cards.IntValue) { Cancelable = true }, null, this);
                 foreach (CardModel card in chosen)
                 {
                     await CardCmd.Exhaust(choiceContext, card);

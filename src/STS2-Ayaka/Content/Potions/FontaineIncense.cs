@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -18,6 +19,13 @@ namespace AyakaMod.Content.Potions;
 [RegisterPotion(typeof(AyakaPotionPool))]
 public sealed class FontaineIncense : AyakaPotionBase
 {
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromPower<FrailPower>(),
+        HoverTipFactory.FromPower<VulnerablePower>(),
+        HoverTipFactory.FromPower<WeakPower>(),
+    };
+
     private const decimal HealAfterCleanse = 3m;
 
     public override PotionRarity Rarity => PotionRarity.Uncommon;

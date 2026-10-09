@@ -20,7 +20,7 @@ namespace AyakaMod.Content.Cards;
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class TwinSpiralStab : AyakaCardBase
 {
-    private const int HitCount = 2;
+    internal const int HitCount = 2;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new DamageVar(8m, ValueProp.Move) };
 

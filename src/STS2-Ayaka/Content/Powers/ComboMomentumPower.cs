@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Models.Powers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -29,7 +30,7 @@ public sealed class ComboMomentumPower : AyakaPowerBase, AyakaParity.IParityList
     public override PowerStackType StackType => PowerStackType.Single;
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        AyakaKeywords.HoverTips(Keywords.AyakaKeywords.LightHit);
+        AyakaKeywords.HoverTips(Keywords.AyakaKeywords.LightHit).Concat(new[] { HoverTipFactory.FromPower<StrengthPower>() });
 
     public async Task OnParityTriggered(PlayerChoiceContext choiceContext, AyakaParity.HitKind kind, CardModel card)
     {

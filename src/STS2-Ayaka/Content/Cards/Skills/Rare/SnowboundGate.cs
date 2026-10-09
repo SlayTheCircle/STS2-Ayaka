@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using AyakaMod.Content.Compat;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -23,6 +26,12 @@ public sealed class SnowboundGate : AyakaCardBase
     private const int GatesToDraw = 5;
     private const int MaxCardsToExhaust = 5;
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromCard<FrostveilGate>(),
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+    };
+
     public SnowboundGate()
         : base(4, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
@@ -31,16 +40,20 @@ public sealed class SnowboundGate : AyakaCardBase
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CardPileCmd.AddToCombatAndPreview<FrostveilGate>(base.Owner.Creature, PileType.Draw, GatesToDraw, base.Owner);
-        IEnumerable<CardModel> chosen = await CardSelectCmd.FromHand(choiceContext, base.Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, MaxCardsToExhaust) { Cancelable = true }, null, this);
+        IEnumerable<CardModel> chosen = await OptionalSelection.FromHand(choiceContext, base.Owner,
+            new CardSelectorPrefs(OptionalSelection.ExhaustPrompt, 0, MaxCardsToExhaust) { Cancelable = true }, null, this);
         List<CardModel> exhausted = new List<CardModel>(chosen);
+        int totalExhausted = 0;
         foreach (CardModel card in exhausted)
         {
-            await CardCmd.Exhaust(choiceContext, card);
+            if (await CardActionResults.Exhaust(choiceContext, card))
+            {
+                totalExhausted++;
+            }
         }
-        if (exhausted.Count > 0)
+        if (totalExhausted > 0)
         {
-            await CardPileCmd.Draw(choiceContext, exhausted.Count, base.Owner);
+            await CardPileCmd.Draw(choiceContext, totalExhausted, base.Owner);
         }
     }
 

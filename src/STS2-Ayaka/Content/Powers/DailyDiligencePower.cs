@@ -1,3 +1,6 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using AyakaMod.Content.HoverTips;
+using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -23,6 +26,12 @@ public sealed class DailyDiligencePower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Strike,
+        HoverTipFactory.FromPower<StrengthPower>(),
+    };
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

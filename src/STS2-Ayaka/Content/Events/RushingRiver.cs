@@ -25,8 +25,8 @@ public sealed class RushingRiver : AyakaEventBase
 {
     protected override IReadOnlyList<EventOption> GenerateInitialOptions() => new[]
     {
-        new EventOption(this, FreezeCrossing, InitialOptionKey("FREEZE")),
-        new EventOption(this, WadeAcross, InitialOptionKey("WADE")),
+        new EventOption(this, FreezeCrossing, InitialOptionKey("FREEZE")).ThatDoesDamage(8m),
+        new EventOption(this, WadeAcross, InitialOptionKey(base.Owner!.Deck.Cards.Any(c => c.Type == CardType.Attack) ? "WADE" : "WADE_FREE")),
     };
 
     public override EventAssetProfile AssetProfile => new(

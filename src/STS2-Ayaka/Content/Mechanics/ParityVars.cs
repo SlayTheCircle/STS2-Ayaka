@@ -47,6 +47,9 @@ public sealed class ParityDamageVar : DamageVar
         _adjust = adjust;
     }
 
+    // Unmodified damage for a fixed play decision; also used by optional prediction sessions.
+    internal decimal Adjust(CardModel card, int light, int heavy) => _adjust(card, light, heavy, BaseValue);
+
     public override void UpdateCardPreview(CardModel card, CardPreviewMode previewMode, Creature? target, bool runGlobalHooks)
     {
         if (!ParityVars.PreviewActive(card))
