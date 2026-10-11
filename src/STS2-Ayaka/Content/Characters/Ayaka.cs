@@ -12,6 +12,7 @@ using AyakaMod.Content.PotionPools;
 using AyakaMod.Content.RelicPools;
 using AyakaMod.Content.Relics;
 using AyakaMod.Content.Timeline;
+using AyakaMod.Content.Visuals;
 
 namespace AyakaMod.Content.Characters;
 
@@ -27,7 +28,7 @@ namespace AyakaMod.Content.Characters;
 [UnlockEpochAfterAscensionOneWin(typeof(Ayaka4Epoch))]  // 第四章·尽头的疑问:进阶 1 通关
 public sealed class Ayaka : CharacterModel
 {
-    public override Color NameColor => new Color("E8B23AFF");
+    public override Color NameColor => AyakaTheme.Primary;
 
     public override CharacterGender Gender => CharacterGender.Feminine;
 
@@ -64,15 +65,15 @@ public sealed class Ayaka : CharacterModel
 
     public override float CastAnimDelay => 0.4f;
 
-    public override Color EnergyLabelOutlineColor => new Color("8A6210");
+    public override Color EnergyLabelOutlineColor => AyakaTheme.Outline;
 
-    public override Color DialogueColor => new Color("9A7B2D");
+    public override Color DialogueColor => AyakaTheme.Ink;
 
-    public override Color MapDrawingColor => new Color("D4A017");
+    public override Color MapDrawingColor => AyakaTheme.Ink;
 
-    public override Color RemoteTargetingLineColor => new Color("E8B23AFF");
+    public override Color RemoteTargetingLineColor => AyakaTheme.Primary;
 
-    public override Color RemoteTargetingLineOutline => new Color("8A6210");
+    public override Color RemoteTargetingLineOutline => AyakaTheme.Outline;
 
     // 占位:复用铁甲的切场音效,待配音接入后替换。
     public override string CharacterTransitionSfx => "event:/sfx/ui/wipe_ironclad";

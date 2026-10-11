@@ -24,7 +24,7 @@ namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 居合拔刀(普通攻击,1 费):造成 3 点伤害。将你弃牌堆的至多 3 张[打击]返回手牌。
-/// 重击:可以额外回收弃牌堆中 1 张[防御]。回收的牌本回合费用为0。升级费用1→0。
+/// 重击:可以额外回收弃牌堆中 1 张[防御]。回收的牌费用为0,直到下次打出。升级费用1→0。
 /// 非系族卡:卡名不含「打击」子串,按 K5 不挂 [打击] 字段(2026-10-07 审查移除无依据标签;
 /// 回收语义只需读他人标签,自身不挂标)。两段回收均为可选(至多);重击段在[打击]回收后结算。
 /// </summary>
@@ -69,7 +69,7 @@ public sealed class IaiDraw : AyakaCardBase
                 CardPileAddResult result = await CardPileCmd.Add(strike, PileType.Hand);
                 if (result.success && strike.Pile?.Type == PileType.Hand)
                 {
-                    strike.EnergyCost.SetThisTurn(0);
+                    strike.EnergyCost.SetUntilPlayed(0);
                 }
             }
         }
@@ -84,7 +84,7 @@ public sealed class IaiDraw : AyakaCardBase
                     CardPileAddResult result = await CardPileCmd.Add(defend, PileType.Hand);
                     if (result.success && defend.Pile?.Type == PileType.Hand)
                     {
-                        defend.EnergyCost.SetThisTurn(0);
+                        defend.EnergyCost.SetUntilPlayed(0);
                     }
                 }
             }

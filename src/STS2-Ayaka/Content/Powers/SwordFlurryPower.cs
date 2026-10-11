@@ -13,7 +13,7 @@ using AyakaMod.Content.Mechanics;
 namespace AyakaMod.Content.Powers;
 
 /// <summary>
-/// 刀剑乱舞的重击增益(本场战斗,每场最多触发 1 次由卡侧查重保证):你的[打击]额外造成 N 点伤害。
+/// 刀剑乱舞的可叠加重击增益(本场战斗):你的[打击]额外造成 N 点伤害。
 /// </summary>
 [RegisterPower]
 public sealed class SwordFlurryPower : AyakaPowerBase

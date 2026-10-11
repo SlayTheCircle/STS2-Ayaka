@@ -8,11 +8,11 @@ LICENSE 使用标准 MIT 正文。素材、第三方内容与游戏使用条件�
 
 ## 素材与第三方权利
 
-本模板不包含美术母版或图像，也不为未来素材预设授权。各衍生 Mod 使用自己的本地母版目录或私有美术仓，并明确每类素材的来源、许可及允许的分发渠道；不能照抄模板说明替代实际授权。MIT 软件许可不自动适用于完整包中的美术。音频、字体等其他媒体的公开方式由各衍生 Mod 自行确定。随包附带 LICENSE 不表示所有内容都采用 MIT，各组成部分按其适用许可处理。
+美术母版存放于组织私有美术仓，不随公开源码分发。原始母版由SkuldMirror提供，补充母版由3aKHP组织生成与接入；美术包含AI生成素材，贡献署名见[CREDITS](CREDITS.md)。维护者于2026-10-11确认素材用于本模组的构建、测试，以及通过Steam工坊和GitHub Releases分发完整安装包；素材不开放单独再分发，不适用软件MIT许可。
 
-《杀戮尖塔》／《杀戮尖塔 2》及衍生 Mod 涉及的任何第三方 IP（角色、设定、原文、标识、商标、代码与资源）权利不由本项目授予。本项目不声称与 Mega Crit 或相关权利人有官方关联。引自第三方的内容按对应权利人与原许可处理；各衍生 Mod 按自身主题补充具体权利说明。
+《杀戮尖塔》／《杀戮尖塔2》和《原神》的既有角色、设定、原文、标识、商标、代码与资源权利归对应权利人所有。本项目为独立社区Mod，不声称与Mega Crit或相关权利人有官方关联。上述素材分发范围不授予第三方IP权利。
 
-上游依赖与工具见 [第三方说明](THIRD_PARTY_NOTICES.md)。维护者确认本项目程序代码没有直接借用第三方代码。公开设计与原创本地化属于文本贡献；原案作者的署名和授权范围、素材来源需随正式公开范围确认。
+游戏原版音效等运行时资源通过游戏引用使用，本项目不另行授予其许可。随包附带LICENSE不表示所有内容均采用MIT，各组成部分按适用许可处理。上游依赖与工具见[第三方说明](THIRD_PARTY_NOTICES.md)。维护者确认本项目程序代码没有直接借用第三方代码；原创设计文本与本地化按本页软件许可范围处理，第三方原文不因此转为MIT。
 
 ## 游戏 Mod 使用条件
 
@@ -24,4 +24,6 @@ Mega Crit 的 [Content Policy](https://megacrit.com/content-policy/) 允许符�
 
 Original software, build scripts, text resource configuration, documentation, and original localization that the contributors are entitled to license are provided under the [MIT License](LICENSE). Preserve the copyright and permission notice when distributing copies or substantial portions of the software.
 
-Artwork, audio, fonts, and other multimedia have not been released under this source license. Rights in Slay the Spire, Slay the Spire 2, and any third-party IP a derived mod builds on remain with their respective holders. A package may contain components under different terms. See [third-party notices](THIRD_PARTY_NOTICES.md) and Mega Crit's [Content Policy](https://megacrit.com/content-policy/). The project does not claim official affiliation or grant rights belonging to others. The maintainer confirms that the project code does not directly copy third-party code. Attribution and licensing of original design text, and asset permissions, remain subject to confirmation before public release.
+Art masters remain in the private art repository. Original masters were supplied by SkuldMirror; additional generated artwork and integration are maintained by 3aKHP. Artwork includes AI-generated material. The maintainer has confirmed use for this mod's builds and testing, and distribution of complete packages through Steam Workshop and GitHub Releases. Artwork is not offered for separate redistribution and is outside the software MIT license.
+
+Rights in Slay the Spire, Slay the Spire 2, Genshin Impact and other third-party material remain with their respective holders. This is an independent community mod with no claimed official affiliation. Runtime references to original game audio or other resources do not grant a separate license to them. See [third-party notices](THIRD_PARTY_NOTICES.md) and the applicable rights holders' terms.

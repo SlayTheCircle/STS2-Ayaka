@@ -15,7 +15,7 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 日日精进(普通技能):本回合内,你每打出 1 张[打击],就获得 1 点临时力量。升级 2 点。
+/// 日日精进(普通技能,1 费):本回合内,你每打出 1 张[打击],就获得 1 点临时力量。升级 0 费 / 2 点。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class DailyDiligence : AyakaCardBase
@@ -43,6 +43,7 @@ public sealed class DailyDiligence : AyakaCardBase
 
     protected override void OnUpgrade()
     {
+        base.EnergyCost.UpgradeBy(-1);
         base.DynamicVars["DailyDiligencePower"].UpgradeValueBy(1m);
     }
 }

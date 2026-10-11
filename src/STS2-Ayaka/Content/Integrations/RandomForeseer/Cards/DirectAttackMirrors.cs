@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 using AyakaMod.Content.Cards;
 using AyakaMod.Content.Mechanics;
@@ -22,8 +24,14 @@ internal static class DirectAttackMirrors
         handlers.Add(typeof(SkyCleaver), p => { p.Attack(); p.Block(); });
         handlers.Add(typeof(SwordFlurry), p =>
         {
-            p.Attack(); p.Effect(AyakaParity.HitKind.Heavy, () =>
-            { if (p.Session.Powers.Amount<SwordFlurryPower>(p.Self) == 0) { p.Session.AddPower<SwordFlurryPower>(p.Self, (int)p.Value("SwordFlurryPower")); } });
+            p.Attack();
+            if (p.Heavy > 0)
+            {
+                for (int i = 0; i < p.Heavy; i++)
+                { p.Session.AddPower<SwordFlurryPower>(p.Self, (int)p.Value("SwordFlurryPower")); }
+                if (!p.Session.Pile(p.Card.Owner, PileType.Exhaust).Contains(p.PredictedCard)) { p.Exhaust(); }
+                p.RegisterHeavy();
+            }
         });
         handlers.Add(typeof(FrostguardSlash), p => { p.Attack(); p.Gates(p.Light); p.RegisterLight(); });
         handlers.Add(typeof(CautiousDecision), p =>

@@ -45,17 +45,19 @@ def check_independent_piles(s):
 def check_recovered_cost(s):
     s.clean('Heavy')
     s.spawn('AYAKA_DEFEND')
-    s.spawn('TECHNIQUE_STRIKE', 'Discard', 2)
+    s.spawn('AYAKA_STRIKE', 'Discard', 2)
     s.spawn('AYAKA_DEFEND', 'Discard')
     s.spawn('IAI_DRAW')
-    response = choose(s, s.play('IAI_DRAW'), ['TECHNIQUE_STRIKE'])
+    response = choose(s, s.play('IAI_DRAW'), ['AYAKA_STRIKE'])
     s.zero(response, 'IAI_DRAW')
-    recovered = next(c for c in s.combat()['hand'] if c['id'].endswith('TECHNIQUE_STRIKE'))
-    other = next(c for c in s.rpc('get_pile', {'pile': 'discard'})['cards'] if c['id'].endswith('TECHNIQUE_STRIKE'))
-    assert recovered['cost'] == 0 and other['cost'] == 2, (recovered, other)
-    # Play/recover the same instance again; first-play cleanup must not erase the turn-long 0.
+    recovered = next(c for c in s.combat()['hand'] if c['id'].endswith('AYAKA_STRIKE'))
+    other = next(c for c in s.rpc('get_pile', {'pile': 'discard'})['cards'] if c['id'].endswith('AYAKA_STRIKE'))
+    assert recovered['cost'] == 0 and other['cost'] == 1, (recovered, other)
+    # First-play cleanup removes the recovery discount; a fresh recovery grants it again.
     uid = recovered['uid']
-    s.play('TECHNIQUE_STRIKE')
+    s.play('AYAKA_STRIKE')
+    restored = next(c for c in s.rpc('get_pile', {'pile': 'discard'})['cards'] if c['uid'] == uid)
+    assert restored['cost'] == 1, restored
     s.spawn('IAI_DRAW')
     response = s.play('IAI_DRAW')
     response = s.rpc('select_cards', {'cards': [uid]})
@@ -66,8 +68,8 @@ def check_recovered_cost(s):
     s.wait_play()
     all_cards = s.combat()['hand'] + s.rpc('get_pile', {'pile': 'discard'})['cards'] + s.rpc('get_pile', {'pile': 'draw'})['cards']
     restored = next(c for c in all_cards if c['uid'] == uid)
-    assert restored['cost'] == 1, restored  # Base 2, persistent all-Strike reduction 1; local 0 expired.
-    print('PASS Iai recovery: only selected instance becomes 0, survives one play, and clears at turn end')
+    assert restored['cost'] == 0, restored  # The fresh recovery discount lasts until the next play.
+    print('PASS Iai recovery: only selected instance becomes 0, clears after one play, and survives turns when unplayed')
 
 
 def run(port, evidence):

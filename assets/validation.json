@@ -188,9 +188,41 @@
         256
       ],
       "transparent": true
+    },
+    "res://STS2-Ayaka/images/energy/ayaka_energy_big.png": {
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/energy/ayaka_energy_text.png": {
+      "size": [
+        24,
+        24
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/energy/ayaka_spark.png": {
+      "size": [
+        64,
+        64
+      ],
+      "transparent": true
+    },
+    "res://STS2-Ayaka/images/energy/ayaka_glow.png": {
+      "size": [
+        128,
+        128
+      ],
+      "transparent": true
     }
   },
   "files": [
-    "res://STS2-Ayaka/scenes/characters/ayaka_icon.tscn"
+    "res://STS2-Ayaka/scenes/characters/ayaka_icon.tscn",
+    "res://STS2-Ayaka/scenes/combat/ayaka_energy_counter.tscn",
+    "res://STS2-Ayaka/scenes/vfx/ayaka_card_trail.tscn",
+    "res://STS2-Ayaka/materials/cards/ayaka_frame.tres",
+    "res://STS2-Ayaka/shaders/ayaka_frame.gdshader"
   ]
 }

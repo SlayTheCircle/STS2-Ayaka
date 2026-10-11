@@ -82,14 +82,14 @@ internal static class ReviewProbe
         var canonical = new IaiDraw();
         SetCanonical(canonical);
         var recovered = (IaiDraw)canonical.ToMutable();
-        recovered.EnergyCost.SetThisTurn(0);
-        recovered.EnergyCost.AfterCardPlayedCleanup();
-        Require(recovered.EnergyCost.GetWithModifiers(CostModifiers.Local) == 0,
-            "recovered card's 0 cost must survive its first play this turn");
+        recovered.EnergyCost.SetUntilPlayed(0);
         recovered.EnergyCost.EndOfTurnCleanup();
+        Require(recovered.EnergyCost.GetWithModifiers(CostModifiers.Local) == 0,
+            "unplayed recovered card's 0 cost must survive the turn boundary");
+        recovered.EnergyCost.AfterCardPlayedCleanup();
         Require(recovered.EnergyCost.GetWithModifiers(CostModifiers.Local) == 1
             && canonical.EnergyCost.GetWithModifiers(CostModifiers.Local) == 1,
-            "temporary 0 must expire without changing the permanent deck card");
+            "temporary 0 must expire after the first play without changing the permanent deck card");
     }
 
     private static void LifecyclePatches()

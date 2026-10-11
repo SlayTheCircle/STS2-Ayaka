@@ -43,13 +43,13 @@
 | 居合拔刀 | 普通 | 1 | 攻击 | 造成{Damage:diff()}点伤害。将你弃牌堆的至多3张[gold]打击[/gold]返回手牌。
 轻击时：无额外效果。
 [gold]重击[/gold]时：可额外回收弃牌堆中至多1张[gold]防御[/gold]。
-被回收的牌本回合内费用为0。 |
+被回收的牌费用为0，直到下次打出。 |
 | 挺身而出 | 普通 | 1 | 攻击 | 造成{Damage:diff()}点伤害。
 [gold]轻击[/gold]时：改为对随机敌人造成伤害，然后你可以[gold]消耗[/gold]至多{Cards:diff()}张手牌。
 重击时：无额外效果。 |
 | 刀剑乱舞 | 普通 | 2 | 攻击 | 造成{Damage:diff()}点伤害。
 轻击时：无额外效果。
-[gold]重击[/gold]时：本场战斗中，你的[gold]打击[/gold]额外造成{SwordFlurryPower:diff()}点伤害。（该效果每场战斗最多触发1次。） |
+[gold]重击[/gold]时：本场战斗中，你的[gold]打击[/gold]额外造成{SwordFlurryPower:diff()}点伤害，然后[gold]消耗[/gold]此卡。 |
 | 双旋飞刺 | 普通 | 2 | 攻击 | 造成{Damage:diff()}点伤害2次。 |
 | 冰华怒放 | 罕见 | 1 | 攻击 | [gold]轻击[/gold]时：给予目标{WeakPower:diff()}层[gold]虚弱[/gold]与{VulnerablePower:diff()}层[gold]易伤[/gold]。
 [gold]重击[/gold]时：造成{Damage:diff()}点伤害{HeavyHits:diff()}次。 |

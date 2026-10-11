@@ -20,9 +20,9 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 刀剑乱舞(普通攻击):造成 13 点伤害。重击:本场战斗中,你的[打击]额外造成 3 点伤害
-/// (该效果每场战斗最多触发 1 次)。升级 15 伤害 / 额外 4 点。
-/// 查重按增益标记存在性;升级后的额度只在未触发过时生效。
+/// 刀剑乱舞(普通攻击):造成 13 点伤害。重击:本场战斗中,你的[打击]额外造成 3 点伤害,
+/// 然后消耗此卡。升级 15 伤害 / 额外 4 点。
+/// 增益按真实重击触发次数叠加;额外结算只消耗自身一次。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class SwordFlurry : AyakaCardBase
@@ -33,7 +33,11 @@ public sealed class SwordFlurry : AyakaCardBase
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         _keywords ??= AyakaKeywords.Build(AyakaKeywords.HeavyHit);
 
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new[] { AyakaFamilyHoverTips.Strike };
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        AyakaFamilyHoverTips.Strike,
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
@@ -52,13 +56,20 @@ public sealed class SwordFlurry : AyakaCardBase
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await AyakaParity.ApplyEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, async () =>
+        int heavyFires = await AyakaParity.EffectFires(cardPlay, AyakaParity.HitKind.Heavy);
+        if (heavyFires > 0)
         {
-            if (base.Owner.Creature.GetPower<SwordFlurryPower>() is null)
+            for (int i = 0; i < heavyFires; i++)
             {
                 await PowerCmd.Apply<SwordFlurryPower>(choiceContext, base.Owner.Creature, base.DynamicVars["SwordFlurryPower"].BaseValue, base.Owner.Creature, this);
             }
-        });
+            // 原版在 OnPlay 前缓存结果牌堆,须直接消耗;额外打出时避免重复消耗钩子。
+            if (Pile?.Type != PileType.Exhaust)
+            {
+                await CardCmd.Exhaust(choiceContext, this);
+            }
+            await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Heavy, heavyFires);
+        }
     }
 
     protected override void OnUpgrade()

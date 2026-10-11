@@ -9,8 +9,8 @@ namespace AyakaMod.Content.Characters;
 /// 接管（Attack使用攻击母版，Cast使用技能母版）。选人背景必须走 .tscn(Ui 槽消费场景路径,
 /// 裸 PNG 无效——2026-10-07 验收教训)。
 /// 半身肖像与四种联机手势使用自有贴图；锁定肖像由同一半身母版派生。
-/// 仍借用槽(经 FillMissingFrom 回落铁甲):能量计场景/卡牌拖尾/全套音效。
-/// 卡框、能量球与拖尾主题色等待设计原案；灰度能量球候选不在此启用。
+/// 能量计和卡牌拖尾使用自有浅紫粉主题场景，原版节点行为由 RitsuLib 场景工厂接入。
+/// 音效仍由 FillMissingFrom 回落铁甲。
 /// </summary>
 internal static class AyakaCharacterAssets
 {
@@ -20,7 +20,7 @@ internal static class AyakaCharacterAssets
         CharacterAssetProfile profile = new CharacterAssetProfile(
             new CharacterSceneAssetSet(
                 "res://STS2-Ayaka/scenes/characters/ayaka_character.tscn",
-                null,
+                "res://STS2-Ayaka/scenes/combat/ayaka_energy_counter.tscn",
                 "res://STS2-Ayaka/scenes/characters/ayaka_merchant.tscn",
                 "res://STS2-Ayaka/scenes/characters/ayaka_rest_site.tscn"),
             new CharacterUiAssetSet(
@@ -32,7 +32,7 @@ internal static class AyakaCharacterAssets
                 "res://STS2-Ayaka/images/characters/ayaka_char_select_locked.png",
                 // 开局转场材质:留空会按条目名推导 mod 下不存在的路径直接炸开局(模板实测教训),指通用淡入淡出。
                 "res://materials/transitions/fade_transition_mat.tres", "res://STS2-Ayaka/images/characters/ayaka_map_marker.png"),
-            null,
+            new CharacterVfxAssetSet("res://STS2-Ayaka/scenes/vfx/ayaka_card_trail.tscn"),
             null,
             null,
             new CharacterMultiplayerAssetSet(
