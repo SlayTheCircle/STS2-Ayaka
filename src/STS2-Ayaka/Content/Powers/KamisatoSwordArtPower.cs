@@ -19,26 +19,24 @@ using AyakaMod.Content.Mechanics;
 
 namespace AyakaMod.Content.Powers;
 
-/// <summary>
-/// 神里剑道(能力卡[神里剑道]施加):你每合计打出 2 张[打击]或[防御],抽 1 张牌;
-/// 每合计打出 2 张[冰华]或[霜风],恢复 1 点能量。
-/// 计数走战斗史全场累计(含本能力入场前),读档安全;阈值在打出第 2/4/6…张时结算。
-/// </summary>
+/// <summary>本场累计每3/2张对应系族牌分别抽牌/回能；升级取较低阈值，施加时不补发历史奖励。</summary>
 [RegisterPower]
 public sealed class KamisatoSwordArtPower : AyakaPowerBase
 {
-    public const int Threshold = 2;
+    public const int BaseThreshold = 3;
+    public const int UpgradedThreshold = 2;
+    public int TriggerThreshold => Amount == UpgradedThreshold ? UpgradedThreshold : BaseThreshold;
     private const int CardsDrawn = 1;
     private const decimal EnergyRecovered = 1m;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => new[] { new IntVar("Threshold", Threshold) };
+    protected override IEnumerable<DynamicVar> CanonicalVars => new[] { new IntVar("Threshold", BaseThreshold) };
 
     public override LocString Description
     {
         get
         {
             LocString description = base.Description;
-            description.Add("Threshold", Threshold);
+            description.Add("Threshold", TriggerThreshold);
             return description;
         }
     }
@@ -46,6 +44,20 @@ public sealed class KamisatoSwordArtPower : AyakaPowerBase
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Single;
+
+    /// <summary>不叠加奖励；升级的较低阈值覆盖基础，后续基础不会降级已有能力。</summary>
+    public static async Task ApplyBest(PlayerChoiceContext context, Creature owner, int threshold, CardModel source)
+    {
+        var existing = owner.GetPower<KamisatoSwordArtPower>();
+        if (existing is null)
+        {
+            await PowerCmd.Apply<KamisatoSwordArtPower>(context, owner, threshold, owner, source);
+        }
+        else if (threshold < existing.TriggerThreshold)
+        {
+            await PowerCmd.ModifyAmount(context, existing, threshold - existing.Amount, owner, source);
+        }
+    }
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
     {
@@ -62,11 +74,11 @@ public sealed class KamisatoSwordArtPower : AyakaPowerBase
         {
             return;
         }
-        if (EarnsReward(cardPlay, player, IsStrikeOrDefend))
+        if (EarnsReward(cardPlay, player, IsStrikeOrDefend, TriggerThreshold))
         {
             await CardPileCmd.Draw(choiceContext, CardsDrawn, player);
         }
-        if (EarnsReward(cardPlay, player, IsBinghuaOrFrostwind))
+        if (EarnsReward(cardPlay, player, IsBinghuaOrFrostwind, TriggerThreshold))
         {
             await PlayerCmd.GainEnergy(EnergyRecovered, player);
         }
@@ -78,7 +90,7 @@ public sealed class KamisatoSwordArtPower : AyakaPowerBase
     private static bool IsBinghuaOrFrostwind(CardModel card)
         => AyakaFamilies.IsBinghua(card) || AyakaFamilies.IsFrostwind(card);
 
-    private static bool EarnsReward(CardPlay play, Player player, System.Func<CardModel, bool> family)
+    private static bool EarnsReward(CardPlay play, Player player, System.Func<CardModel, bool> family, int threshold)
     {
         if (!family(play.Card))
         {
@@ -94,7 +106,7 @@ public sealed class KamisatoSwordArtPower : AyakaPowerBase
             }
             if (ReferenceEquals(entry.CardPlay, play))
             {
-                return count > 0 && count % Threshold == 0;
+                return count > 0 && count % threshold == 0;
             }
         }
         return false;

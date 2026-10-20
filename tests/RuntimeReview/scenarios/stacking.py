@@ -4,12 +4,18 @@ import time
 from pathlib import Path
 from protocol import Session
 
+def activate_sword_art(s):
+    # Actual upgraded card applies the two-card threshold and preserves a stronger existing effect.
+    s.probe('spawn', entry='STS2_AYAKA_CARD_KAMISATO_SWORD_ART', pile='Hand', upgrade=True)
+    s.play('KAMISATO_SWORD_ART')
+
+
 def check_sword_art(s):
     # One card before activation contributes to the next pair; unrelated cards never award.
     s.fight()
     s.raw('STRIKE_IRONCLAD')
     s.play_raw('STRIKE_IRONCLAD')
-    s.power('KamisatoSwordArtPower')
+    activate_sword_art(s)
     s.raw('DEFEND_IRONCLAD', 'Draw', 3)
     s.raw('DEFEND_IRONCLAD')
     before = s.probe('snapshot')
@@ -19,7 +25,7 @@ def check_sword_art(s):
     before = s.probe('snapshot')
     s.play_raw('DEFLECT')
     assert s.probe('snapshot')['drawn'] == before['drawn'], 'unrelated card repeated an old reward'
-    s.power('KamisatoSwordArtPower')
+    activate_sword_art(s)
     s.raw('STRIKE_IRONCLAD')
     before = s.probe('snapshot')
     s.play_raw('STRIKE_IRONCLAD')
@@ -35,7 +41,7 @@ def check_sword_art(s):
         s.raw('STRIKE_IRONCLAD')
         s.play_raw('STRIKE_IRONCLAD')
     before = s.probe('snapshot')
-    s.power('KamisatoSwordArtPower')
+    activate_sword_art(s)
     assert s.probe('snapshot')['drawn'] == before['drawn'], 'activation granted past complete rewards'
     print('PASS sword-art: activation does not retroactively grant completed rewards')
 
@@ -89,10 +95,11 @@ def check_vow(s):
     s.fight()
     s.power('FrostvowPower')
     s.power('FrostvowPower')
+    hp = sum(e['hp'] for e in s.combat()['enemies'])
     s.spawn('FROSTVEIL_GATE')
-    assert sum(p['amount'] for enemy in s.rpc('get_combat')['enemies'] for p in enemy['powers'] if p['id'] == 'POWER.VULNERABLE_POWER') == 2
+    assert hp - sum(e['hp'] for e in s.combat()['enemies']) == 2
     s.probe('exhaust', index=0)
-    assert sum(p['amount'] for enemy in s.rpc('get_combat')['enemies'] for p in enemy['powers'] if p['id'] == 'POWER.VULNERABLE_POWER') == 6
+    assert hp - sum(e['hp'] for e in s.combat()['enemies']) == 6
     print('PASS Frostvow: one random enemy receives the stacked amount per generation/exhaust')
 
 

@@ -2,15 +2,15 @@
 
 [English](README.en.md)
 
-《杀戮尖塔 2》的神里绫华角色模组。当前发行版本为0.1.0，游戏目标为0.107.1与0.111.0。当前实现与限制见 [STATUS.md](STATUS.md)。
+《杀戮尖塔 2》的神里绫华角色模组。当前版本0.2.0，游戏目标为0.107.1与0.111.0。当前实现与限制见 [STATUS.md](STATUS.md)。
 
-围绕轻击／重击、打击／防御强化与霜见雪关扉展开战斗，包含88张设计卡牌与1张生成状态牌、5件遗物、3种药水、专属事件、世界线四章及先古对话，支持简体中文与英文。
+围绕轻击／重击、打击／防御强化与霜见雪关扉展开战斗，包含91张卡牌（其中五张为联机专属）与1张生成状态牌、5件遗物、3种药水、专属事件、世界线四章及先古对话，支持简体中文与英文。
 
 ## 获取与安装
 
-首发已在GitHub及Steam工坊发布。当前仓库提供源码、双语本地化、文本资源配置及整理后的公开设计资料。推荐经[Steam工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3817727143)订阅安装,并一并订阅 [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)——工坊物品按当前游戏版本自动选择内容,切换分支无需换装;也可从 [GitHub Releases](https://github.com/SlayTheCircle/STS2-Ayaka/releases) 下载对应游戏目标的安装包,将其中 `STS2-Ayaka/` 目录放入游戏 `mods/`。安装或覆盖前关闭游戏(游戏会递归扫描 `mods/` 下一切含清单的目录,备份移出 `mods/`);保存原版本包便于回退。依赖最低版本以[模组清单](STS2-Ayaka.json)为准。源码检出中不包含多媒体,单独编译 DLL 不构成可安装的完整包。
+发行版通过GitHub及Steam工坊提供。当前仓库提供源码、双语本地化、文本资源配置及整理后的公开设计资料。推荐经[Steam工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3817727143)订阅安装,并一并订阅 [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)——工坊物品按当前游戏版本自动选择内容,切换分支无需换装;也可从 [GitHub Releases](https://github.com/SlayTheCircle/STS2-Ayaka/releases) 下载对应游戏目标的安装包,将其中 `STS2-Ayaka/` 目录放入游戏 `mods/`。安装或覆盖前关闭游戏(游戏会递归扫描 `mods/` 下一切含清单的目录,备份移出 `mods/`);保存原版本包便于回退。依赖最低版本以[模组清单](STS2-Ayaka.json)为准。源码检出中不包含多媒体,单独编译 DLL 不构成可安装的完整包。
 
-目标平台为Windows／Steam，多人不在首发已确认支持范围内。Random Foreseer为可选插件；适配版本、中途读档及其他限制见[STATUS](STATUS.md)。报告问题见[获取帮助](SUPPORT.md)。
+目标平台为Windows／Steam，0.2.0新增联机卡；实际主机／客户端同步仍待实机复验。Random Foreseer为可选插件；适配版本、中途读档及其他限制见[STATUS](STATUS.md)。报告问题见[获取帮助](SUPPORT.md)。
 
 ## 开发
 

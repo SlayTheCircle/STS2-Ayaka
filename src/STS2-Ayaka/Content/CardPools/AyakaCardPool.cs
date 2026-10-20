@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Unlocks;
 using STS2RitsuLib.Scaffolding.Content;
 using AyakaMod.Content.Timeline;
 using AyakaMod.Content.Visuals;
+using AyakaMod.Content.Cards;
 
 namespace AyakaMod.Content.CardPools;
 
@@ -31,7 +32,11 @@ public sealed class AyakaCardPool : TypeListCardPoolModel
 
     public override bool IsColorless => false;
 
-    // 世界线门控:第二章·荒疫的传播揭示前,章内 3 卡(落雪成灰/白鹭之舞/雪漫山门)不进奖励/商店池。
+    // 注册仍保留旧模型ID；从所有公开池入口排除退役牌，避免场外随机生成绕过解锁过滤。
+    public override System.Collections.Generic.IEnumerable<CardModel> AllCards
+        => base.AllCards.Where(card => card is not AyakaRetiredCardBase);
+
+    // 世界线门控:第二章·荒疫的传播揭示前,章内3卡(落雪如灰/白鹭之舞/雪漫山门)不进奖励/商店池。
     protected override System.Collections.Generic.IEnumerable<CardModel> FilterThroughEpochs(
         UnlockState unlockState,
         System.Collections.Generic.IEnumerable<CardModel> cards)

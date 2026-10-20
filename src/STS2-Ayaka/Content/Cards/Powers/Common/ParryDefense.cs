@@ -3,9 +3,9 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
@@ -15,35 +15,39 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 屏息凝神(罕见技能,裁定 R7 累计口径):本回合内,你每打出 2 张[防御]牌,
-/// 就获得 1 点能量,获得 1 点敏捷。升级费用 1→0。
+/// 招架防御(普通能力):获得 10 点格挡。你的[防御]牌额外获得 4 点格挡。
+/// 升级 11 格挡 / 额外 5 点。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
-public sealed class MeasuredBreath : AyakaCardBase
+public sealed class ParryDefense : AyakaCardBase
 {
+    public override bool GainsBlock => true;
+
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
     {
-        HoverTipFactory.FromPower<DexterityPower>(),
         AyakaFamilyHoverTips.Defend,
     };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<MeasuredBreathPower>(1m),
+        new BlockVar(10m, ValueProp.Move),
+        new PowerVar<ParryDefensePower>(4m),
     };
 
-    public MeasuredBreath()
-        : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public ParryDefense()
+        : base(2, CardType.Power, CardRarity.Common, TargetType.Self)
     {
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<MeasuredBreathPower>(choiceContext, base.Owner.Creature, 1, base.Owner.Creature, this);
+        await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
+        await PowerCmd.Apply<ParryDefensePower>(choiceContext, base.Owner.Creature, base.DynamicVars["ParryDefensePower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        base.EnergyCost.UpgradeBy(-1);
+        base.DynamicVars.Block.UpgradeValueBy(1m);
+        base.DynamicVars["ParryDefensePower"].UpgradeValueBy(1m);
     }
 }

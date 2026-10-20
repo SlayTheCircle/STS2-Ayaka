@@ -139,7 +139,7 @@
 
 适用裁定：第二轮第 6 项纠正类型冲突，定为能力牌，基础带虚无、升级移除虚无，当时费用均为 2。新交付升级表已明确改为 1，费用迭代见 I09；本项只修虚无升级。原案主表的“攻击”不是当前实现错误。
 
-源码：[BinghuaBrilliance](../../../src/STS2-Ayaka/Content/Cards/Powers/Rare/BinghuaBrilliance.cs) 第 28–31 行，缺少移除虚无的 `OnUpgrade`。
+源码：[BinghuaBrilliance](../../../src/STS2-Ayaka/Content/Cards/Powers/Uncommon/BinghuaBrilliance.cs) 第 28–31 行，缺少移除虚无的 `OnUpgrade`。
 
 原版 `CardModel.LocalKeywords` 首次访问时将 `CanonicalKeywords` 复制到实例关键词集合；`UpgradeInternal` 不重建该集合。仅按 `IsUpgraded` 动态返回不同的 canonical 集合，不能更新已经初始化的实例。
 
@@ -231,7 +231,7 @@
 
 > 一试锋芒（攻击）（1）：丢弃最多5张牌，然后获得等额的力量。
 
-源码：[TestTheEdge](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/TestTheEdge.cs)，第 36 行附近。基础最多弃 3 张、升级最多弃 5 张；不能自由选择中间数量，连带改变可获得的力量。
+源码：[TestTheEdge](../../../src/STS2-Ayaka/Content/Cards/Retired/TestTheEdge.cs)，第 36 行附近。基础最多弃 3 张、升级最多弃 5 张；不能自由选择中间数量，连带改变可获得的力量。
 
 #### R07c 挺身而出
 
@@ -279,7 +279,7 @@
 
 > 白鹭垂怜（技能）（1）：从你的抽牌堆与弃牌堆各选择至多2张牌消耗。每总计消耗2张，就抽1张牌。
 
-源码：[HeronCompassion](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/HeronCompassion.cs)，第 43 行附近。升级后每堆至多 2 张，却不能从某一堆只选 1 张。基础每堆上限 1 的路径不构成本项偏差。
+源码：[HeronCompassion](../../../src/STS2-Ayaka/Content/Cards/Skills/Rare/HeronCompassion.cs)，第 43 行附近。升级后每堆至多 2 张，却不能从某一堆只选 1 张。基础每堆上限 1 的路径不构成本项偏差。
 
 建议验收：候选数量大于上限时，分别选择 0、1、中间数量和上限；选牌后实际牌堆变化及联动收益必须与所选数量一致。
 
@@ -500,7 +500,7 @@
 
 > 冰华绚烂（能力）（1）：你打出[打击]时，抽1张[防御]。你打出[防御]时，抽1张[打击]。
 
-源码：[BinghuaBrilliance](../../../src/STS2-Ayaka/Content/Cards/Powers/Rare/BinghuaBrilliance.cs)。
+源码：[BinghuaBrilliance](../../../src/STS2-Ayaka/Content/Cards/Powers/Uncommon/BinghuaBrilliance.cs)。
 
 迭代目标：新升级表明确把费用 2 改为 1，本批作为新增设计迭代，基础 2、升级 1。基础表仍写攻击的旧笔误不回退角色内容，继续按已有“能力牌、基础虚无、升级去虚无”裁定；与 R04 一并执行。检索语义 D02 单独等待裁定。
 
@@ -652,7 +652,7 @@
 
 > 以静制动（技能）（1）：保留。在本回合结束时，保留你的手牌。下个回合开始时，获得1点能量。
 
-源码：[CalmFocusPower](../../../src/STS2-Ayaka/Content/Powers/CalmFocusPower.cs)、[FrostwindDancePower](../../../src/STS2-Ayaka/Content/Powers/FrostwindDancePower.cs)、[FrostvowPower](../../../src/STS2-Ayaka/Content/Powers/FrostvowPower.cs)、[StillnessEnergyPower](../../../src/STS2-Ayaka/Content/Powers/StillnessEnergyPower.cs)。
+源码：[CalmFocusPower](../../../src/STS2-Ayaka/Content/Powers/CalmFocusPower.cs)、[FrostwindDancePower](../../../src/STS2-Ayaka/Content/Powers/FrostwindDancePower.cs)、[FrostvowPower](../../../src/STS2-Ayaka/Content/Powers/StatusCards/FrostvowPower.cs)、[StillnessEnergyPower](../../../src/STS2-Ayaka/Content/Powers/StillnessEnergyPower.cs)。
 
 这些效果复用同类 Power，但收益读取固定常量，不读取叠加后的 `Amount`。例如同回合打出两次以静制动，下回合当前仍只回 1 能量；多份霜风雪舞当前每张霜风仍只抽 1 张。
 

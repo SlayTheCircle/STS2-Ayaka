@@ -15,7 +15,7 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 冰华护体(罕见技能):将 1 张[冰华素振]置入你的手牌。本回合你打出[冰华]时,获得 1 点力量。
+/// 冰华护体(罕见技能):将 1 张[冰华素振]置入你的抽牌堆。本回合你打出[冰华]时,获得 1 点力量。
 /// 升级力量 2。系族:[冰华](K5)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
@@ -42,7 +42,7 @@ public sealed class BinghuaGuard : AyakaCardBase
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CardPileCmd.AddToCombatAndPreview<BinghuaSuburi>(base.Owner.Creature, PileType.Hand, SuburisGenerated, base.Owner);
+        await CardPileCmd.AddToCombatAndPreview<BinghuaSuburi>(base.Owner.Creature, PileType.Draw, SuburisGenerated, base.Owner);
         await PowerCmd.Apply<BinghuaGuardPower>(choiceContext, base.Owner.Creature, base.DynamicVars["BinghuaGuardPower"].BaseValue, base.Owner.Creature, this);
     }
 

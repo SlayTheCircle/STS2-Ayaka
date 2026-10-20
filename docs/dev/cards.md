@@ -93,3 +93,5 @@
 [ExampleXGuard](../../examples/cards/ExampleXGuard.cs)采用原版 Whirlwind 同款：构造器基础费用 0，`protected override bool HasEnergyCostX => true`，OnPlay 调用 `ResolveEnergyXValue()` 取得该次出牌的 X。不能在能量已支付后读取玩家当前能量，也不能将 X 写成基础费用 -1。导表读取最近的 HasEnergyCostX 字面 true/false 并输出 X。
 
 生成牌使用 CardRarity.Token，按注册属性归入自己需要的池；无色展示可覆写 VisualCardPool 指向原版 ColorlessCardPool，内容归属与外观分别维护。生成经当前作用域与 CardPileCmd，不手工 new 模型。文本、消耗/虚无、悬停预览、费用、生成时点与三池奖励可获得性分别验证。复制与持久状态见[状态手册](state.md)。
+
+联机卡按稳定协作职责归于`Cards/Multiplayer/`，退出卡归于`Cards/Retired/`；费用、类型与稀有度仍以具体构造器为准。霜刃相迎的每次施加独立保存玩家额度，华宴共赏绑定整次`CardPlay`并在完成后消费，避免多段只加首段或嵌套出牌提前消费。

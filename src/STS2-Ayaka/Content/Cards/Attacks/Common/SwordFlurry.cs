@@ -20,8 +20,8 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 刀剑乱舞(普通攻击):造成 13 点伤害。重击:本场战斗中,你的[打击]额外造成 3 点伤害,
-/// 然后消耗此卡。升级 15 伤害 / 额外 4 点。
+/// 刀剑乱舞(普通攻击):造成 6 点伤害。重击:本场战斗中,你的[打击]额外造成 3 点伤害,
+/// 然后消耗此卡。升级 0 费 / 9 伤害 / 额外 4 点。
 /// 增益按真实重击触发次数叠加;额外结算只消耗自身一次。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
@@ -41,12 +41,12 @@ public sealed class SwordFlurry : AyakaCardBase
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new DamageVar(13m, ValueProp.Move),
+        new DamageVar(6m, ValueProp.Move),
         new PowerVar<SwordFlurryPower>(3m),
     };
 
     public SwordFlurry()
-        : base(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+        : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
     }
 
@@ -74,7 +74,8 @@ public sealed class SwordFlurry : AyakaCardBase
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Damage.UpgradeValueBy(2m);
+        base.DynamicVars.Damage.UpgradeValueBy(3m);
+        base.EnergyCost.UpgradeBy(-1);
         base.DynamicVars["SwordFlurryPower"].UpgradeValueBy(1m);
     }
 }

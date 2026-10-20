@@ -24,7 +24,7 @@ Loader 按两版游戏共有 API 的下限（0.107.1）编译一次；身份只�
 
 | 基类 | 职责 |
 |---|---|
-| `Content/Cards/<Short>CardBase` | 卡图按类名解析 `images/cards/<类名>.png`，缺图回退 RitsuLib 占位；4 参构造转发 |
+| `Content/Cards/<Short>CardBase` | 卡图按类名解析 `images/cards/<类名>.png`，缺图回退 RitsuLib 占位；4 参构造及可选图鉴显示参数转发 |
 | `Content/Relics/<Short>RelicBase` | 遗物三槽（主图/`_outline` 描边/大图复用主图）——**缺槽 = 游戏 NOPE 缺图纹理** |
 | `Content/Potions/<Short>PotionBase` | 药水双槽（主图+描边） |
 | `Content/Powers/<Short>PowerBase` | 可见 Power 图标按类名解析（CustomIconPath 与 CustomBigIconPath 两个资源槽都要供图）；隐藏 Power（内部标记）直接继承 `PowerModel`；内建 0.107 伤害加成签名垫片 |
@@ -49,3 +49,9 @@ local_dev/              本机私有工作区（整体忽略）
 ```
 
 角色资产档案由 `Content/Characters/<Short>CharacterAssets.cs` 管理，在入口显式登记。`CharacterAssetProfiles.Ironclad()` 借用全部原版槽位，转场材质明确替换为通用淡入淡出；衍生仓逐槽替换。档案（`CharacterAssetProfile`）覆盖全部实际使用槽：场景 ×6（常规／技能／受击／倒下／商店／休息点）、图像 ×8、转场与拖尾。缺槽的故障形态各异（转场材质缺失→开局资源异常；出牌轨迹缺失→牌堆动画队列冻结）。模板骨架全部借原版资产；衍生仓逐槽替换。
+
+## 退出卡池与联机卡
+
+`Cards/Retired/AyakaRetiredCardBase`保留注册和既有ID，隐藏图鉴并禁止战斗生成；`AyakaCardPool.AllCards`排除该家族。退出卡仍显式返回原卡池，以便旧实例读取资源和提示。花名册策略分别记录新增、退出与展示名别名，现行卡表只导出活跃内容；资源和本地化审计仍覆盖兼容模型。
+
+`Cards/Multiplayer/AyakaMultiplayerCardBase`使用原生`MultiplayerOnly`卡池约束。定向支援通过RitsuLib自定义目标类型接受另一名存活玩家，过滤自身、敌人和非玩家；稳定目标词干不得随展示名修改。原生`AnyAlly`允许自身，不足以表达本轮设计。

@@ -4,6 +4,37 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-10-20
+
+游戏目标为0.107.1／0.111.0，依赖RitsuLib >= 0.6.6；工坊安装包自动选择对应游戏变体。
+
+### 新增
+
+- 五张联机专属卡：白鹭邀舞、霜刃相迎、奉行礼数、扇底春风、华宴共赏，配套双语文本、卡图与状态图标。定向支援仅能选择另一名存活玩家。
+- 霜刃相迎为每位其他玩家分别保留一次触发额度；华宴共赏的基础／升级版均无加伤上限，加伤覆盖下一张攻击牌的所有伤害段。
+
+### 变更
+
+- 按新稿调整20张卡的费用、数值、稀有度与效果，完整对照见[平衡与联机设计](docs/history/design/2026-10-20-balance-and-multiplayer.md)和[现行卡表](docs/design/cards.md)。
+- 冰消雪融改为每消耗3张任意卡回能的能力；日日精进给予普通力量；屏息凝神每张防御均触发。
+- 霜见雪关扉增加虚无，回合末先伤害，再消耗并生成成长复制品；霜雪誓约改为随机伤害，凛冬刺骨按已有易伤的3／4倍伤害或首次施加易伤。
+- 居合拔刀两档均保留，可从抽牌堆和弃牌堆回收；回收牌仅免费到下次打出。流转不息在正常抽牌前从抽牌堆直接加入打击和防御。
+- 神里剑道基础／升级阈值为3／2；冰华护体生成牌改入抽牌堆。出其不意基础伤害维持16。
+- 冰华舞步／落雪成灰展示名改为冰封舞步／落雪如灰，既有存档身份不变；冰封舞步不再属于冰华系。
+- 一试锋芒、白鹭之愿退出卡池、变牌和战斗生成；保留旧身份与资源供旧存档识别。现有91张卡及1张生成状态牌。
+
+### 已知限制与后续
+
+- 招架防御与弱点防御的收益及稀有度定位作为[后续平衡工作 #1](https://github.com/SlayTheCircle/STS2-Ayaka/issues/1)跟进，本版保持已确认效果。
+- 新增联机机制通过离线三玩家实际命令验证；真实主机／客户端同步、新增美术画面及完整旧存档恢复仍待实机复验，详见[验收记录](docs/history/2026-10-20-release-candidate/README.md)。
+
+### English summary
+
+- Adds five multiplayer-only cards, bilingual text, card art and four Power icons. Support targets another living player. Frostblade Welcome tracks each other player separately; Shared Feast has no cap and boosts every hit of the next Attack card.
+- Rebalances 20 cards, adds Ethereal to Frostveil Gate, changes Frostvow to random damage, and makes Daily Diligence grant ordinary Strength. Thawing Snow grants Energy for every three Exhausts.
+- Iai Draw retains and retrieves from both draw/discard piles, with a one-play discount. Kamisato Sword Art uses thresholds of 3/2. Retires Test the Edge and Heron's Wish while preserving their old model identities.
+- The balance comparison between Parry Defense and Weak Point Defense is deferred to [backlog #1](https://github.com/SlayTheCircle/STS2-Ayaka/issues/1). Multiplayer command checks used offline three-player fixtures; actual Host/Client synchronization, new in-game visuals and full legacy-save recovery remain unverified. See [STATUS](STATUS.md) for evidence and reload limits.
+
 ## [0.1.0] - 2026-10-11
 
 神里绫华角色模组首次发行。支持的游戏目标为0.107.1／0.111.0，依赖RitsuLib >= 0.6.6；工坊安装包自动选择对应游戏变体。

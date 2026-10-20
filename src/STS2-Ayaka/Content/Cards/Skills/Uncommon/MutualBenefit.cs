@@ -13,9 +13,9 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 相得益彰(稀有技能):下一张打出的牌无论第几张,其轻击与重击效果各完整结算一次
+/// 相得益彰(罕见技能):下一张打出的牌无论第几张,其轻击与重击效果各完整结算一次
 /// (裁定 K7:先轻后重,各带消耗;Mirror 备选「打出2次」语义不同,不采用)。
-/// 升级费用 2→1。待定标记由 AyakaParity.EffectFires 消费。
+/// 升级费用 1→0,并获得保留。待定标记由 AyakaParity.EffectFires 消费。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class MutualBenefit : AyakaCardBase
@@ -30,7 +30,7 @@ public sealed class MutualBenefit : AyakaCardBase
     };
 
     public MutualBenefit()
-        : base(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+        : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
     }
 
@@ -42,5 +42,6 @@ public sealed class MutualBenefit : AyakaCardBase
     protected override void OnUpgrade()
     {
         base.EnergyCost.UpgradeBy(-1);
+        AddKeyword(CardKeyword.Retain);
     }
 }

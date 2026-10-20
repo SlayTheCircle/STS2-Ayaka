@@ -11,7 +11,7 @@ GOLD = re.compile(r'\[gold\](.*?)\[/gold\]')
 PREVIEWS = {
     'FrostveilGate': ['FrostguardSlash', 'FrostwindReturn', 'SkyCleaver', 'SnowshadeStorm',
                      'SnowboundGate', 'FrostwindTorrent', 'HomewardBlizzard', 'SacredSakuraSnow',
-                     'ThawingSnow', 'FrostwindEdge', 'FrozenMiles', 'SnowcrestIce',
+                     'SharedFeast', 'FrostwindEdge', 'FrozenMiles', 'SnowcrestIce',
                      'FrostwindEdgePower', 'FrozenMilesPower', 'SnowcrestIcePower'],
     'AyakaStrike': ['ForThePeople'],
     'AyakaDefend': ['AyakaDefendStrengthPower'],
@@ -24,6 +24,7 @@ PREVIEWS = {
 
 # A gold term denotes a concept or a specific card. Test the native IDs rather than just titles.
 CONCEPTS = {
+    '活力': 'POWER.VIGOR_POWER', 'vigor': 'POWER.VIGOR_POWER',
     '力量': 'POWER.STRENGTH_POWER', 'strength': 'POWER.STRENGTH_POWER',
     '敏捷': 'POWER.DEXTERITY_POWER', 'dexterity': 'POWER.DEXTERITY_POWER',
     '易伤': 'POWER.VULNERABLE_POWER', 'vulnerable': 'POWER.VULNERABLE_POWER',
@@ -50,8 +51,8 @@ CONCEPTS = {
 
 
 def verify(rows, baseline=None):
-    assert len(rows) == 230
-    assert collections.Counter(r['kind'] for r in rows) == {'card': 177, 'power': 45, 'relic': 5, 'potion': 3}
+    assert len(rows) == 240
+    assert collections.Counter(r['kind'] for r in rows) == {'card': 183, 'power': 49, 'relic': 5, 'potion': 3}
     models = collections.defaultdict(list)
     inherited_duplicates = 0
     for row in rows:
@@ -67,7 +68,7 @@ def verify(rows, baseline=None):
             attribute = 'DEXTERITY' if 'Dexterity' in row['model'] else 'STRENGTH'
             assert duplicate_ids == {'POWER.' + attribute + '_POWER'}, (row['model'], duplicate_ids)
             inherited_duplicates += 1
-    assert len(models) == 142
+    assert len(models) == 149
     preview_links = 0
     for preview, sources in PREVIEWS.items():
         for source in sources:

@@ -22,6 +22,7 @@ SECTION_ORDER = [('Basic', '初始卡'), ('Attacks', '攻击'), ('Skills', '技�
 
 # 本地化:<LOC_PREFIX>CARD_<类名大写下划线>.title/.description
 loc = json.load(open(os.path.join(ROOT, 'localization', 'zhs', 'cards.json'), encoding='utf-8'))
+retired = set(json.loads((Path(ROOT) / 'docs/history/design/roster-policy.json').read_text()).get('retired', []))
 
 def loc_key(cls, suffix):
     snake = modmeta.public_stem(cls)
@@ -42,6 +43,8 @@ for model in index.family('card'):
     desc = loc.get(loc_key(cls, 'description'))
     if not title or not desc:
         sys.exit(f'错误: {cls} 缺少本地化键 {loc_key(cls, "title/.description")}')
+    if title in retired:
+        continue
     rows.append({'section': section, 'cls': cls, 'cost': cost, 'type': TYPE_LABEL[ctype],
                  'rarity': RARITY_LABEL.get(rarity, rarity), 'rorder': RARITY_ORDER.get(rarity, 99),
                  'title': title, 'desc': desc.replace('|', '\\|')})

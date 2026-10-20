@@ -14,13 +14,13 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 凛冬刺骨(稀有能力,裁定 R8):敌人的回合开始时,所有敌人受到等同于其易伤数值 2 倍的伤害。
-/// 升级费用 2→1。
+/// 凛冬刺骨(稀有能力,裁定 R8):敌人的回合开始时,所有敌人受到等同于其易伤数值 3/4 倍的伤害。
+/// 升级费用2→1 / 倍率3→4;没有易伤则给予1层。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class WinterBite : AyakaCardBase
 {
-    private const int DamagePerVulnerable = 2;
+    private const int DamagePerVulnerable = 3;
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
     {
@@ -39,11 +39,12 @@ public sealed class WinterBite : AyakaCardBase
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<WinterBitePower>(choiceContext, base.Owner.Creature, 1, base.Owner.Creature, this);
+        await WinterBitePower.ApplyBest(choiceContext, Owner.Creature, DynamicVars["WinterBitePower"].IntValue, this);
     }
 
     protected override void OnUpgrade()
     {
         base.EnergyCost.UpgradeBy(-1);
+        base.DynamicVars["WinterBitePower"].UpgradeValueBy(1m);
     }
 }

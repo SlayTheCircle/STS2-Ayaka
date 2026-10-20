@@ -13,7 +13,7 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 白鹭之舞(稀有技能,0 费+保留):抽 1 张牌。本回合内,轻击与重击效果都不会被触发
+/// 白鹭之舞(罕见技能,0 费+保留):抽 1 张牌。本回合内,轻击与重击效果都不会被触发
 /// (裁定 K8:抑制窗口=打出后本回合全部轻/重效果)。升级抽 2。抑制由 HeronDanceVeilPower 标记,
 /// AyakaParity.EffectFires 归零结算次数。
 /// </summary>
@@ -38,7 +38,7 @@ public sealed class HeronDance : AyakaCardBase
     };
 
     public HeronDance()
-        : base(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+        : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
     }
 

@@ -101,3 +101,11 @@ python3 -m tests.RuntimeReview.scenarios.interactions.prediction \
 0.107.1在私有隔离副本中配对编译Harness，保留实际游戏动作与选择管线：旧版无GameStartupComplete，等待原版NMainMenu节点ready并记录已观察到的启动完成；WinRun在旧版为私有，以原版同名方法调用；药水状态读旧版CanRemovePotions；FromCard／CardPlay读取走配对API垫片。观察工具在LoseBlock与FromCard签名处条件编译。未修改主线Harness仓库或正式安装。旧目标重建游戏程序集与原始引用不同，证据边界见[执行记录](../../docs/history/2026-10-08-object-review/execution.md)。
 
 兼容实现回归在相同命令后加`--strict`，使已显示预测的逐目标／逐段偏差直接失败；`unavailable_reason`单独记录主动撤下，不能计作正确0伤害。旧协议通过实际Orb入口及兼容模块的目标通道测量；旧预测器设置保持原值。玩家自身扣血片段也纳入来源数量观察。额外组合使用`python3 -m tests.RuntimeReview.scenarios.interactions.prediction_edges`，参数同上；此工具验证真实出牌及撤下，没有进行鼠标操作。
+
+## 0.2.0平衡与协作回归
+
+`python3 -m tests.RuntimeReview.scenarios.balance_release --port '<隔离端口>' --evidence '<记录.jsonl>'`要求已准备的CultistsNormal战斗。它通过实际出牌／选牌保护：三卡消耗回能余数和叠层、普通力量保留、逐防御回能、门扉虚无成长与誓约伤害来源、神里3／2阈值、居合两堆回收及一次免费、垂怜实际消耗奖励、凛冬首次易伤与3／4倍率、流转直接入手与正常抽牌钩子区别。
+
+最后调用`cooperative_suite`，向隔离局注入两名额外玩家对象，使用真实AutoPlay、伤害和Power命令检查其他玩家目标限制、邀舞轻重／升级、礼数升级与下回合标记、春风首次轻重、霜刃全挡不占额度及各人独立额度、华宴无上限／多段／整卡消费和奥斯提攻击归属。夹具只推进逻辑回合号，不代表完整多人回合推进；整个工具不提供主机／客户端网络同步证据。运行后退出隔离宿主，不继续正式局或保存此调试局。
+
+这些场景保护实际动作、归属与清理缺陷，不以重新实现一份玩法公式作为期望值。历史场景的生成目的地、神里升级激活和霜雪誓约断言已按0.2.0规则更新；未执行的历史矩阵不据此记为通过。

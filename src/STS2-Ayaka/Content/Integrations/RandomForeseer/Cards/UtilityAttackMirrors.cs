@@ -13,8 +13,9 @@ internal static class UtilityAttackMirrors
         handlers.Add(typeof(BladeSurge), p => { p.Attack(); p.Choice(PileType.Hand); });
         handlers.Add(typeof(IaiDraw), p =>
         {
-            p.Attack(); p.Choice(PileType.Discard, AyakaFamilies.IsStrike);
-            p.Effect(AyakaParity.HitKind.Heavy, () => p.Choice(PileType.Discard, AyakaFamilies.IsDefend));
+            p.Attack();
+            p.Choice(PileType.Draw, AyakaFamilies.IsStrike); p.Choice(PileType.Discard, AyakaFamilies.IsStrike);
+            p.Effect(AyakaParity.HitKind.Heavy, () => { p.Choice(PileType.Draw, AyakaFamilies.IsDefend); p.Choice(PileType.Discard, AyakaFamilies.IsDefend); });
         });
         handlers.Add(typeof(ShieldForward), p =>
         {

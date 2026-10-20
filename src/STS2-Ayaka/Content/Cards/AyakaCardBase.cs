@@ -12,8 +12,8 @@ namespace AyakaMod.Content.Cards;
 /// </summary>
 public abstract class AyakaCardBase : ModCardTemplate
 {
-    public AyakaCardBase(int cost, CardType type, CardRarity rarity, TargetType target)
-        : base(cost, type, rarity, target)
+    public AyakaCardBase(int cost, CardType type, CardRarity rarity, TargetType target, bool showInCardLibrary = true)
+        : base(cost, type, rarity, target, showInCardLibrary)
     {
     }
 

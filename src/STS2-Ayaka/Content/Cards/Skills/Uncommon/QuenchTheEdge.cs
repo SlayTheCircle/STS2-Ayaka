@@ -18,7 +18,7 @@ using AyakaMod.Content.Mechanics.Parity;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 淬炼刀锋(罕见技能):获得 2 点力量。轻击:失去 1 点敏捷。重击:失去 1 点力量。
+/// 淬炼刀锋(罕见技能):获得 3 点力量。轻击:失去 1 点敏捷。重击:失去 1 点力量。
 /// 升级 4 点力量,轻/重击代价不变。负数 Apply 走原版 TenderPower 先例。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
@@ -41,7 +41,7 @@ public sealed class QuenchTheEdge : AyakaCardBase
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<StrengthPower>(2m),
+        new PowerVar<StrengthPower>(3m),
     };
 
     public QuenchTheEdge()
@@ -68,6 +68,6 @@ public sealed class QuenchTheEdge : AyakaCardBase
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Strength.UpgradeValueBy(2m);
+        base.DynamicVars.Strength.UpgradeValueBy(1m);
     }
 }

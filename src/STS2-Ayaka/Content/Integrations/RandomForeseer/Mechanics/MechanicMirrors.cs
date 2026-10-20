@@ -27,6 +27,7 @@ internal static class MechanicMirrors
         var methodName = hook[..^"Mirrors".Length];
         if (listener.GetType().GetMethod(methodName, ReflectedMembers.All)?.DeclaringType?.Assembly != typeof(ModEntry).Assembly) { return true; }
         var session = PredictionSession.For(ReflectedMembers.Get(context, "Simulator")!);
+        if (BalanceHookMirrors.TryInvoke(listener, context, hook, session)) { return false; }
         if (listener is HeronTrinketBase relic)
         {
             if (hook == "AfterBlockGainedMirrors")
@@ -35,14 +36,6 @@ internal static class MechanicMirrors
             { HeronHit(session, relic, ReflectedMembers.Get<Creature?>(context, "Dealer"), ReflectedMembers.Get<Creature>(context, "Target"),
                 ReflectedMembers.Get<MegaCrit.Sts2.Core.ValueProps.ValueProp>(context, "Props"), ReflectedMembers.Get(context, "Source")); }
             return false; // The before/after card hooks only refresh the relic badge.
-        }
-        if (listener is FrostvowPower frostvow && hook is "AfterCardGeneratedForCombatMirrors" or "AfterCardExhaustedMirrors")
-        {
-            var source = ReflectedMembers.Get(context, "Card")!;
-            var card = PredictionSession.Preview(source);
-            if (card.Type == CardType.Status && card.Owner.Creature == frostvow.Owner && session.RandomEnemy(card.Owner) is { } enemy)
-            { session.AddPower<VulnerablePower>(enemy, frostvow.Amount); }
-            return false;
         }
         if (listener is CautiousDecisionPower cautious && hook == "AfterCardDrawnMirrors")
         {
@@ -53,20 +46,6 @@ internal static class MechanicMirrors
                 card.AddKeyword(CardKeyword.Exhaust); card.AddKeyword(CardKeyword.Ethereal);
                 session.Powers.Set<CautiousDecisionPower>(cautious.Owner, amount - 1);
             }
-            return false;
-        }
-        if (listener is KamisatoSwordArtPower && hook == "AfterCardPlayedMirrors")
-        {
-            var play = ReflectedMembers.Get<CardPlay>(context, "CardPlay");
-            var power = (PowerModel)listener;
-            if (play.GetPlayer().Creature != power.Owner) { return false; }
-            var mirror = new Cards.MirrorPlay(session, ReflectedMembers.Get(context, "Card")!, play);
-            if ((AyakaFamilies.IsStrike(play.Card) || AyakaFamilies.IsDefend(play.Card))
-                && session.CountFamily(play.GetPlayer(), c => AyakaFamilies.IsStrike(c) || AyakaFamilies.IsDefend(c), false) % 2 == 0)
-            { mirror.Draw(1); }
-            if ((AyakaFamilies.IsBinghua(play.Card) || AyakaFamilies.IsFrostwind(play.Card))
-                && session.CountFamily(play.GetPlayer(), c => AyakaFamilies.IsBinghua(c) || AyakaFamilies.IsFrostwind(c), false) % 2 == 0)
-            { ReflectedMembers.Call(session.Simulator, "GainEnergy", play.GetPlayer(), 1m); }
             return false;
         }
         if (listener is FrostwindWardPower ward && hook == "AfterCardPlayedMirrors")

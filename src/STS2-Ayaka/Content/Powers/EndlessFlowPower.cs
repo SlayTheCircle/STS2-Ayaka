@@ -1,7 +1,11 @@
 using AyakaMod.Content.HoverTips;
 using MegaCrit.Sts2.Core.HoverTips;
 using System.Collections.Generic;
+using System;
 using System.Linq;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -30,6 +34,20 @@ public sealed class EndlessFlowPower : AyakaPowerBase
         AyakaFamilyHoverTips.Strike,
         AyakaFamilyHoverTips.Defend,
     };
+
+    public override async Task BeforeHandDraw(Player player, PlayerChoiceContext choiceContext, ICombatState combatState)
+    {
+        if (player != Owner.Player || AmountOnTurnStart <= 0) { return; }
+        await MoveFirstToHand(player, AyakaFamilies.IsStrike);
+        await MoveFirstToHand(player, AyakaFamilies.IsDefend);
+    }
+
+    private static async Task MoveFirstToHand(Player player, Func<CardModel, bool> matches)
+    {
+        if (CombatManager.Instance.IsOverOrEnding || PileType.Hand.GetPile(player).Cards.Count >= CardPile.MaxCardsInHand) { return; }
+        CardModel? card = PileType.Draw.GetPile(player).Cards.FirstOrDefault(matches);
+        if (card is not null) { await CardPileCmd.Add(card, PileType.Hand); }
+    }
 
     public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
     {

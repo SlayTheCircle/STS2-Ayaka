@@ -8,14 +8,15 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using STS2RitsuLib.Interop.AutoRegistration;
 using MegaCrit.Sts2.Core.Models;
 
 namespace AyakaMod.Content.Powers;
 
 /// <summary>
-/// 霜雪誓约(能力卡[霜雪誓约]施加):每当你生成或消耗状态牌,给予随机一个敌人Amount层易伤。
+/// 霜雪誓约(能力卡[霜雪誓约]施加):每当你生成或消耗状态牌,对随机一个敌人造成Amount伤害。
 /// 生成含一切来源(雪关扉复制品入弃牌堆也算);随机敌人走原版 BeatDown 的 CombatTargets 抽取。
 /// </summary>
 [RegisterPower]
@@ -27,7 +28,6 @@ public sealed class FrostvowPower : AyakaPowerBase
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
     {
-        HoverTipFactory.FromPower<VulnerablePower>(),
         HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
     };
 
@@ -35,7 +35,7 @@ public sealed class FrostvowPower : AyakaPowerBase
     {
         if (card.Type == CardType.Status && card.Owner == base.Owner.Player)
         {
-            await ApplyVulnerable(card);
+            await DealDamage(card);
         }
     }
 
@@ -43,11 +43,11 @@ public sealed class FrostvowPower : AyakaPowerBase
     {
         if (card.Type == CardType.Status && card.Owner == base.Owner.Player)
         {
-            await ApplyVulnerable(card);
+            await DealDamage(card);
         }
     }
 
-    private async Task ApplyVulnerable(CardModel source)
+    private async Task DealDamage(CardModel source)
     {
         Player? player = base.Owner.Player;
         if (player is null)
@@ -62,7 +62,8 @@ public sealed class FrostvowPower : AyakaPowerBase
         Creature? target = player.RunState.Rng.CombatTargets.NextItem(enemies);
         if (target is not null)
         {
-            await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), target, base.Amount, base.Owner, source);
+            await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), target,
+                new DamageVar(Amount, ValueProp.Unpowered | ValueProp.Move), Owner);
         }
     }
 }

@@ -46,7 +46,12 @@ internal static class LegacyProtocol
         PredictionFailure.Reset();
         var b = ForeseerIntegration.Bindings!;
         object Empty() => b.Type("InCombat.DamagePredictionResult").GetProperty("Empty", ReflectedMembers.All)!.GetValue(null)!;
-        if (!CombatManager.Instance.IsInProgress || card.CombatState is null || !CardMirrors.Supports(card)) { return Empty(); }
+        if (!CombatManager.Instance.IsInProgress || card.CombatState is null) { return Empty(); }
+        if (!CardMirrors.Supports(card))
+        {
+            PredictionFailure.Expected(new PredictionUnavailable("unmodeled Ayaka card flow"));
+            return Empty();
+        }
         // A single-target prediction is withheld until an enemy is selected; never guess the first enemy.
         if (card.TargetType == TargetType.AnyEnemy && target is null) { return Empty(); }
         if (target is not null && !card.IsValidTarget(target)) { return Empty(); }

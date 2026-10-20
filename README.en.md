@@ -2,15 +2,15 @@
 
 [简体中文](README.md)
 
-An Ayaka character mod for Slay the Spire 2. The current release is 0.1.0, targeting game versions 0.107.1 and 0.111.0. See [STATUS.md](STATUS.md) for implemented state and limits.
+An Ayaka character mod for Slay the Spire 2. The current version is 0.2.0, targeting game versions 0.107.1 and 0.111.0. See [STATUS.md](STATUS.md) for implemented state and limits.
 
-Alternate Light and Heavy effects, strengthen Strikes and Defends, and build up persistent frost Status cards. Includes 88 designed cards plus 1 generated Status, 5 relics, 3 potions, exclusive events, a four-chapter worldline and Ancient dialogues. Available in Simplified Chinese and English.
+Alternate Light and Heavy effects, strengthen Strikes and Defends, and grow frost Status cards through Exhaust. Includes 91 cards (five multiplayer-only) plus 1 generated Status, 5 relics, 3 potions, exclusive events, a four-chapter worldline and Ancient dialogues. Available in Simplified Chinese and English.
 
 ## Installation
 
-The initial release is available on GitHub and Steam Workshop. This checkout provides source code, bilingual localization, text resource configuration, and organized public design documents. The preferred install path is subscribing on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3817727143) together with [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295) — the workshop item picks the matching content for the running game version, so switching branches needs no reinstall. Alternatively, download the zip for your game target from [GitHub Releases](https://github.com/SlayTheCircle/STS2-Ayaka/releases) and place its `STS2-Ayaka/` directory under the game's `mods/` directory. Close the game before installing (the game scans `mods/` recursively — keep backups outside it), and keep the previous package for rollback. Minimum dependency versions are defined in the [mod manifest](STS2-Ayaka.json). Multimedia is absent from source checkouts; a DLL alone is not a complete installable package.
+Releases are available on GitHub and Steam Workshop. This checkout provides source code, bilingual localization, text resource configuration, and organized public design documents. The preferred install path is subscribing on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3817727143) together with [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295) — the workshop item picks the matching content for the running game version, so switching branches needs no reinstall. Alternatively, download the zip for your game target from [GitHub Releases](https://github.com/SlayTheCircle/STS2-Ayaka/releases) and place its `STS2-Ayaka/` directory under the game's `mods/` directory. Close the game before installing (the game scans `mods/` recursively — keep backups outside it), and keep the previous package for rollback. Minimum dependency versions are defined in the [mod manifest](STS2-Ayaka.json). Multimedia is absent from source checkouts; a DLL alone is not a complete installable package.
 
-The target platform is Windows/Steam; multiplayer is outside the confirmed initial support scope. Random Foreseer is optional. See [STATUS](STATUS.md) for adapted versions, mid-combat reload caveats and other limits, and [SUPPORT](SUPPORT.md) to report issues.
+The target platform is Windows/Steam; 0.2.0 adds multiplayer cards, with actual Host/Client synchronization still awaiting in-game verification. Random Foreseer is optional. See [STATUS](STATUS.md) for adapted versions, mid-combat reload caveats and other limits, and [SUPPORT](SUPPORT.md) to report issues.
 
 ## Development
 

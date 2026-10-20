@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
 using AyakaMod.Content.CardPools;
@@ -17,12 +18,13 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 白鹭垂怜(罕见技能):从你的抽牌堆与弃牌堆各选择至多 1 张牌消耗。
-/// 每总计消耗 2 张,就抽 1 张牌。升级各至多 2 张。
+/// 白鹭垂怜(稀有技能):从你的抽牌堆与弃牌堆各选择至多 1 张牌消耗。
+/// 每总计消耗 2 张,就抽 1 张牌并获得6点格挡。升级各至多 2 张 / 8格挡。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class HeronCompassion : AyakaCardBase
 {
+    public override bool GainsBlock => true;
     private const int ExhaustPerPile = 1;
     private const int CardsDrawnPerTwo = 1;
 
@@ -31,10 +33,10 @@ public sealed class HeronCompassion : AyakaCardBase
         HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
     };
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new CardsVar(ExhaustPerPile) };
+    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new CardsVar(ExhaustPerPile), new BlockVar(6m, ValueProp.Move) };
 
     public HeronCompassion()
-        : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+        : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
     }
 
@@ -60,14 +62,17 @@ public sealed class HeronCompassion : AyakaCardBase
             }
         }
         int drawCount = totalExhausted / 2 * CardsDrawnPerTwo;
-        if (drawCount > 0)
+        // 每一组独立给奖，与原版SecondWind逐次格挡一致；敏捷和格挡钩子按每组计算。
+        for (int i = 0; i < drawCount; i++)
         {
-            await CardPileCmd.Draw(choiceContext, drawCount, base.Owner);
+            await CardPileCmd.Draw(choiceContext, CardsDrawnPerTwo, base.Owner);
+            await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
         }
     }
 
     protected override void OnUpgrade()
     {
         base.DynamicVars.Cards.UpgradeValueBy(1m);
+        base.DynamicVars.Block.UpgradeValueBy(2m);
     }
 }

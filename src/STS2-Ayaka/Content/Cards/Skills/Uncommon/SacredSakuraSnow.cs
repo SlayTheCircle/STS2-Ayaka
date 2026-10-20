@@ -12,14 +12,12 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 神樱骤雪(罕见技能):将 3 张[霜见雪关扉]加入你的手牌。消耗。升级 4 张。
+/// 神樱骤雪(罕见技能):将 3 张[霜见雪关扉]加入你的手牌。升级 4 张。
 /// 生成走 AddToCombatAndPreview(原版 WitheringPresence 先例,含飞入预览)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class SacredSakuraSnow : AyakaCardBase
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => new HashSet<CardKeyword> { CardKeyword.Exhaust };
-
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
     {
         HoverTipFactory.FromCard<FrostveilGate>(),

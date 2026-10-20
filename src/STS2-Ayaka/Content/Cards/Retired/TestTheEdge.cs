@@ -24,7 +24,7 @@ namespace AyakaMod.Content.Cards;
 /// 先算后耗:力量按实际丢弃数;选牌可取消(0 张则无力量)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
-public sealed class TestTheEdge : AyakaCardBase
+public sealed class TestTheEdge : AyakaRetiredCardBase
 {
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new[] { HoverTipFactory.FromPower<StrengthPower>() };
 

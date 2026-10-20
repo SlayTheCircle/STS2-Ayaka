@@ -15,7 +15,7 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 霜风灭(先古攻击,3 费):对所有敌人造成 12 点伤害 3 次。击晕所有敌人。消耗。
+/// 霜风灭(先古攻击,3 费):对所有敌人造成 8 点伤害 3 次。击晕所有敌人。消耗。
 /// 升级 4 次。系族:[霜风](K5)。击晕走 CreatureCmd.Stun(原版 Whistle 先例)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
@@ -29,7 +29,7 @@ public sealed class FrostwindExtinction : AyakaCardBase
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new DamageVar(12m, ValueProp.Move),
+        new DamageVar(8m, ValueProp.Move),
         new IntVar("Hits", HitCount),
     };
 

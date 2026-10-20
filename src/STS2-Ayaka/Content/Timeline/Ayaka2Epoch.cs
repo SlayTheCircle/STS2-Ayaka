@@ -9,7 +9,7 @@ using STS2RitsuLib.Timeline.Scaffolding;
 namespace AyakaMod.Content.Timeline;
 
 /// <summary>
-/// 第二章·荒疫的传播(卡牌纪元):解锁 落雪成灰/白鹭之舞/雪漫山门
+/// 第二章·荒疫的传播(卡牌纪元):解锁落雪如灰/白鹭之舞/雪漫山门（模型身份保持）
 /// (裁定 A3:解锁文案用「成灰」口径)。
 /// 揭示条件=用绫华通关一次([UnlockEpochAfterWinAs],Ayaka 类);池过滤见 AyakaCardPool.FilterThroughEpochs。
 /// 基类 CardUnlockEpochTemplate 自动提供 UnlockText/QueueUnlocks(恰好 3 件)。

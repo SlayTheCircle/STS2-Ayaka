@@ -17,8 +17,8 @@ using AyakaMod.Content.Mechanics;
 namespace AyakaMod.Content.Powers;
 
 /// <summary>
-/// 日日精进(技能卡[日日精进]施加,本回合内):你每打出 1 张[打击],就获得 N 点临时力量。
-/// 回合结束自移除;临时力量走 Temporary 族子类由引擎回合末收走。
+/// 日日精进(技能卡[日日精进]施加,本回合内):你每打出 1 张[打击],就获得 N 点力量。
+/// 回合末仅移除监听器;已经获得的普通力量保持到战斗结束。
 /// </summary>
 [RegisterPower]
 public sealed class DailyDiligencePower : AyakaPowerBase
@@ -40,7 +40,7 @@ public sealed class DailyDiligencePower : AyakaPowerBase
         {
             return;
         }
-        await PowerCmd.Apply<DailyDiligenceStrengthPower>(choiceContext, base.Owner, base.Amount, base.Owner, cardPlay.Card);
+        await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner, base.Amount, base.Owner, cardPlay.Card);
     }
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)

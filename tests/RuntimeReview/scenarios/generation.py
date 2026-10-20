@@ -34,9 +34,11 @@ def check_generated_identities(s):
             s.play(name)
             after = s.probe('snapshot')
             expected = count + (1 if name == 'FROSTWIND_DANCE' and upgraded else 0)
-            assert [c['id'] for c in after['piles']['Hand']] == ['STS2_AYAKA_CARD_' + generated] * expected, after
-            assert not after['piles']['Draw'], after
-    print('PASS generated identities: both upgrades generate the intended model into hand and expose its hover card')
+            destination = 'Draw' if name == 'BINGHUA_GUARD' else 'Hand'
+            other = 'Hand' if destination == 'Draw' else 'Draw'
+            assert [c['id'] for c in after['piles'][destination]] == ['STS2_AYAKA_CARD_' + generated] * expected, after
+            assert not after['piles'][other], after
+    print('PASS generated identities: both upgrades generate the intended model into the approved pile and expose its hover card')
 
 
 def check_upgraded_damage(s):

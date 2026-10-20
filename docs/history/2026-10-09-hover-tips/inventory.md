@@ -15,7 +15,7 @@
 |打击 / AyakaStrike|轻击|缺原版属性提示：易伤；轻重效果标题未高亮：轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Basic/AyakaStrike.cs#L26)|
 |冰华烂漫 / BinghuaBloom|重击|缺原版属性提示：力量；轻重效果标题未高亮：重击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Basic/BinghuaBloom.cs#L26)|
 |冰华绽 / BinghuaBlossom|重击|缺原版属性提示：力量；轻重效果标题未高亮：重击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Ancient/BinghuaBlossom.cs#L25)|
-|冰华绚烂 / BinghuaBrilliance|虚无、消耗|未发现|标签家族范围说明建议：打击家族、防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Rare/BinghuaBrilliance.cs#L21)|
+|冰华绚烂 / BinghuaBrilliance|虚无、消耗|未发现|标签家族范围说明建议：打击家族、防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Uncommon/BinghuaBrilliance.cs#L21)|
 |冰华怒放 / BinghuaBurst|轻击、重击|缺原版属性提示：虚弱；缺原版属性提示：易伤；轻重效果标题未高亮：LightHit, HeavyHit|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/BinghuaBurst.cs#L25)|
 |冰华舞步 / BinghuaDance|无|未发现|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/BinghuaDance.cs#L19)|
 |冰华霰步 / BinghuaFlurry|轻击|已有轻重解释，正文未高亮：轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/BinghuaFlurry.cs#L24)|
@@ -60,19 +60,19 @@
 |寒天雪地 / FrozenExpanse|重击|轻重效果标题未高亮：重击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Rare/FrozenExpanse.cs#L22)|
 |冰封千里 / FrozenMiles|无|缺整卡预览：霜见雪关扉；缺引用关键词提示：消耗；引用关键词未高亮：消耗|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Uncommon/FrozenMiles.cs#L19)|
 |有得有失 / GiveAndTake|格挡、轻击、重击|缺原版属性提示：易伤；缺原版属性提示：虚弱；轻重效果标题未高亮：LightHit, HeavyHit|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Common/GiveAndTake.cs#L26)|
-|白鹭垂怜 / HeronCompassion|无|缺引用关键词提示：消耗；引用关键词未高亮：消耗|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/HeronCompassion.cs#L23)|
-|白鹭之舞 / HeronDance|轻击、重击、保留|已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Rare/HeronDance.cs#L21)|
-|白鹭之愿 / HeronWish|无|缺原版术语提示：力量、无实体|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Rare/HeronWish.cs#L20)|
+|白鹭垂怜 / HeronCompassion|无|缺引用关键词提示：消耗；引用关键词未高亮：消耗|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Rare/HeronCompassion.cs#L23)|
+|白鹭之舞 / HeronDance|轻击、重击、保留|已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/HeronDance.cs#L21)|
+|白鹭之愿 / HeronWish|无|缺原版术语提示：力量、无实体|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Retired/HeronWish.cs#L20)|
 |风雪归途 / HomewardBlizzard|无|缺整卡预览：霜见雪关扉|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/HomewardBlizzard.cs#L20)|
 |居合拔刀 / IaiDraw|重击|轻重效果标题未高亮：重击|标签家族范围说明建议：打击；标签家族范围说明建议：防御|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Common/IaiDraw.cs#L30)|
 |神里剑道 / KamisatoSwordArt|无|缺自有家族解释：冰华家族、霜风家族|标签家族范围说明建议：打击家族、防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Rare/KamisatoSwordArt.cs#L19)|
-|背水一战 / LastStand|轻击、重击|引用关键词缺提示及高亮：消耗；轻重效果标题未高亮：LightHit, HeavyHit|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/LastStand.cs#L26)|
+|背水一战 / LastStand|轻击、重击|引用关键词缺提示及高亮：消耗；轻重效果标题未高亮：LightHit, HeavyHit|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Rare/LastStand.cs#L26)|
 |闲暇时光 / LeisureTime|消耗|未发现|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Common/LeisureTime.cs#L18)|
 |以轻驭重 / LightRulesHeavy|轻击|已有轻重解释，正文未高亮：轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Rare/LightRulesHeavy.cs#L20)|
-|屏息凝神 / MeasuredBreath|无|缺原版术语提示：敏捷|标签家族范围说明建议：防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/MeasuredBreath.cs#L19)|
-|相得益彰 / MutualBenefit|轻击、重击|已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Rare/MutualBenefit.cs#L21)|
+|屏息凝神 / MeasuredBreath|无|缺原版术语提示：敏捷|标签家族范围说明建议：防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Rare/MeasuredBreath.cs#L19)|
+|相得益彰 / MutualBenefit|轻击、重击|已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/MutualBenefit.cs#L21)|
 |灵巧回避 / NimbleEvade|格挡、轻击|已有轻重解释，正文未高亮：轻击；缺引用的轻重解释：重击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Common/NimbleEvade.cs#L24)|
-|招架防御 / ParryDefense|格挡|未发现|标签家族范围说明建议：防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Common/ParryDefense.cs#L20)|
+|招架防御 / ParryDefense|格挡|未发现|标签家族范围说明建议：防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Common/ParryDefense.cs#L20)|
 |淬炼刀锋 / QuenchTheEdge|轻击、重击|缺原版术语提示：力量、敏捷；已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/QuenchTheEdge.cs#L24)|
 |冒险决策 / RecklessChoice|格挡、轻击、重击|缺原版术语提示：易伤；已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/RecklessChoice.cs#L25)|
 |奉行手段 / RetainerMeans|轻击|缺原版术语提示：易伤、虚弱；已有轻重解释，正文未高亮：轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Common/RetainerMeans.cs#L26)|
@@ -89,8 +89,8 @@
 |剑影缭乱 / SwordShadowBlur|轻击、重击|轻重效果标题未高亮：LightHit, HeavyHit|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/SwordShadowBlur.cs#L25)|
 |绞剑迅击 / TangleSlash|无|缺原版属性提示：力量|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/TangleSlash.cs#L23)|
 |技巧打击 / TechniqueStrike|重击|引用关键词缺提示及高亮：消耗；轻重效果标题未高亮：重击|标签家族范围说明建议：打击|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/TechniqueStrike.cs#L28)|
-|一试锋芒 / TestTheEdge|无|缺原版属性提示：力量|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/TestTheEdge.cs#L26)|
-|冰消雪融 / ThawingSnow|格挡|缺整卡预览：霜见雪关扉；缺引用关键词提示：消耗；引用关键词未高亮：消耗|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/ThawingSnow.cs#L21)|
+|一试锋芒 / TestTheEdge|无|缺原版属性提示：力量|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Retired/TestTheEdge.cs#L26)|
+|冰消雪融 / ThawingSnow|格挡|缺整卡预览：霜见雪关扉；缺引用关键词提示：消耗；引用关键词未高亮：消耗|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Uncommon/ThawingSnow.cs#L21)|
 |全面进攻 / TotalOffensive|轻击、重击|轻重效果标题未高亮：LightHit, HeavyHit|标签家族范围说明建议：防御；标签家族范围说明建议：打击|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Uncommon/TotalOffensive.cs#L29)|
 |双旋飞刺 / TwinSpiralStab|无|未发现|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Common/TwinSpiralStab.cs#L21)|
 |出其不意 / UnexpectedBlow|轻击、重击|轻重效果标题未高亮：LightHit, HeavyHit|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Attacks/Rare/UnexpectedBlow.cs#L26)|

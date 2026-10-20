@@ -19,7 +19,7 @@ using AyakaMod.Content.Mechanics.Parity;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 背水一战(罕见攻击):造成 22 点伤害。轻击:失去 9 点生命,然后消耗此卡。
+/// 背水一战(稀有攻击):造成 22 点伤害。轻击:失去 9 点生命,然后消耗此卡。
 /// 重击:此牌造成的伤害减半。升级 26。自伤走 HpLossCmd.LoseHpFromCard(Dehya 先例);
 /// 减半按重击次数逐次折半(油膏三连=连折三次,字面口径)。
 /// </summary>
@@ -49,7 +49,7 @@ public sealed class LastStand : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new ParityDamageVar(22m, ValueProp.Move, AdjustDamage) };
 
     public LastStand()
-        : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+        : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
     }
 

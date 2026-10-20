@@ -4,6 +4,12 @@ from pathlib import Path
 from protocol import Session
 
 
+def activate_sword_art(s):
+    # Actual upgraded card applies the two-card threshold and preserves a stronger existing effect.
+    s.probe('spawn', entry='STS2_AYAKA_CARD_KAMISATO_SWORD_ART', pile='Hand', upgrade=True)
+    s.play('KAMISATO_SWORD_ART')
+
+
 def play_dual(s, earns):
     s.spawn('BINGHUA_STRIKE')
     before = s.probe('snapshot')
@@ -20,7 +26,7 @@ def run(port, evidence, checkpoint):
         s.fight()
         s.spawn('BINGHUA_STRIKE')
         s.play('BINGHUA_STRIKE')
-        s.power('KamisatoSwordArtPower')
+        activate_sword_art(s)
         s.raw('DEFLECT', 'Draw', 8)
         play_dual(s, True)
         s.raw('DEFLECT')
@@ -32,14 +38,14 @@ def run(port, evidence, checkpoint):
         s.wait_play()
         assert s.has_power('KAMISATO_SWORD_ART_POWER')
         play_dual(s, False)
-        s.power('KamisatoSwordArtPower')
+        activate_sword_art(s)
         play_dual(s, True)
         print('PASS dual fields across turns: each Binghua Strike advances both groups once; only plays 2/4 award, unrelated cards and reapplication never replay rewards')
 
         s.fight()
         s.spawn('BINGHUA_BLOOM')
         s.play('BINGHUA_BLOOM')
-        s.power('KamisatoSwordArtPower')
+        activate_sword_art(s)
         s.spawn('FROSTWIND_GRACE')
         before = s.probe('snapshot')
         s.play('FROSTWIND_GRACE')

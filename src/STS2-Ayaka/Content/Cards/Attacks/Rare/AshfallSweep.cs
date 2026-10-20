@@ -15,7 +15,7 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 落雪成灰(稀有攻击,裁定 A3 名称):你的消耗牌堆中每有 1 张牌,就对敌人造成 2 点伤害 1 次。
+/// 落雪如灰(稀有攻击,2026-10-20展示名；模型身份保持):你的消耗牌堆中每有 1 张牌,就对敌人造成 2 点伤害 1 次。
 /// 升级每张 3 点。计算三件套(原版 AshenStrike 同构,乘数=消耗堆总数)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]

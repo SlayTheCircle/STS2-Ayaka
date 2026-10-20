@@ -26,7 +26,6 @@ public static class AyakaFamilies
         typeof(Cards.BinghuaBurst),
         typeof(Cards.BinghuaSuburi),
         typeof(Cards.BinghuaBlossom),
-        typeof(Cards.BinghuaDance),
         typeof(Cards.BinghuaGuard),
         typeof(Cards.BinghuaFlurry),
     };

@@ -12,7 +12,7 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 冰华舞步(罕见技能,裁定 A2 名称从卡图;属[冰华]系 K5):丢弃你手牌中所有的非状态牌,
+/// 冰封舞步(罕见技能,2026-10-20展示名；不再属于冰华系，模型身份保持):丢弃你手牌中所有的非状态牌,
 /// 然后抽等量的牌。升级获得[保留]。先算后耗:抽牌数按丢弃前非状态牌数。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]

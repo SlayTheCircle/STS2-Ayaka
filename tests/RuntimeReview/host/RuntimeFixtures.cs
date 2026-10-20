@@ -19,6 +19,8 @@ internal static class RuntimeFixtures
         }
         if (op is "event_setup" or "event_snapshot") { return await EventFixtures.Handle(op, args); }
         var combat = CombatManager.Instance.DebugOnlyGetState() ?? throw new InvalidOperationException("No combat fixture");
+        if (op == "balance_state") { return Balance.BalanceFixtures.Capture(combat); }
+        if (op == "cooperative_suite") { return await Cooperative.CooperativeFixtures.Run(combat); }
         var player = combat.Players.First();
         if (op == "attack") { return await DamageFixtures.Attack(args, combat, player); }
         var context = new BlockingPlayerChoiceContext();

@@ -18,7 +18,7 @@ namespace AyakaMod.Content.Cards;
 /// 曾致奖励屏格式化异常),施加时取负。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
-public sealed class HeronWish : AyakaCardBase
+public sealed class HeronWish : AyakaRetiredCardBase
 {
     private const int IntangibleStacks = 1;
 
