@@ -2,6 +2,14 @@
 
 本仓为《杀戮尖塔 2》角色 Mod「神里绫华」的实现仓库，由 STS2-Template 派生（2026-10-06）。
 
+## 2026-10-29 0.3.0 GitHub＋Steam正式发布
+
+源码 `85bcb94` 已提交并推送 main， annotated tag `v0.3.0` 已推送；main／tag 的 Source checks 均通过，未配置私有输入的 Compile／Release CI 按既有配置跳过，正式工件来自下述已验收本机双目标构建。
+
+[GitHub v0.3.0](https://github.com/SlayTheCircle/STS2-Ayaka/releases/tag/v0.3.0)已直接公开发布，未经过草稿阶段。三个 ZIP 与三个 SHA-256 附件已回下载，六个文件与本机发行物逐字节一致。工坊包 SHA-256 为 `a660d7af8c7fc8152e68ff90bcf9d8f9da9a396b5a4f49a86d1aab97968af739`。
+
+[Steam 工坊物品 3817727143](https://steamcommunity.com/sharedfiles/filedetails/?id=3817727143)已使用同一 GitHub 工件更新，物品所有者、应用、标题、公开可见性和长期简介复核通过，更新说明为 0.3.0 双语摘要并链接 GitHub Release。首次 SteamCMD 登录等待超时发生在上传前，重试后提交成功。随后通过 SteamCMD 重新下载已发布物品，下载目录与 GitHub 工坊内容的 **9 个文件路径及 SHA-256 全部一致**。未向本机正式游戏安装目录部署；最终验收采用发布后的 Steam 下载核对，符合本轮约定。
+
 ## 2026-10-29 Mirror试玩反馈修复
 
 按 Mirror 对 0.3.0 playtest 的两项反馈：弱点防御补上原生 `CardTag.Defend`，现在作为防御系能力牌可触发冰华绚烂的定向抽牌，并纳入其他防御系联动；孤注一掷轻击改施加专属 `AllInGamblePower`，费用增加与回合末清理保持原版预借时间口径，既有孤注一掷图标已接入，不再露出原版图标。
@@ -10,7 +18,7 @@
 
 发布独立审查另收口三处玩家可见问题：弱点防御改用独立 `WeakPointDefenseAuraPower`，状态栏名称与图标不再错显示招架防御，旧招架／旧弱点 Power 均保留给旧战斗存档；斩破长空双语卡面与卡表的门扉去向改为手牌，对齐现行代码；有得有失中文重击段恢复虚弱关键词高亮。霜风锐势基础 +4／升级 +6 已于 2026-10-29 获维护者发布签核，不再列为待确认数值。
 
-源码检查与 0.111.0／0.107.1 完整构建均通过，PCK 各 620 文件、双语与资源断言通过。0.111.0 与 0.107.1 隔离宿主的真实 mechanics 场景均全过，覆盖弱点防御实际触发冰华绚烂抽打击及独立 Power 身份、孤注一掷专属 Power 费用 +1 与回合末清理、霜风重临 0／1 门扉预览对照；斩破长空与生成门扉回合末回手专项通过。修正后的 selection_matrix 全组与 save_replay 存档往返均通过，覆盖必发选择的自动全选分支及居合保留／消耗身份。prediction 173 例与 prediction_edges 16 例复测完成，偏差类别保持既有设计内边界。A0 发布结局验收从第三幕开端重走，首次 Boss 战败后第二次以 8/80 生命获胜，随后正确完成建筑师事件并取得 `status=game_over`、`game_over.victory=true`；证据在 `local_dev/playtests/2026-10-29-a0-release-victory/`。专属 PNG 为 256²。游戏内实际图标画面仍待试玩复验。0.3.0 本机正式候选已生成：`mods-dist/STS2-Ayaka-0.3.0-workshop.zip`（SHA-256 `a660d7af8c7fc8152e68ff90bcf9d8f9da9a396b5a4f49a86d1aab97968af739`），单目标包分别为 `1fab2cc19b4be678e8f44516c93a5c3cf7a9a1e7f8f5c54e1fe9710d81785830`／`761281a0018a70cdc0b7e0e85c6489ffd32c618a45ef44f8f2e468b8ee6283d7`。ZIP 完整性、清单、sidecar、跨包 DLL、双目标 LoaderProbe（各 161 模型）及两个 PCK 的 620 项挂载资源路径与 MD5 内容一致性均通过。最新正式发布版仍为 0.2.0；尚未提交、打 tag、推送、上传或上架。
+源码检查与 0.111.0／0.107.1 完整构建均通过，PCK 各 620 文件、双语与资源断言通过。0.111.0 与 0.107.1 隔离宿主的真实 mechanics 场景均全过，覆盖弱点防御实际触发冰华绚烂抽打击及独立 Power 身份、孤注一掷专属 Power 费用 +1 与回合末清理、霜风重临 0／1 门扉预览对照；斩破长空与生成门扉回合末回手专项通过。修正后的 selection_matrix 全组与 save_replay 存档往返均通过，覆盖必发选择的自动全选分支及居合保留／消耗身份。prediction 173 例与 prediction_edges 16 例复测完成，偏差类别保持既有设计内边界。A0 发布结局验收从第三幕开端重走，首次 Boss 战败后第二次以 8/80 生命获胜，随后正确完成建筑师事件并取得 `status=game_over`、`game_over.victory=true`；证据在 `local_dev/playtests/2026-10-29-a0-release-victory/`。专属 PNG 为 256²。游戏内实际图标画面仍待试玩复验。0.3.0 本机正式候选已生成：`mods-dist/STS2-Ayaka-0.3.0-workshop.zip`（SHA-256 `a660d7af8c7fc8152e68ff90bcf9d8f9da9a396b5a4f49a86d1aab97968af739`），单目标包分别为 `1fab2cc19b4be678e8f44516c93a5c3cf7a9a1e7f8f5c54e1fe9710d81785830`／`761281a0018a70cdc0b7e0e85c6489ffd32c618a45ef44f8f2e468b8ee6283d7`。ZIP 完整性、清单、sidecar、跨包 DLL、双目标 LoaderProbe（各 161 模型）及两个 PCK 的 620 项挂载资源路径与 MD5 内容一致性均通过。本段为正式发布前的候选与验收记录；随后的 GitHub＋Steam 双端发布结果见上节。
 
 ## 2026-10-27/28平衡轮实施与0.3.0测试包
 
