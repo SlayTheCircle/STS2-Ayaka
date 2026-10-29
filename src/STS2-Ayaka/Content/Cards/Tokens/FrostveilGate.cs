@@ -17,7 +17,7 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 霜见雪关扉(生成状态牌):不能被打出。保留。虚无。当你宣布回合结束时,此牌若在手牌中,
+/// 霜见雪关扉(生成状态牌):不能被打出。保留。当你宣布回合结束时,此牌若在手牌中,
 /// 对所有敌人造成 5 点伤害。此卡被消耗时,将 1 张伤害提升 1 点的复制品加入你的弃牌堆
 /// (裁定 R2:复制品可叠加成长——复制品继承当前伤害再 +1,经 CreateClone 战斗克隆,
 /// BaseValue 直写随克隆持久,Dehya AscendingMastery 先例)。
@@ -27,7 +27,9 @@ namespace AyakaMod.Content.Cards;
 /// ShouldRetainThisTurn,先走 OnTurnEndInHand 管线的卡永不可达——故不挂 HasTurnEndInHandEffect,
 /// 改由卡侧 BeforeSideTurnEnd 钩子结算伤害(卡在战斗堆即收钩,SkyCleaver/HowlFromBeyond 同款;
 /// 同钩子内 Power 先于卡牌派发,满足 R1「能力先于门扉」),卡留在手牌由 Retain 关键词经
-/// FlushPlayerHand 处理保留。0.2.0新增虚无后，原版先消耗虚无牌；上述伤害仍先结算，随后生成成长复制品。
+/// FlushPlayerHand 处理保留。
+/// 2026-10-27 平衡(维护者裁定):去掉 0.2.0 新增的虚无——回合末不再自耗,门扉跨回合保留在手,
+/// 成长复制品仅由外部消耗效果触发(冰封千里/雪漫山门/落樱飞雪变化经济内)。
 /// K10:任何结束回合时点(含闲暇时光主动结束)都触发——PlayerCmd.EndTurn 走同一
 /// EndPlayerTurnPhaseOne 管线,BeforeSideTurnEnd 照常派发。
 /// 伤害走 Unpowered 口径(原版 Burn 先例,状态牌不吃力量/虚弱);敌人清单读伤害前快照。
@@ -43,7 +45,6 @@ public sealed class FrostveilGate : AyakaCardBase
     {
         CardKeyword.Unplayable,
         CardKeyword.Retain,
-        CardKeyword.Ethereal,
     };
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]

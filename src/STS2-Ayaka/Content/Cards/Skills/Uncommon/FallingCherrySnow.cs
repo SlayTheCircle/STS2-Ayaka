@@ -1,9 +1,11 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.CardSelection;
+using AyakaMod.Content.Mechanics.Selection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -12,16 +14,19 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 落樱飞雪(罕见技能):消耗你手牌中所有的状态牌。每消耗 2 张,恢复 1 点能量,抽 1 张牌。消耗。
-/// 升级费用 1→0。先算后耗:能量/抽牌按消耗前状态牌数整除 2(向下取整)。
+/// 落樱飞雪(罕见技能):将至多 2 张手牌变化为[霜见雪关扉]。升级费用 1→0。
+/// 2026-10-27 平衡:效果由「消耗手中状态牌回能抽牌」整句重写为变化生成,
+/// 不再自体消耗;变化走原版 CardCmd.TransformTo(Begone 先例),选择仍可 0..2 张并可取消。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class FallingCherrySnow : AyakaCardBase
 {
-    private const decimal EnergyPerTwo = 1m;
-    private const int CardsDrawnPerTwo = 1;
+    private const int MaxCardsToTransform = 2;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => new HashSet<CardKeyword> { CardKeyword.Exhaust };
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromCard<FrostveilGate>(),
+    };
 
     public FallingCherrySnow()
         : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
@@ -30,17 +35,10 @@ public sealed class FallingCherrySnow : AyakaCardBase
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        List<CardModel> statuses = new List<CardModel>(
-            PileType.Hand.GetPile(base.Owner).Cards.Where((CardModel c) => c.Type == CardType.Status));
-        foreach (CardModel status in statuses)
+        foreach (CardModel card in await OptionalSelection.FromHand(choiceContext, base.Owner,
+            new CardSelectorPrefs(OptionalSelection.TransformPrompt, 0, MaxCardsToTransform) { Cancelable = true }, null, this))
         {
-            await CardCmd.Exhaust(choiceContext, status);
-        }
-        int pairs = statuses.Count / 2;
-        if (pairs > 0)
-        {
-            await PlayerCmd.GainEnergy(EnergyPerTwo * pairs, base.Owner);
-            await CardPileCmd.Draw(choiceContext, CardsDrawnPerTwo * pairs, base.Owner);
+            await CardCmd.TransformTo<FrostveilGate>(card);
         }
     }
 

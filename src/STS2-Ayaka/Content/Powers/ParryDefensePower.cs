@@ -13,7 +13,8 @@ using AyakaMod.Content.Mechanics;
 namespace AyakaMod.Content.Powers;
 
 /// <summary>
-/// 招架防御(技能卡[招架防御]施加):你的[防御]牌额外获得 N 点格挡。
+/// 旧版招架防御能力所施加的光环:你的[防御]牌额外获得 N 点格挡。
+/// 0.3.0 招架防御改为一次性技能后不再施加,本类仅为旧战斗中存档恢复保留。
 /// </summary>
 [RegisterPower]
 public sealed class ParryDefensePower : AyakaPowerBase

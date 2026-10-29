@@ -98,7 +98,7 @@ internal sealed class PredictionSession(object simulator)
         var state = Begin(play);
         if (state.Finished) { return; }
         state.Finished = true;
-        int grants = (state.DamageGrantUsed ? 1 : 0) + (state.BlockGrantUsed ? 1 : 0);
+        int grants = state.DamageGrantUsed ? 1 : 0;
         for (int i = 0; i < grants; i++) { Register(play.Card, AyakaParity.HitKind.Heavy, state.Decision.Heavy); }
     }
 }

@@ -13,7 +13,8 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 凌冬不凋(罕有能力):回合结束时,你的手牌中每有 1 张状态牌,就获得 4 点格挡。升级 6 点。
+/// 凌冬不凋(罕和能力,1 费):回合结束时,你的手牌中每有 1 张状态牌,就获得 4 点格挡。升级 6 点。
+/// 2026-10-27 平衡:费用 2→1。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class EvergreenFrost : AyakaCardBase
@@ -29,7 +30,7 @@ public sealed class EvergreenFrost : AyakaCardBase
     };
 
     public EvergreenFrost()
-        : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+        : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
     }
 

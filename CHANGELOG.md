@@ -4,6 +4,45 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-10-27
+
+游戏目标为0.107.1／0.111.0，依赖RitsuLib >= 0.6.6；工坊安装包自动选择对应游戏变体。完整对照见[数值调整设计](docs/history/design/2026-10-27-balance-adjustments.md)和[现行卡表](docs/design/cards.md)。
+
+### 变更
+
+- 招架防御改为一次性格挡技能（11／16点），防御牌光环整体移交弱点防御；弱点防御降为普通1费能力，防御牌无条件额外获得4／6点格挡，解决[工坊反馈 #1](https://github.com/SlayTheCircle/STS2-Ayaka/issues/1)。
+- 居合拔刀升为稀有并自带消耗，回收牌免费窗口缩回本回合内（防无限循环）；以静制动升为稀有0费并新增下回合抽1／2张，升级不再获得保留。
+- 霜见雪关扉去掉虚无：回合末结算伤害后保留在手，不再自耗；成长复制品改由外部消耗效果触发。
+- 霜风重临改为按弃牌堆门扉数结算并降为1费；落樱飞雪整句重写为将至多2张手牌变化为霜见雪关扉；斩破长空回合末返还的门扉改置入手牌。
+- 白鹭垂怜每组奖励由抽1张牌改为恢复1点能量；冰华护体新增获得4／6点格挡；落雪如灰每张伤害降为1点、升级改为0费。
+- 背水一战、霜雪誓约降回罕见；心沉如水0费（升级抽6）、凌冬不凋1费、以轻驭重1费（升级0费）、雪漫山门3费且消耗上限降为3张、霜风锐势1费（伤害+4／+6）。
+
+### 修复
+
+- 有得有失轻击段易伤改为自身获得（原实现误给目标），双语文本同步修正。
+- 冰封千里回合开始的消耗、孤注一掷重击的丢弃均为必发，不再是可选。
+- 弱点防御现正确携带防御标签，可触发冰华绚烂等防御系联动。
+- 孤注一掷轻击的费用上升状态改用专属图标，不再显示原版预借时间图标；费用与回合末清理机制不变。
+- 霜风重临在弃牌堆没有霜见雪关扉时，伤害预览不再错误叠加力量与易伤；实际伤害规则不变。
+- 弱点防御的状态栏名称与图标现与卡牌一致；斩破长空双语卡面已同步为门扉置入手牌。
+
+### 已知限制与后续
+
+- 本版先以playtest测试包交设计者试玩；试玩反馈及霜风锐势基础+4的数值签核已收口，工坊／GitHub正式发布按最终验收流程进行。
+- 场景断言与双目标编译已通过；本机实机冒烟未执行，真实联机与完整旧存档恢复维持既有边界，详见[STATUS](STATUS.md)。
+
+### English summary
+
+- Parry Defense becomes a one-shot Block skill (11/16); the Defend aura moves to Weak Point Defense, now a common 1-cost power granting 4/6 Block unconditionally, resolving [workshop feedback #1](https://github.com/SlayTheCircle/STS2-Ayaka/issues/1).
+- Iai Draw is Rare with Exhaust and its recovery discount now expires at end of turn (anti-loop). Stillness Stance is Rare, 0-cost, draws 1/2 next turn and no longer upgrades into Retain.
+- Frostveil Gate loses Ethereal: it stays in hand after its end-of-turn damage; growth copies now come only from external Exhaust effects.
+- Frostwind Return counts discard-pile Gates at 1 cost; Falling Cherry Snow transforms up to 2 hand cards into Gates; Sky Cleaver's returned Gate goes to hand.
+- Heron's Compassion recovers 1 energy per pair; Frostbloom Guard gains 4/6 Block; Ashfall Sweep deals 1 per card and upgrades to 0 cost. Several rarity/cost adjustments round out the list.
+- Give and Take's Light Hit now applies Vulnerable to yourself (implementation matched the wrong target). Frozen Miles' exhaust and All-in Gamble's Heavy discard are now mandatory.
+- Weak Point Defense now carries the Defend tag and triggers Defend synergies such as Frostbloom Brilliance. All-in Gamble's Light cost increase uses its own icon without changing the Borrowed Time mechanics.
+- Frostwind Return no longer adds Strength or Vulnerable to its preview when there are no Frostveil Gates and therefore no hits; actual damage rules are unchanged.
+- Weak Point Defense now shows its own Power name and icon. Sky Cleaver's bilingual text correctly places Frostveil Gate into hand.
+
 ## [0.2.0] - 2026-10-20
 
 游戏目标为0.107.1／0.111.0，依赖RitsuLib >= 0.6.6；工坊安装包自动选择对应游戏变体。

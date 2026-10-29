@@ -1,5 +1,6 @@
 {
   "STS2_AYAKA_OPTIONAL_DISCARD": "可丢弃至多{Amount}张牌（可选0张）",
   "STS2_AYAKA_OPTIONAL_EXHAUST": "可消耗至多{Amount}张牌（可选0张）",
-  "STS2_AYAKA_OPTIONAL_RECOVER": "可回收至多{Amount}张牌（可选0张）"
+  "STS2_AYAKA_OPTIONAL_RECOVER": "可回收至多{Amount}张牌（可选0张）",
+  "STS2_AYAKA_OPTIONAL_TRANSFORM": "可变化至多{Amount}张牌（可选0张）"
 }

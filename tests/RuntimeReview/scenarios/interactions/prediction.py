@@ -44,7 +44,10 @@ def measure(s, name, kind='Light', upgrade=False, powers=(), enemy_vulnerable=0,
     s.raw('WOUND', 'Draw', 10)
     if name == 'SNOWSHADE_STORM':
         s.spawn('FROSTVEIL_GATE', count=2)
-    if name in ('FROSTWIND_RETURN', 'ASHFALL_SWEEP'):
+    # 2026-10-27 平衡:霜风重临计数堆由消耗牌堆改为弃牌堆;落雪如灰仍数消耗牌堆。
+    if name == 'FROSTWIND_RETURN':
+        s.spawn('FROSTVEIL_GATE', 'Discard', 2)
+    if name == 'ASHFALL_SWEEP':
         s.spawn('FROSTVEIL_GATE', 'Exhaust', 2)
     entry = name if original else 'STS2_AYAKA_CARD_' + name
     s.probe('spawn', entry=entry, pile='Hand', upgrade=upgrade)

@@ -1,5 +1,6 @@
 {
   "STS2_AYAKA_OPTIONAL_DISCARD": "You may discard up to {Amount} cards (0 is allowed)",
   "STS2_AYAKA_OPTIONAL_EXHAUST": "You may Exhaust up to {Amount} cards (0 is allowed)",
-  "STS2_AYAKA_OPTIONAL_RECOVER": "You may recover up to {Amount} cards (0 is allowed)"
+  "STS2_AYAKA_OPTIONAL_RECOVER": "You may recover up to {Amount} cards (0 is allowed)",
+  "STS2_AYAKA_OPTIONAL_TRANSFORM": "Transform up to {Amount} cards (0 allowed)"
 }

@@ -14,24 +14,31 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 以静制动(罕见技能):在本回合结束时,保留你的手牌。下个回合开始时,获得 1 点能量。
-/// 升级获得[保留]。整手保留走原版 RetainHandPower;延迟能量走 StillnessEnergyPower 标记。
+/// 以静制动(稀有技能,0 费,消耗):在本回合结束时,保留你的手牌。
+/// 下个回合开始时,获得 1 点能量,抽 1 张牌。升级抽 2 张。
+/// 整手保留走原版 RetainHandPower;延迟能量/抽牌走 StillnessEnergyPower/StillnessDrawPower 标记。
+/// 2026-10-27 平衡:罕见升稀有、费用 1→0、加消耗,新增下回合抽牌;
+/// 升级由「获得保留」改为抽 2 张(原升级保留差异待裁事项就此关闭)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class StillnessStance : AyakaCardBase
 {
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips => base.IsUpgraded
-        ? System.Array.Empty<IHoverTip>()
-        : new IHoverTip[] { HoverTipFactory.FromKeyword(CardKeyword.Retain) };
+    public override IEnumerable<CardKeyword> CanonicalKeywords => new HashSet<CardKeyword> { CardKeyword.Exhaust };
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromKeyword(CardKeyword.Retain),
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new PowerVar<RetainHandPower>(1m),
         new PowerVar<StillnessEnergyPower>(1m),
+        new PowerVar<StillnessDrawPower>(1m),
     };
 
     public StillnessStance()
-        : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+        : base(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
     }
 
@@ -42,10 +49,11 @@ public sealed class StillnessStance : AyakaCardBase
             await PowerCmd.Apply<RetainHandPower>(choiceContext, base.Owner.Creature, 1, base.Owner.Creature, this);
         }
         await PowerCmd.Apply<StillnessEnergyPower>(choiceContext, base.Owner.Creature, 1, base.Owner.Creature, this);
+        await PowerCmd.Apply<StillnessDrawPower>(choiceContext, base.Owner.Creature, base.DynamicVars["StillnessDrawPower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        base.DynamicVars["StillnessDrawPower"].UpgradeValueBy(1m);
     }
 }

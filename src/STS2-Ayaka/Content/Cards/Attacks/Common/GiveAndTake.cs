@@ -19,9 +19,10 @@ using AyakaMod.Content.Mechanics.Parity;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 有得有失(普通攻击):轻击造成 10 点伤害并给予 1 层易伤;重击获得 10 点格挡并获得 1 层虚弱。
+/// 有得有失(普通攻击):轻击造成 10 点伤害并获得 1 层易伤;重击获得 10 点格挡并获得 1 层虚弱。
 /// 无条件基础效果——效果完全由轻/重击决定(设计如此)。升级 13/13。
-/// 轻击段易伤给目标(K3 口径),重击段虚弱给自身。
+/// 2026-10-27 勘误(维护者裁定):轻击段易伤由给目标改为自身获得,与重击段自获虚弱对仗,
+/// 回归原案「有得有失」自益自损口径;推翻早期 K3 给目标的实现口径。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class GiveAndTake : AyakaCardBase
@@ -67,7 +68,7 @@ public sealed class GiveAndTake : AyakaCardBase
                 await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
                     .WithHitFx("vfx/vfx_attack_slash")
                     .Execute(choiceContext);
-                await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, LightVulnerableStacks, base.Owner.Creature, this);
+                await PowerCmd.Apply<VulnerablePower>(choiceContext, base.Owner.Creature, LightVulnerableStacks, base.Owner.Creature, this);
             }
             await AyakaParity.RegisterEffect(cardPlay, choiceContext, AyakaParity.HitKind.Light, lightFires);
         }

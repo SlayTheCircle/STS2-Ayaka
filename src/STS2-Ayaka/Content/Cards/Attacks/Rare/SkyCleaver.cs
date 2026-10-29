@@ -19,9 +19,10 @@ namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 斩破长空(稀有攻击,保留):造成 9 点伤害,获得 9 点格挡。回合结束时,如果此牌在你的消耗牌堆,
-/// 则将 1 张[霜见雪关扉]置入你的弃牌堆,然后将此牌返回你的手牌。升级 11/11。
+/// 则将 1 张[霜见雪关扉]置入你的手牌,然后将此牌返回你的手牌。升级 11/11。
 /// 裁定 R9:从消耗堆回手的结算时点参考原版「战士3费群攻」(HowlFromBeyond 同类卡侧钩子先例——
 /// 卡牌位于战斗堆即收钩);友好效果走 AfterSideTurnEnd。
+/// 2026-10-27 平衡:门扉去向弃牌堆→手牌。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class SkyCleaver : AyakaCardBase
@@ -58,7 +59,7 @@ public sealed class SkyCleaver : AyakaCardBase
         {
             return;
         }
-        await CardPileCmd.AddToCombatAndPreview<FrostveilGate>(base.Owner.Creature, PileType.Discard, 1, base.Owner);
+        await CardPileCmd.AddToCombatAndPreview<FrostveilGate>(base.Owner.Creature, PileType.Hand, 1, base.Owner);
         await CardPileCmd.Add(this, PileType.Hand);
     }
 

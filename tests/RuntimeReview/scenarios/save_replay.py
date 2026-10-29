@@ -19,7 +19,8 @@ def verify_cards(cards):
     unexpected = cards['UNEXPECTED_BLOW']
     assert unexpected['upgrade_level'] == 1 and unexpected['stats_base']['damage'] == 28
     iai = cards['IAI_DRAW']
-    assert iai['upgrade_level'] == 1 and iai['cost'] == 0 and 'Retain' not in iai['keywords']
+    assert iai['upgrade_level'] == 1 and iai['cost'] == 0
+    assert 'Retain' in iai['keywords'] and 'Exhaust' in iai['keywords']
 
 
 def run(port, evidence, checkpoint):
@@ -45,7 +46,7 @@ def run(port, evidence, checkpoint):
         s.wait_play()
         snapshot = s.probe('snapshot')
         assert snapshot['light'] == 0 and snapshot['heavy'] == 0 and snapshot['next'] == 'Light', snapshot
-        print('PASS save replay: actual upgraded cards restore their identities, removed keywords, 28 damage and costs; fresh combat starts with fresh parity')
+        print('PASS save replay: actual upgraded cards restore their identities, Retain/Exhaust keywords, 28 damage and costs; fresh combat starts with fresh parity')
 
 
 if __name__ == '__main__':

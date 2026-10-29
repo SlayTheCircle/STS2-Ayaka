@@ -63,10 +63,12 @@ def vow_and_gate(s):
     before = s.probe('snapshot')
     s.rpc('end_turn'); s.wait_play()
     after = s.probe('snapshot')
-    assert after['exhausted_gates'] - before['exhausted_gates'] == 3
-    assert after['generated_gates'] - before['generated_gates'] == 3
-    assert all(c['damage'] == 6 for c in after['piles']['Hand'] if c['id'].endswith('FROSTVEIL_GATE'))
-    print('PASS Frostvow damage excludes gate bonus; native Ethereal exhausts retained gates and grows copies')
+    # 2026-10-27 平衡:门扉去掉虚无,回合末不再自耗,保留在手且不产生成长复制。
+    assert after['exhausted_gates'] == before['exhausted_gates']
+    assert after['generated_gates'] == before['generated_gates']
+    hand_gates = [c for c in after['piles']['Hand'] if c['id'].endswith('FROSTVEIL_GATE')]
+    assert len(hand_gates) == 3 and all(c['damage'] == 5 for c in hand_gates), hand_gates
+    print('PASS Frostvow damage excludes gate bonus; gates lose Ethereal, stay retained without growth copies')
 
 
 def gate_thresholds(s):
@@ -80,7 +82,11 @@ def gate_thresholds(s):
         s.rpc('end_turn'); s.wait_play()
         after = s.combat()['enemies']
         assert all(b['hp'] - a['hp'] == damage for b, a in zip(before, after)), (before, after)
-    print('PASS Snowcrest generates 2/4; three held gates trigger 8/10 damage before native Ethereal exhaust')
+        # 2026-10-27 平衡:去虚无后门扉回合末结算伤害并保留在手(生成的门扉下回合还会被抽起,故为>=3)。
+        held = s.probe('snapshot')
+        hand_gates = [c for c in held['piles']['Hand'] if c['id'].endswith('FROSTVEIL_GATE')]
+        assert len(hand_gates) >= 3 and all(c['damage'] == 5 for c in hand_gates), hand_gates
+    print('PASS Snowcrest generates 2/4; three held gates trigger 8/10 damage and stay in hand without Ethereal')
 
 
 def sword_art(s):
@@ -119,9 +125,11 @@ def recovery(s):
     first = s.choice(response)['options'][0]['uid']
     response = s.rpc('select_cards', {'cards': [first]})
     second = s.choice(response)['options'][0]['uid']
-    before = s.probe('snapshot')['drawn']
+    before = s.probe('snapshot')
     s.rpc('select_cards', {'cards': [second]})
-    assert s.probe('snapshot')['drawn'] == before + 1 and s.combat()['block'] == 6
+    # 2026-10-27 平衡:每组奖励由抽1张改为恢复1点能量。
+    assert s.probe('snapshot')['drawn'] == before['drawn'] and s.probe('snapshot')['energy'] == before['energy'] + 1
+    assert s.combat()['block'] == 6
     s.clean(); s.power('DexterityPower', 2)
     s.raw('WOUND', 'Draw', 2); s.raw('DEFLECT', 'Draw', 3); s.raw('SLIMED', 'Discard', 2)
     s.probe('spawn', entry='STS2_AYAKA_CARD_HERON_COMPASSION', pile='Hand', upgrade=True)
@@ -129,10 +137,11 @@ def recovery(s):
     chosen = [c['uid'] for c in s.choice(response)['options'] if c['id'].endswith('WOUND')]
     response = s.rpc('select_cards', {'cards': chosen})
     chosen = [c['uid'] for c in s.choice(response)['options'] if c['id'].endswith('SLIMED')]
-    before = s.probe('snapshot')['drawn']
+    before = s.probe('snapshot')
     s.rpc('select_cards', {'cards': chosen})
-    assert s.combat()['block'] == 20 and s.probe('snapshot')['drawn'] == before + 2
-    print('PASS Iai both piles, one-use discount; compassion rewards each pair separately, including Dexterity')
+    assert s.combat()['block'] == 20
+    assert s.probe('snapshot')['drawn'] == before['drawn'] and s.probe('snapshot')['energy'] == before['energy'] + 2
+    print('PASS Iai both piles, one-use this-turn discount; compassion rewards energy per pair separately, including Dexterity')
 
 
 def winter_and_flow(s):

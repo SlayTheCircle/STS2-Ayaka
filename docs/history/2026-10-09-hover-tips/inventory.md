@@ -72,7 +72,7 @@
 |屏息凝神 / MeasuredBreath|无|缺原版术语提示：敏捷|标签家族范围说明建议：防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Rare/MeasuredBreath.cs#L19)|
 |相得益彰 / MutualBenefit|轻击、重击|已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/MutualBenefit.cs#L21)|
 |灵巧回避 / NimbleEvade|格挡、轻击|已有轻重解释，正文未高亮：轻击；缺引用的轻重解释：重击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Common/NimbleEvade.cs#L24)|
-|招架防御 / ParryDefense|格挡|未发现|标签家族范围说明建议：防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Powers/Common/ParryDefense.cs#L20)|
+|招架防御 / ParryDefense|格挡|未发现|标签家族范围说明建议：防御家族|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Common/ParryDefense.cs#L20)|
 |淬炼刀锋 / QuenchTheEdge|轻击、重击|缺原版术语提示：力量、敏捷；已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/QuenchTheEdge.cs#L24)|
 |冒险决策 / RecklessChoice|格挡、轻击、重击|缺原版术语提示：易伤；已有轻重解释，正文未高亮：重击、轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Uncommon/RecklessChoice.cs#L25)|
 |奉行手段 / RetainerMeans|轻击|缺原版术语提示：易伤、虚弱；已有轻重解释，正文未高亮：轻击|—|[模型](../../../src/STS2-Ayaka/Content/Cards/Skills/Common/RetainerMeans.cs#L26)|

@@ -19,14 +19,15 @@ namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 白鹭垂怜(稀有技能):从你的抽牌堆与弃牌堆各选择至多 1 张牌消耗。
-/// 每总计消耗 2 张,就抽 1 张牌并获得6点格挡。升级各至多 2 张 / 8格挡。
+/// 每总计消耗 2 张,就恢复 1 点能量并获得6点格挡。升级各至多 2 张 / 8格挡。
+/// 2026-10-27 平衡:奖励抽 1 张牌改为恢复 1 点能量。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class HeronCompassion : AyakaCardBase
 {
     public override bool GainsBlock => true;
     private const int ExhaustPerPile = 1;
-    private const int CardsDrawnPerTwo = 1;
+    private const int EnergyPerTwo = 1;
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => new IHoverTip[]
     {
@@ -61,11 +62,11 @@ public sealed class HeronCompassion : AyakaCardBase
                 }
             }
         }
-        int drawCount = totalExhausted / 2 * CardsDrawnPerTwo;
+        int rewardCount = totalExhausted / 2;
         // 每一组独立给奖，与原版SecondWind逐次格挡一致；敏捷和格挡钩子按每组计算。
-        for (int i = 0; i < drawCount; i++)
+        for (int i = 0; i < rewardCount; i++)
         {
-            await CardPileCmd.Draw(choiceContext, CardsDrawnPerTwo, base.Owner);
+            await PlayerCmd.GainEnergy(EnergyPerTwo, base.Owner);
             await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
         }
     }

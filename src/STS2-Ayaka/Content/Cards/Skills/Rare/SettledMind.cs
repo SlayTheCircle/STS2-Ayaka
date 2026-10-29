@@ -11,7 +11,8 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 心沉如水(稀有技能):抽 4 张牌。消耗。升级抽 5。
+/// 心沉如水(稀有技能):抽 4 张牌。消耗。升级抽 6。
+/// 2026-10-27 平衡:费用 1→0,升级抽牌 5→6。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class SettledMind : AyakaCardBase
@@ -21,7 +22,7 @@ public sealed class SettledMind : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new CardsVar(4) };
 
     public SettledMind()
-        : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+        : base(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
     }
 
@@ -32,6 +33,6 @@ public sealed class SettledMind : AyakaCardBase
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Cards.UpgradeValueBy(1m);
+        base.DynamicVars.Cards.UpgradeValueBy(2m);
     }
 }

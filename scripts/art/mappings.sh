@@ -99,9 +99,10 @@ declare -A CARDS=(
 declare -A RELICS=([遗物/白鹭发簪.png]=HeronHairpin [遗物/白鹭折扇.png]=HeronFan [遗物/神里剑谱.png]=KamisatoSwordManual [遗物/古朴棋盘.png]=WeatheredGoban [遗物/那一日的祭典面具.png]=FestivalMask)
 declare -A POTIONS=([药水/刀剑保养油膏.png]=MaintenanceOil [药水/清茶.png]=ClearTea [药水/来自枫丹的香薰.png]=FontaineIncense)
 # 御/驭:美术原件保留设计者写法「御」(裁定 A1 只改卡名);五个原复用卡图/药水的 Power 已补独立图标。
-# 闲置图标 1 张:孤注一掷-图标——效果直接复用原版 BorrowedTimePower(R5),无自研宿主,Dehya 重金悬赏同例。
+# 孤注一掷图标接入专属 AllInGamblePower;费用与回合末清理机制保持原版 BorrowedTimePower 口径。
 # 绞剑迅击-图标 2026-10-07 接线:TangleSlashStrengthPower(原版 Temporary 族 DOWN 子类,继承链外)按 IModPowerAssetOverrides 接口直挂。
 declare -A POWERS=(
+  [图标/孤注一掷-图标.png]=AllInGamblePower
   [图标/以轻驭重-图标.png]=LightRulesHeavyPower
   [图标/连击之势-图标.png]=ComboMomentumPower
   [图标/刀光剑影-图标.png]=BladeEchoPower

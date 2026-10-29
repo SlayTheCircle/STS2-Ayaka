@@ -77,17 +77,16 @@ def check_granted_heavy(s):
     s.play_raw('STRIKE_IRONCLAD')
     assert initial_hp - s.combat()['enemies'][0]['hp'] == 6
     assert s.probe('snapshot')['heavy'] == before['heavy']
+    # 2026-10-27 平衡:弱点防御光环改无条件独立 Power,防御牌不再参与轻重结算
     s.clean('Light')
-    s.power('WeakPointDefensePower', 4)
-    s.power('MutualBenefitPower')
-    s.power('MaintenanceOilPower')
+    s.power('WeakPointDefenseAuraPower', 4)
     s.raw('DEFEND_IRONCLAD')
     before = s.probe('snapshot')
-    assert s.combat()['hand'][0]['stats']['block'] == 17
+    assert s.combat()['hand'][0]['stats']['block'] == 9
     s.play_raw('DEFEND_IRONCLAD')
-    assert s.combat()['block'] == 17
-    assert s.probe('snapshot')['heavy'] == before['heavy'] + 3
-    print('PASS granted Heavy: actual/preview damage and block, oil magnification, suppression and one-play registration')
+    assert s.combat()['block'] == 9
+    assert s.probe('snapshot')['heavy'] == before['heavy']
+    print('PASS granted Heavy and unconditional parry aura: actual/preview damage and block, oil magnification, suppression and one-play registration')
 
 
 def check_directed_draw(s):
@@ -149,7 +148,76 @@ def check_directed_draw(s):
     after = s.probe('snapshot')
     assert after['drawn'] == before['drawn'] and after['all_cards'] == before['all_cards']
     assert after['piles']['Draw'] == before['piles']['Draw']
-    print('PASS directed draw: history, stable nonmatch order, discard search, no-draw and no-target behavior')
+    # Mirror 0.3.0 试玩反馈:弱点防御作为防御系能力牌,自身也必须携带 Defend 标签。
+    s.clean()
+    s.power('BinghuaBrilliancePower')
+    s.raw('STRIKE_IRONCLAD', 'Draw')
+    s.spawn('WEAK_POINT_DEFENSE')
+    before = s.probe('snapshot')
+    s.play('WEAK_POINT_DEFENSE')
+    after = s.probe('snapshot')
+    assert after['drawn'] == before['drawn'] + 1
+    assert [c['id'] for c in after['piles']['Hand']] == ['STRIKE_IRONCLAD']
+    assert s.has_power('WEAK_POINT_DEFENSE_AURA_POWER') and not s.has_power('PARRY_DEFENSE_POWER')
+    print('PASS directed draw: history, stable nonmatch order, discard search, no-draw, no-target and Defend-tagged power')
+
+
+def check_all_in_gamble_power(s):
+    # 专属 Power 保留原版费用与清理行为,但不再显示原版 Borrowed Time 资源身份。
+    s.clean('Light')
+    s.spawn('ALL_IN_GAMBLE')
+    s.play('ALL_IN_GAMBLE')
+    assert s.has_power('ALL_IN_GAMBLE_POWER')
+    assert not s.has_power('BORROWED_TIME_POWER')
+    s.spawn('AYAKA_DEFEND')
+    card = next(c for c in s.combat()['hand'] if c['id'].endswith('AYAKA_DEFEND'))
+    assert card['cost'] == 2, card
+    s.rpc('end_turn')
+    s.wait_play()
+    assert not s.has_power('ALL_IN_GAMBLE_POWER')
+    print('PASS All-in Gamble: custom power identity, cost increase and end-of-turn removal')
+
+
+def check_frostwind_return_zero_hits(s):
+    # A0 实局反馈:0 门扉时预览不得把力量/易伤算成一次不存在的攻击。
+    s.clean()
+    s.power('StrengthPower', 2)
+    s.rpc('debug_console', {'command': 'power VULNERABLE_POWER 2 1'})
+    s.raw('WOUND', 'Discard')
+    s.spawn('FROSTWIND_RETURN')
+    before = s.combat()
+    card = next(c for c in before['hand'] if c['id'].endswith('FROSTWIND_RETURN'))
+    assert card['stats']['calculateddamage'] == 0, card
+    assert all(t['damage'] == 0 for t in card['damage_by_target']), card
+    hp = [e['hp'] for e in before['enemies']]
+    s.play('FROSTWIND_RETURN')
+    assert [e['hp'] for e in s.combat()['enemies']] == hp
+
+    # 正对照:1 门扉仍是一段 2 伤,力量与首个敌人的易伤正常生效。
+    s.spawn('FROSTVEIL_GATE', 'Discard')
+    s.spawn('FROSTWIND_RETURN')
+    before = s.combat()
+    card = next(c for c in before['hand'] if c['id'].endswith('FROSTWIND_RETURN'))
+    assert card['stats']['calculateddamage'] == 4, card
+    assert [t['damage'] for t in card['damage_by_target']] == [6, 4], card
+    hp = [e['hp'] for e in before['enemies']]
+    s.play('FROSTWIND_RETURN')
+    assert [e['hp'] for e in s.combat()['enemies']] == [hp[0] - 6, hp[1] - 4]
+    print('PASS Frostwind Return: zero-hit preview suppression and one-hit strength/vulnerable control')
+
+
+def check_sky_cleaver_return(s):
+    # 0.3.0 卡面与实际去向同为手牌,不再误写/送入弃牌堆。
+    s.clean()
+    s.spawn('SKY_CLEAVER')
+    s.probe('exhaust', index=0)
+    assert any(c['id'].endswith('SKY_CLEAVER') for c in s.probe('snapshot')['piles']['Exhaust'])
+    s.rpc('end_turn')
+    s.wait_play()
+    hand = s.probe('snapshot')['piles']['Hand']
+    assert any(c['id'].endswith('SKY_CLEAVER') for c in hand)
+    assert any(c['id'].endswith('FROSTVEIL_GATE') for c in hand)
+    print('PASS Sky Cleaver: card and generated Gate both return to hand at end of turn')
 
 
 def check_damage_only(s):
@@ -183,6 +251,9 @@ def run(port, evidence):
         check_eligibility(s)
         check_granted_heavy(s)
         check_directed_draw(s)
+        check_all_in_gamble_power(s)
+        check_frostwind_return_zero_hits(s)
+        check_sky_cleaver_return(s)
         check_damage_only(s)
         check_extra_damage(s)
 

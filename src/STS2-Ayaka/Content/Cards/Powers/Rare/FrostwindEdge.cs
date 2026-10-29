@@ -13,7 +13,8 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 霜风锐势(稀有能力):[霜见雪关扉]造成的伤害 +6。升级 +8。系族:[霜风](K5)。
+/// 霜风锐势(稀有能力,1 费):[霜见雪关扉]造成的伤害 +4。升级 +6。系族:[霜风](K5)。
+/// 2026-10-27 平衡:费用 2→1,伤害 +6/+8→+4/+6;2026-10-29 维护者签核按此数值发布。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class FrostwindEdge : AyakaCardBase
@@ -25,11 +26,11 @@ public sealed class FrostwindEdge : AyakaCardBase
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<FrostwindEdgePower>(6m),
+        new PowerVar<FrostwindEdgePower>(4m),
     };
 
     public FrostwindEdge()
-        : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+        : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
     }
 

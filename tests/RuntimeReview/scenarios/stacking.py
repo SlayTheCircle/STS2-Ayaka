@@ -110,13 +110,16 @@ def check_stillness(s):
     s.play('STILLNESS_STANCE')
     s.play('STILLNESS_STANCE')
     assert s.amount('STILLNESS_ENERGY_POWER') == 2 and s.amount('RETAIN_HAND_POWER') == 1
+    # 2026-10-27 平衡:新增延迟抽牌标记,与能量标记同栈同清。
+    assert s.amount('STILLNESS_DRAW_POWER') == 2
     s.rpc('end_turn')
     deadline = time.monotonic() + 10
     while s.amount('STILLNESS_ENERGY_POWER') and time.monotonic() < deadline:
         time.sleep(.05)
     assert s.rpc('get_combat')['energy'] == 5 and s.amount('STILLNESS_ENERGY_POWER') == 0
+    assert s.amount('STILLNESS_DRAW_POWER') == 0
     assert s.amount('RETAIN_HAND_POWER') == 0
-    print('PASS Stillness: energy stacks to 2, hand retention lasts one turn and payout removes its marker')
+    print('PASS Stillness: energy/draw markers stack to 2, hand retention lasts one turn and payout removes markers')
 
 
 def run(port, evidence):

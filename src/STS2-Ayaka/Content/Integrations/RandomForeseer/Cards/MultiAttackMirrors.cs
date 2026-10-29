@@ -22,7 +22,7 @@ internal static class MultiAttackMirrors
         });
         handlers.Add(typeof(AshfallSweep), p => p.Attack(p.Value("ExtraDamage"), p.Session.Pile(p.Card.Owner, PileType.Exhaust).Count));
         handlers.Add(typeof(FrostwindReturn), p => p.Attack(p.Value("ExtraDamage"),
-            p.Session.Pile(p.Card.Owner, PileType.Exhaust).Count(c => State.PredictionSession.Preview(c) is FrostveilGate), all: true));
+            p.Session.Pile(p.Card.Owner, PileType.Discard).Count(c => State.PredictionSession.Preview(c) is FrostveilGate), all: true));
         handlers.Add(typeof(SnowshadeStorm), p => p.Attack(p.Value("CalculationBase") + p.Value("ExtraDamage")
             * p.Session.Pile(p.Card.Owner, PileType.Hand).Count(c => State.PredictionSession.Preview(c) is FrostveilGate)));
         // CalculatedDamage.Calculate returns raw calculated damage; the native damage pipeline adds modifiers once.

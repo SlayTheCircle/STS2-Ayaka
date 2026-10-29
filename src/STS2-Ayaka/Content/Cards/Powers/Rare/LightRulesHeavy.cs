@@ -14,7 +14,8 @@ namespace AyakaMod.Content.Cards;
 
 /// <summary>
 /// 以轻驭重(稀有能力,裁定 A1 名称):每回合你第一次触发轻击效果后,恢复 1 点能量。
-/// 升级费用 2→1。效果由 LightRulesHeavyPower 监听内核触发实现。
+/// 升级费用 1→0。效果由 LightRulesHeavyPower 监听内核触发实现。
+/// 2026-10-27 平衡:基础费用 2→1。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class LightRulesHeavy : AyakaCardBase
@@ -29,7 +30,7 @@ public sealed class LightRulesHeavy : AyakaCardBase
     };
 
     public LightRulesHeavy()
-        : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+        : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
     }
 

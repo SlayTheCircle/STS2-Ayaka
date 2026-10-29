@@ -15,8 +15,7 @@ internal static class ParityEligibility
     public static ParityEffects For(CardModel card)
     {
         ParityEffects effects = (card as AyakaCardBase)?.NativeParityEffects ?? ParityEffects.None;
-        if (card.Owner.Creature.GetPower<BladeResolvePower>() is not null && AyakaFamilies.IsStrike(card) && card.Type == CardType.Attack
-            || card.Owner.Creature.GetPower<WeakPointDefensePower>() is not null && AyakaFamilies.IsDefend(card) && card.GainsBlock)
+        if (card.Owner.Creature.GetPower<BladeResolvePower>() is not null && AyakaFamilies.IsStrike(card) && card.Type == CardType.Attack)
         {
             effects |= ParityEffects.Heavy;
         }

@@ -17,7 +17,10 @@ using AyakaMod.Content.Mechanics.Parity;
 
 namespace AyakaMod.Content.Powers;
 
-/// <summary>弱点防御授予效果共用单次打出结论；纯预览不登记，实算按CardPlay去重登记。</summary>
+/// <summary>
+/// 旧版弱点防御 Power(重击条件加挡)。2026-10-27 平衡后改用无条件 WeakPointDefenseAuraPower,
+/// 本类不再被施加,仅为 0.2.0 战斗中存档恢复保留;其 loc 三键同样保留。
+/// </summary>
 [RegisterPower]
 public sealed class WeakPointDefensePower : AyakaPowerBase
 {

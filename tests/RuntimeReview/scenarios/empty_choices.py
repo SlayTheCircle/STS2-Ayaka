@@ -23,7 +23,8 @@ def empty(s, kind=None):
 def run(port, evidence):
     with evidence.open('w') as log:
         s = Session(port, log)
-        for name, kind in [('TEST_THE_EDGE', None), ('SHIELD_FORWARD', 'Light'),
+        # 2026-10-27:一试锋芒已于0.2.0退役且不再进入 ModelDb.AllCards,空候选夹具换成落樱飞雪。
+        for name, kind in [('FALLING_CHERRY_SNOW', None), ('SHIELD_FORWARD', 'Light'),
                            ('HERON_COMPASSION', None), ('BLADE_SURGE', None),
                            ('ASSAULT_COVER', 'Light'), ('COMPOSED_BREATHING', 'Heavy'),
                            ('ALL_IN_GAMBLE', 'Heavy'), ('IAI_DRAW', 'Heavy')]:

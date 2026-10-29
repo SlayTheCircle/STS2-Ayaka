@@ -14,7 +14,8 @@ using AyakaMod.Content.Powers;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 霜雪誓约(稀有能力,2 费):每当你生成或消耗状态牌,对随机敌人造成 2 点伤害。升级费用 2→1 / 伤害 3。
+/// 霜雪誓约(罕见能力,2 费):每当你生成或消耗状态牌,对随机敌人造成 2 点伤害。升级费用 2→1 / 伤害 3。
+/// 2026-10-27 平衡:稀有降回罕见。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class Frostvow : AyakaCardBase
@@ -30,7 +31,7 @@ public sealed class Frostvow : AyakaCardBase
     };
 
     public Frostvow()
-        : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+        : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
     }
 

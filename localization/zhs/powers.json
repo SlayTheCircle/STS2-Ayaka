@@ -47,6 +47,9 @@
   "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_POWER.title": "弱点防御",
   "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_POWER.description": "你的[gold]防御[/gold]获得效果：[gold]重击[/gold]时：额外获得{Amount}点[gold]格挡[/gold]。",
   "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_POWER.smartDescription": "你的[gold]防御[/gold]获得效果：[gold]重击[/gold]时：额外获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。",
+  "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_AURA_POWER.title": "弱点防御",
+  "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_AURA_POWER.description": "你的[gold]防御[/gold]牌额外获得{Amount}点[gold]格挡[/gold]。",
+  "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_AURA_POWER.smartDescription": "你的[gold]防御[/gold]牌额外获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。",
   "STS2_AYAKA_POWER_KAMISATO_SWORD_ART_POWER.title": "神里剑道",
   "STS2_AYAKA_POWER_KAMISATO_SWORD_ART_POWER.description": "本场战斗中，你每合计打出{Threshold}张[gold]打击[/gold]或[gold]防御[/gold]，抽1张牌。每合计打出{Threshold}张[gold]冰华[/gold]或[gold]霜风[/gold]，恢复1点能量。计入生效前的进度，不补发已过去的奖励。",
   "STS2_AYAKA_POWER_KAMISATO_SWORD_ART_POWER.smartDescription": "本场战斗中，你每合计打出{Amount}张[gold]打击[/gold]或[gold]防御[/gold]，抽1张牌。每合计打出{Amount}张[gold]冰华[/gold]或[gold]霜风[/gold]，恢复1点能量。计入生效前的进度，不补发已过去的奖励。",
@@ -104,6 +107,9 @@
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.title": "以静制动",
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.description": "下个回合开始时，获得累计的{Amount}点能量，然后移除此效果。",
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.smartDescription": "下个回合开始时，获得累计的{Amount}点能量，然后移除此效果。",
+  "STS2_AYAKA_POWER_STILLNESS_DRAW_POWER.title": "以静制动·抽牌",
+  "STS2_AYAKA_POWER_STILLNESS_DRAW_POWER.description": "下个回合开始时，抽{Amount}张牌，然后移除此效果。",
+  "STS2_AYAKA_POWER_STILLNESS_DRAW_POWER.smartDescription": "下个回合开始时，抽[blue]{Amount}[/blue]张牌，然后移除此效果。",
   "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.title": "体恤民生",
   "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.description": "你的[gold]打击[/gold]获得[gold]虚无[/gold]，其每段伤害额外结算一次，其他效果按原次数结算。",
   "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.smartDescription": "你的[gold]打击[/gold]获得[gold]虚无[/gold]，其每段伤害额外结算一次，其他效果按原次数结算。",
@@ -118,5 +124,8 @@
   "STS2_AYAKA_POWER_SPRING_BREEZE_POWER.smartDescription": "每回合首次[gold]轻击[/gold]后，全体玩家每层此效果获得4点[gold]格挡[/gold]；首次[gold]重击[/gold]后，全体玩家每层抽1张牌。当前{Amount}层。",
   "STS2_AYAKA_POWER_SHARED_FEAST_POWER.title": "华宴共赏",
   "STS2_AYAKA_POWER_SHARED_FEAST_POWER.description": "下一张攻击牌的每段伤害增加{Amount}点。",
-  "STS2_AYAKA_POWER_SHARED_FEAST_POWER.smartDescription": "下一张攻击牌的每段伤害增加{Amount}点。"
+  "STS2_AYAKA_POWER_SHARED_FEAST_POWER.smartDescription": "下一张攻击牌的每段伤害增加{Amount}点。",
+  "STS2_AYAKA_POWER_ALL_IN_GAMBLE_POWER.title": "预借时间",
+  "STS2_AYAKA_POWER_ALL_IN_GAMBLE_POWER.description": "卡牌在本回合耗能增加一。",
+  "STS2_AYAKA_POWER_ALL_IN_GAMBLE_POWER.smartDescription": "卡牌在本回合耗能增加{Amount:energyIcons()}。"
 }

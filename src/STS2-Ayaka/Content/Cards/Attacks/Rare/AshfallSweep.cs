@@ -15,8 +15,9 @@ using AyakaMod.Content.CardPools;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 落雪如灰(稀有攻击,2026-10-20展示名；模型身份保持):你的消耗牌堆中每有 1 张牌,就对敌人造成 2 点伤害 1 次。
-/// 升级每张 3 点。计算三件套(原版 AshenStrike 同构,乘数=消耗堆总数)。
+/// 落雪如灰(稀有攻击,2026-10-20展示名；模型身份保持):你的消耗牌堆中每有 1 张牌,就对敌人造成 1 点伤害 1 次。
+/// 升级改为 0 费。计算三件套(原版 AshenStrike 同构,乘数=消耗堆总数)。
+/// 2026-10-27 平衡:每张伤害 2→1,升级由 +1 伤改为费用 1→0。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class AshfallSweep : AyakaCardBase
@@ -24,7 +25,7 @@ public sealed class AshfallSweep : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new CalculationBaseVar(0m),
-        new ExtraDamageVar(2m),
+        new ExtraDamageVar(1m),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
             static (card, _) => card.CombatState is null
                 ? 0m
@@ -51,6 +52,6 @@ public sealed class AshfallSweep : AyakaCardBase
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.ExtraDamage.UpgradeValueBy(1m);
+        base.EnergyCost.UpgradeBy(-1);
     }
 }

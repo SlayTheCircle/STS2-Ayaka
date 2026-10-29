@@ -18,6 +18,7 @@ internal static class OptionalSelection
     public static LocString DiscardPrompt => new("card_selection", "STS2_AYAKA_OPTIONAL_DISCARD");
     public static LocString ExhaustPrompt => new("card_selection", "STS2_AYAKA_OPTIONAL_EXHAUST");
     public static LocString RecoverPrompt => new("card_selection", "STS2_AYAKA_OPTIONAL_RECOVER");
+    public static LocString TransformPrompt => new("card_selection", "STS2_AYAKA_OPTIONAL_TRANSFORM");
 
     public static Task<IEnumerable<CardModel>> FromHand(PlayerChoiceContext context, Player player,
         CardSelectorPrefs prefs, Func<CardModel, bool>? filter, AbstractModel source)

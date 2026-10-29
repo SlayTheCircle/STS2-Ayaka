@@ -16,7 +16,6 @@ internal sealed class PredictedPlay(CardPlay play, ParityDecision decision)
     public ParityDecision Decision { get; } = decision;
     public bool Finished { get; set; }
     public bool DamageGrantUsed { get; set; }
-    public bool BlockGrantUsed { get; set; }
 }
 
 /// <summary>Owner-local turn counters and immutable decisions for each simulated CardPlay.</summary>
@@ -33,8 +32,6 @@ internal sealed class ParityPredictionState(Player owner)
         if (_plays.TryGetValue(play, out var existing)) { return existing; }
         var effects = (play.Card as AyakaCardBase)?.NativeParityEffects ?? ParityEffects.None;
         if (AyakaFamilies.IsStrike(play.Card) && play.Card.Type == CardType.Attack && powers.Amount<BladeResolvePower>(owner.Creature) > 0)
-        { effects |= ParityEffects.Heavy; }
-        if (AyakaFamilies.IsDefend(play.Card) && play.Card.GainsBlock && powers.Amount<WeakPointDefensePower>(owner.Creature) > 0)
         { effects |= ParityEffects.Heavy; }
         var kind = (Started.Count & 1) == 0 ? AyakaParity.NextHitKind(owner)
             : AyakaParity.NextHitKind(owner) == AyakaParity.HitKind.Light ? AyakaParity.HitKind.Heavy : AyakaParity.HitKind.Light;

@@ -14,7 +14,8 @@ internal static class ParityAttackMirrors
     {
         handlers.Add(typeof(GiveAndTake), p =>
         {
-            for (int i = 0; i < p.Light; i++) { p.Attack(); p.Session.AddPower<VulnerablePower>(p.Target, 1); }
+            // 2026-10-27 勘误:轻击段易伤改为自身获得(原给目标),不再放大后续伤害段。
+            for (int i = 0; i < p.Light; i++) { p.Attack(); p.Session.AddPower<VulnerablePower>(p.Self, 1); }
             p.RegisterLight();
             for (int i = 0; i < p.Heavy; i++) { p.Block(); p.Session.AddPower<WeakPower>(p.Self, 1); }
             p.RegisterHeavy();

@@ -23,10 +23,12 @@ using AyakaMod.Content.Mechanics.Parity;
 namespace AyakaMod.Content.Cards;
 
 /// <summary>
-/// 居合拔刀(普通攻击,1 费):造成 3 点伤害。将你抽牌堆与弃牌堆合计的至多 3 张[打击]返回手牌。
-/// 重击:可以额外从两堆回收至多 1 张[防御]。回收的牌费用为0,直到下次打出。升级费用1→0。
+/// 居合拔刀(稀有攻击,1 费,保留,消耗):造成 3 点伤害。将你抽牌堆与弃牌堆合计的至多 3 张[打击]返回手牌。
+/// 重击:可以额外从两堆回收至多 1 张[防御]。回收的牌本回合内费用为0。升级费用1→0。
 /// 非系族卡:卡名不含「打击」子串,按 K5 不挂 [打击] 字段(2026-10-07 审查移除无依据标签;
 /// 回收语义只需读他人标签,自身不挂标)。两段回收均为可选(至多);重击段在[打击]回收后结算。
+/// 2026-10-27 平衡(防无限,维护者裁定):普通升稀有、加消耗;回收牌免费窗口由「直到下次打出」
+/// 缩回「本回合内」(回退 2026-10-20 截图裁定#3,以本轮口径为准)。
 /// </summary>
 [RegisterCard(typeof(AyakaCardPool))]
 public sealed class IaiDraw : AyakaCardBase
@@ -44,6 +46,7 @@ public sealed class IaiDraw : AyakaCardBase
     {
         var keywords = AyakaKeywords.Build(AyakaKeywords.HeavyHit);
         keywords.Add(CardKeyword.Retain);
+        keywords.Add(CardKeyword.Exhaust);
         return keywords;
     }
 
@@ -56,7 +59,7 @@ public sealed class IaiDraw : AyakaCardBase
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new DamageVar(3m, ValueProp.Move) };
 
     public IaiDraw()
-        : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+        : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
     }
 
@@ -82,7 +85,7 @@ public sealed class IaiDraw : AyakaCardBase
         {
             if (card.Pile?.Type is not (PileType.Draw or PileType.Discard)) { continue; }
             CardPileAddResult result = await CardPileCmd.Add(card, PileType.Hand);
-            if (result.success && card.Pile?.Type == PileType.Hand) { card.EnergyCost.SetUntilPlayed(0); }
+            if (result.success && card.Pile?.Type == PileType.Hand) { card.EnergyCost.SetThisTurnOrUntilPlayed(0); }
         }
     }
 

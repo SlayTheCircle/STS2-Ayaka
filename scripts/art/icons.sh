@@ -17,8 +17,9 @@ make_icons relics RELICS 1
 make_icons potions POTIONS 1
 make_icons powers POWERS 0
 make_icons enchantments ENCHANTMENTS 0
-# Temporary 族子类图标(2026-10-07 接口直挂,母版复用——POWERS 映射键与既有条目冲突者在此派生):
+# Temporary 族子类及共享母版派生图标(POWERS 映射键与既有条目冲突者在此派生):
 # 发簪/折扇授予的临时力量用遗物母版(表达来源),防御重击用防御卡图,连击/日日的临时力量用其能力图标。
+# 以静制动·抽牌暂复用以静制动母版(2026-10-27 新增标记),正式独立母版待 0.3.0 正式发行美术轮补齐。
 for pair in \
     HeronHairpinStrengthPower:遗物/白鹭发簪.png \
     HeronHairpinDexterityPower:遗物/白鹭发簪.png \
@@ -26,7 +27,9 @@ for pair in \
     HeronFanDexterityPower:遗物/白鹭折扇.png \
     AyakaDefendStrengthPower:卡图/防御.png \
     ComboMomentumStrengthPower:图标/连击之势-图标.png \
-    DailyDiligenceStrengthPower:图标/日日精进-图标.png; do
+    DailyDiligenceStrengthPower:图标/日日精进-图标.png \
+    WeakPointDefenseAuraPower:图标/弱点防御-图标.png \
+    StillnessDrawPower:图标/以静制动-图标.png; do
     cls="${pair%%:*}"
     convert "$SRC/${pair#*:}" -resize 256x256 -background none -gravity center -extent 256x256 "$DST/powers/$cls.png"
 done

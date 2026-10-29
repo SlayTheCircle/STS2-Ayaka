@@ -14,7 +14,7 @@ def choose(s, response, entries):
 
 
 def check_quantity_payout(s):
-    for count in (1, 2, 5):
+    for count in (1, 2, 3):
         s.clean()
         s.spawn('AYAKA_DEFEND', count=count)
         s.spawn('SNOWBOUND_GATE')
@@ -24,7 +24,7 @@ def check_quantity_payout(s):
         assert len(after['piles']['Exhaust']) == count
         assert after['drawn'] == before['drawn'] + count
         assert len(after['piles']['Hand']) == count
-    print('PASS selected quantity: Snowbound Gate draws for actual 1, middle and maximum exhaust amounts')
+    print('PASS selected quantity: Snowbound Gate draws for actual 1, middle and maximum exhaust amounts (max 3)')
 
 
 def check_independent_piles(s):
@@ -37,8 +37,11 @@ def check_independent_piles(s):
     choose(s, response, ['AYAKA_STRIKE', 'AYAKA_STRIKE'])
     after = s.probe('snapshot')
     assert len(after['piles']['Exhaust']) == 2
-    assert after['drawn'] == before['drawn'] + 1
-    assert len(after['piles']['Hand']) == 1
+    # 2026-10-27 平衡:每组奖励由抽1张牌改为恢复1点能量;1费打出+1回能=能量持平,且不再抽牌。
+    assert after['drawn'] == before['drawn']
+    assert after['energy'] == before['energy']
+    assert s.combat()['block'] == 8, s.combat()['block']
+    assert len(after['piles']['Hand']) == 0
     print('PASS independent piles: skipping draw-pile choice still allows a real discard-pile choice and payout')
 
 
@@ -68,8 +71,8 @@ def check_recovered_cost(s):
     s.wait_play()
     all_cards = s.combat()['hand'] + s.rpc('get_pile', {'pile': 'discard'})['cards'] + s.rpc('get_pile', {'pile': 'draw'})['cards']
     restored = next(c for c in all_cards if c['uid'] == uid)
-    assert restored['cost'] == 0, restored  # The fresh recovery discount lasts until the next play.
-    print('PASS Iai recovery: only selected instance becomes 0, clears after one play, and survives turns when unplayed')
+    assert restored['cost'] == 1, restored  # 2026-10-27 平衡:免费窗口限本回合,回合末清理恢复原费用。
+    print('PASS Iai recovery: only selected instance becomes 0, clears after one play, and expires at end of turn when unplayed')
 
 
 def run(port, evidence):

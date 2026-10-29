@@ -47,6 +47,9 @@
   "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_POWER.title": "Weak Point Defense",
   "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_POWER.description": "Your [gold]Defends[/gold] gain: On a [gold]Heavy Hit[/gold]: Gain an additional {Amount} [gold]Block[/gold].",
   "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_POWER.smartDescription": "Your [gold]Defends[/gold] gain: On a [gold]Heavy Hit[/gold]: Gain an additional [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_AURA_POWER.title": "Weak Point Defense",
+  "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_AURA_POWER.description": "Your [gold]Defends[/gold] gain an additional {Amount} [gold]Block[/gold].",
+  "STS2_AYAKA_POWER_WEAK_POINT_DEFENSE_AURA_POWER.smartDescription": "Your [gold]Defends[/gold] gain an additional [blue]{Amount}[/blue] [gold]Block[/gold].",
   "STS2_AYAKA_POWER_KAMISATO_SWORD_ART_POWER.title": "Kamisato Sword Art",
   "STS2_AYAKA_POWER_KAMISATO_SWORD_ART_POWER.description": "Every {Threshold} [gold]Strikes[/gold] or [gold]Defends[/gold] played this combat, draw 1 card. Every {Threshold} [gold]Frostblooms[/gold] or [gold]Frostwinds[/gold] played this combat, gain 1 Energy. Includes progress before this effect; past rewards are not granted retroactively.",
   "STS2_AYAKA_POWER_KAMISATO_SWORD_ART_POWER.smartDescription": "Every {Amount} [gold]Strikes[/gold] or [gold]Defends[/gold] played this combat, draw 1 card. Every {Amount} [gold]Frostblooms[/gold] or [gold]Frostwinds[/gold] played this combat, gain 1 Energy. Includes progress before this effect; past rewards are not granted retroactively.",
@@ -104,6 +107,9 @@
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.title": "Stillness Stance",
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.description": "At the start of next turn, gain the accumulated {Amount} Energy, then remove this effect.",
   "STS2_AYAKA_POWER_STILLNESS_ENERGY_POWER.smartDescription": "At the start of next turn, gain the accumulated {Amount} Energy, then remove this effect.",
+  "STS2_AYAKA_POWER_STILLNESS_DRAW_POWER.title": "Stillness Stance: Draw",
+  "STS2_AYAKA_POWER_STILLNESS_DRAW_POWER.description": "At the start of next turn, draw {Amount} cards, then remove this effect.",
+  "STS2_AYAKA_POWER_STILLNESS_DRAW_POWER.smartDescription": "At the start of next turn, draw [blue]{Amount}[/blue] cards, then remove this effect.",
   "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.title": "For the People",
   "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.description": "Your [gold]Strikes[/gold] become [gold]Ethereal[/gold]. Each damage hit is dealt an additional time; other effects resolve normally.",
   "STS2_AYAKA_POWER_FOR_THE_PEOPLE_POWER.smartDescription": "Your [gold]Strikes[/gold] become [gold]Ethereal[/gold]. Each damage hit is dealt an additional time; other effects resolve normally.",
@@ -118,5 +124,8 @@
   "STS2_AYAKA_POWER_SPRING_BREEZE_POWER.smartDescription": "After your first [gold]Light Hit[/gold] each turn, ALL players gain 4 [gold]Block[/gold] per stack. After your first [gold]Heavy Hit[/gold], ALL players draw 1 card per stack. {Amount} stacks.",
   "STS2_AYAKA_POWER_SHARED_FEAST_POWER.title": "Shared Feast",
   "STS2_AYAKA_POWER_SHARED_FEAST_POWER.description": "Each hit of your next Attack deals {Amount} additional damage.",
-  "STS2_AYAKA_POWER_SHARED_FEAST_POWER.smartDescription": "Each hit of your next Attack deals {Amount} additional damage."
+  "STS2_AYAKA_POWER_SHARED_FEAST_POWER.smartDescription": "Each hit of your next Attack deals {Amount} additional damage.",
+  "STS2_AYAKA_POWER_ALL_IN_GAMBLE_POWER.title": "Borrowed Time",
+  "STS2_AYAKA_POWER_ALL_IN_GAMBLE_POWER.description": "Cards cost an additional Energy this turn.",
+  "STS2_AYAKA_POWER_ALL_IN_GAMBLE_POWER.smartDescription": "Cards cost an additional {Amount:energyIcons()} this turn."
 }
