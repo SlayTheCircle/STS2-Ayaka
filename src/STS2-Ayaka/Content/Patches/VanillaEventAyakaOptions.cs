@@ -106,7 +106,11 @@ internal static class VanillaEventAyakaOptions
             (CardModel c) => c.Rarity == CardRarity.Rare)
             .WithFlags(CardCreationFlags.NoRarityModification | CardCreationFlags.NoCardPoolModifications);
         await RewardsCmd.OfferCustom(evt.Owner, new List<Reward> { new CardReward(rareOptions, 3, evt.Owner) });
+#if MOD_GAME_0113_0
+        await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), evt.Owner.Creature, 9m, cardSource: null);
+#else
         await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), evt.Owner.Creature, 9m, isFromCard: false);
+#endif
         FinishDelegate!.Invoke(evt, new LocString("events", "SUNKEN_STATUE.pages.AYAKA_FREEZE.description"));
     }
 

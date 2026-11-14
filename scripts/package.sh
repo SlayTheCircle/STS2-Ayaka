@@ -5,7 +5,7 @@
 #   内部交付一律不用——Dehya/Charlotte/Navia 交付惯例。
 #   MOD_PACKAGE_CHANNEL=release 时额外产出每目标平铺安装 ZIP(GitHub Release 附件用,
 #   清单 min_game_version 按目标改写)。命名从实际清单读取,不执行上传。
-# 目标引用目录可用 MOD_GAME_REFS_1110 / MOD_GAME_REFS_1071 覆盖(默认本机 libs/,CI 指向 checkout)。
+# 目标引用目录可用 MOD_GAME_REFS_1130 / MOD_GAME_REFS_1071 覆盖(默认本机 libs/,CI 指向 checkout)。
 set -euo pipefail
 source "$(dirname "$0")/dev-env.sh"
 python3 "$MOD_ROOT/scripts/audit-roster.py" --release
@@ -13,19 +13,19 @@ python3 "$MOD_ROOT/scripts/audit-roster.py" --release
 for notice in LICENSE LICENSING.md THIRD_PARTY_NOTICES.md; do
     [[ -s "$MOD_ROOT/$notice" ]] || { echo "错误: 缺许可文件 $notice。" >&2; exit 1; }
 done
-REFS_1110="${MOD_GAME_REFS_1110:-$MOD_ROOT/libs/game}"
+REFS_1130="${MOD_GAME_REFS_1130:-$MOD_ROOT/libs/game-0.113.0}"
 REFS_1071="${MOD_GAME_REFS_1071:-$MOD_ROOT/libs/game-0.107.1}"
-for d in "$REFS_1110" "$REFS_1071"; do
+for d in "$REFS_1130" "$REFS_1071"; do
     [[ -f "$d/sts2.dll" ]] || { echo "错误: 缺游戏引用目录 $d。" >&2; exit 1; }
 done
 
 STAGE="$MOD_ROOT/mods-dist/variants"
 rm -rf "$STAGE"
-mkdir -p "$STAGE/0.111.0" "$STAGE/0.107.1"
+mkdir -p "$STAGE/0.113.0" "$STAGE/0.107.1"
 
-echo '== 目标 0.111.0 完整构建 =='
-GAME_REFS_DIR="$REFS_1110" RITSULIB_TARGET=0.111.0 "$MOD_ROOT/scripts/build.sh"
-cp "$MOD_ROOT"/mods-dist/$MOD_ID/{$MOD_ID.json,$MOD_ID.dll,$MOD_ID.pck} "$STAGE/0.111.0/"
+echo '== 目标 0.113.0 完整构建 =='
+GAME_REFS_DIR="$REFS_1130" RITSULIB_TARGET=0.113.0 "$MOD_ROOT/scripts/build.sh"
+cp "$MOD_ROOT"/mods-dist/$MOD_ID/{$MOD_ID.json,$MOD_ID.dll,$MOD_ID.pck} "$STAGE/0.113.0/"
 
 echo '== 目标 0.107.1 完整构建 =='
 GAME_REFS_DIR="$REFS_1071" RITSULIB_TARGET=0.107.1 "$MOD_ROOT/scripts/build.sh"
@@ -44,10 +44,10 @@ import zipfile
 from pathlib import Path
 root, stage = Path(sys.argv[1]), Path(sys.argv[2])
 mod_id = os.environ['MOD_ID']
-targets = ['0.107.1', '0.111.0']
+targets = ['0.107.1', '0.113.0']
 channel_release = os.environ.get('MOD_PACKAGE_CHANNEL') == 'release'
 
-base = json.loads((stage / '0.111.0' / f'{mod_id}.json').read_text(encoding='utf-8'))
+base = json.loads((stage / '0.113.0' / f'{mod_id}.json').read_text(encoding='utf-8'))
 version = base['version']
 if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.]+)?', version):
     raise SystemExit('清单 version 无法用于发行包命名')
@@ -80,7 +80,7 @@ dep_line = (f"依赖 {dep['id']} {dep['min_version']}+(创意工坊订阅并保�
             if dep else '安装 RitsuLib 依赖。')
 internal_handoff_notice = (
     f'内部候选包(自适应游戏版本):把 {mod_id}/ 文件夹放进游戏 mods/ 目录即可;'
-    '0.107.1 与 0.111.0 运行时由根引导壳自动选择 lib/game-<目标>/ 变体,无需区分游戏版本。'
+    '0.107.1 与 0.113.0 运行时由根引导壳自动选择 lib/game-<目标>/ 变体,无需区分游戏版本。'
     f'{dep_line}'
     '先关闭游戏再安装。软件部分 MIT 授权,见包内 LICENSE / LICENSING.md / THIRD_PARTY_NOTICES.md;美术素材不在软件授权范围内。'
 )
@@ -117,7 +117,7 @@ root_manifest = dict(base)
 root_manifest['min_game_version'] = min(targets, key=semver)
 (workshop / f'{mod_id}.json').write_text(json.dumps(root_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 (workshop / f'{mod_id}.dll').write_bytes((root / 'mods-dist' / 'loader' / f'{mod_id}.dll').read_bytes())
-(workshop / f'{mod_id}.pck').write_bytes((stage / '0.111.0' / f'{mod_id}.pck').read_bytes())
+(workshop / f'{mod_id}.pck').write_bytes((stage / '0.113.0' / f'{mod_id}.pck').read_bytes())
 for name, path in licenses.items():
     (workshop / name).write_bytes(path.read_bytes())
 variants_doc = {'schema': 1, 'variants': [
