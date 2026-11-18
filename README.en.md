@@ -2,7 +2,9 @@
 
 [简体中文](README.md)
 
-An Ayaka character mod for Slay the Spire 2. The current version is 0.2.0, targeting game versions 0.107.1 and 0.113.0. See [STATUS.md](STATUS.md) for implemented state and limits.
+An Ayaka character mod for Slay the Spire 2. The current version is 0.2.0. See [STATUS.md](STATUS.md) for implemented state and limits.
+
+Support follows only the latest version of each official game branch (stable and beta); older versions receive no LTS or ongoing compatibility maintenance. See the [versioning policy](docs/dev/versioning.md).
 
 Alternate Light and Heavy effects, strengthen Strikes and Defends, and grow frost Status cards through Exhaust. Includes 91 cards (five multiplayer-only) plus 1 generated Status, 5 relics, 3 potions, exclusive events, a four-chapter worldline and Ancient dialogues. Available in Simplified Chinese and English.
 
