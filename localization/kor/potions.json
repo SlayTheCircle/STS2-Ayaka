@@ -1,0 +1,8 @@
+{
+  "STS2_AYAKA_POTION_MAINTENANCE_OIL.title": "도검 관리 연고",
+  "STS2_AYAKA_POTION_MAINTENANCE_OIL.description": "사용 시 다음에 발동하는 [gold]경격[/gold] 또는 [gold]중격[/gold] 효과가 3번 발동하도록 변경합니다.",
+  "STS2_AYAKA_POTION_CLEAR_TEA.title": "맑은 차",
+  "STS2_AYAKA_POTION_CLEAR_TEA.description": "사용 시 체력을 {Heal:diff()} 회복하고 [gold]재생[/gold]을 {RegenPower:diff()} 얻습니다.",
+  "STS2_AYAKA_POTION_FONTAINE_INCENSE.title": "폰타인에서 온 디퓨저",
+  "STS2_AYAKA_POTION_FONTAINE_INCENSE.description": "사용 시 자신의 [gold]손상[/gold], [gold]취약[/gold], [gold]약화[/gold] 효과를 제거하고 체력을 3 회복합니다."
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Base 家族的具体模型须有双语复合键；抽象机制基类不单独要求文本。"""
+"""Base 家族的具体模型须有中英韩复合键；抽象机制基类不单独要求文本。"""
 import json
 from pathlib import Path
 
@@ -18,7 +18,7 @@ families = [
     ('support_enchantment', 'enchantments', 'ENCHANTMENT', ['title', 'description', 'extraCardText']),
 ]
 for kind, table, category, fields in families:
-    for lang in ('zhs', 'eng'):
+    for lang in ('zhs', 'eng', 'kor'):
         values = json.loads((ROOT / f'localization/{lang}/{table}.json').read_text(encoding='utf-8'))
         for model in index.family(kind):
             entry = PREFIX + category + '_' + modmeta.public_stem(model.name)

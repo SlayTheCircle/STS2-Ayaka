@@ -24,7 +24,7 @@
 
 原版力量／易伤等使用`HoverTipFactory.FromPower<T>()`；动作中引用／授予消耗、虚无、保留使用额外`FromKeyword`，不得为了解释把关键词加到施加卡本身而改变玩法。直接格挡由`GainsBlock`自动提供解释，延迟或Power提供的格挡另挂`Static(Block)`。`PowerVar<T>`只负责变量；RitsuLib有显式动态变量提示注册通道，本仓没有接入，不能假定它自动提供Power解释。金字只是富文本格式，不决定提示集合。
 
-本项目家族及初始四件套范围通过`Content/HoverTips/AyakaFamilyHoverTips`显式挂文字解释，双语词条位于`card_keywords.json`；这些词条不注册为卡牌关键词，不改变成员或玩法。正文中实际效果／引用术语使用gold；无额外效果占位行、能量消耗或效果消费不能机械当作轻重资格或Exhaust词条。两版原版卡面容器实际竖排，多个预览须评估视口高度；不把集合概念写成多个具体卡名后留下必然溢出的预览。
+本项目家族及初始四件套范围通过`Content/HoverTips/AyakaFamilyHoverTips`显式挂文字解释，多语词条位于`card_keywords.json`；这些词条不注册为卡牌关键词，不改变成员或玩法。正文中实际效果／引用术语使用gold；无额外效果占位行、能量消耗或效果消费不能机械当作轻重资格或Exhaust词条。两版原版卡面容器实际竖排，多个预览须评估视口高度；不把集合概念写成多个具体卡名后留下必然溢出的预览。
 
 解释文本的唯一权威来源：`localization/{lang}/card_keywords.json`（键 `STS2_<MOD>_KEYWORD_*.title/.description`，在 ModEntry 注册）。**修改机制实现时必须同步核对解释文本**，文案不准就是事故。描述正文里的名词用 `[gold]名词[/gold]` 高亮。
 
@@ -76,15 +76,15 @@
 
 ## 5. 本地化
 
-卡牌键 `STS2_<MOD>_CARD_<类名蛇形大写>.{title,description}`；可见 Power 三键 `{title,description,smartDescription}`。描述里的动态数值用 `{VarName:diff()}`（audit-placeholders 校验变量存在）。**PowerVar 占位符用类名不经前缀**（`{LoadPower:diff()}` 形态）。中英两表键集必须一致（audit-assets 校验）。
+卡牌键 `STS2_<MOD>_CARD_<类名蛇形大写>.{title,description}`；可见 Power 三键 `{title,description,smartDescription}`。描述里的动态数值用 `{VarName:diff()}`（audit-placeholders 校验变量存在）。**PowerVar 占位符用类名不经前缀**（`{LoadPower:diff()}` 形态）。中英韩三表键集必须一致，占位符须与 eng 对齐且标签正确闭合（audit-assets 校验）。
 
 本Mod卡牌及配套Power的手动选择允许0到上限：`new CardSelectorPrefs(prompt, 0, max) { Cancelable = true }`。提示明确可选；空结果不提前终止整张卡的无条件后续，依动作量的收益按实际数量。轻重击卡在`NativeParityEffects`声明可执行侧，教学关键词不构成资格；原版生命周期与纯预览共用Parity子模块，费用查询不得消费状态。
 
-选牌提示由 CardModel.SelectionScreenPrompt 读取 cards 表的 `Entry.selectionScreenPrompt`，不是 card_selection 表的同名裸键。完整示例见 [ExampleCopyCard](../../examples/cards/ExampleCopyCard.cs)及其双语文本。
+选牌提示由 CardModel.SelectionScreenPrompt 读取 cards 表的 `Entry.selectionScreenPrompt`，不是 card_selection 表的同名裸键。完整示例见 [ExampleCopyCard](../../examples/cards/ExampleCopyCard.cs)及其多语文本。
 
 ## 6. 计算变量与导表的静态边界
 
-[计算伤害示例](../../examples/cards/ExampleCalculatedAttack.cs)展示完整三件套和静态倍率。源码门禁核对内建计算变量的配套键、该变量构造链的 WithMultiplier、本卡 DynamicVars 内建属性/字面索引，以及双语文本占位符。它沿 CanonicalVars 继承/显式 base.CanonicalVars 合并查声明；不解释任意 helper 方法、动态字符串、别名或运行时变量工厂，也不证明倍率静态性、目标修正和效果数值正确。新增写法在所属脚本模块扩展，不能因检查通过省略模型初始化和游戏验收。
+[计算伤害示例](../../examples/cards/ExampleCalculatedAttack.cs)展示完整三件套和静态倍率。源码门禁核对内建计算变量的配套键、该变量构造链的 WithMultiplier、本卡 DynamicVars 内建属性/字面索引，以及多语文本占位符。它沿 CanonicalVars 继承/显式 base.CanonicalVars 合并查声明；不解释任意 helper 方法、动态字符串、别名或运行时变量工厂，也不证明倍率静态性、目标修正和效果数值正确。新增写法在所属脚本模块扩展，不能因检查通过省略模型初始化和游戏验收。
 
 卡表与纹理契约共用 `scripts/content/` 的模型及构造声明。具体类或最近的固定参数抽象基类使用 `(字面费用, CardType.X, CardRarity.Y, ...)`；不能静默猜测自定义构造参数。分节按声明类型/稀有度，不依赖文件移动后所在目录。数值、升级与剧情不在花名册验收范围。
 

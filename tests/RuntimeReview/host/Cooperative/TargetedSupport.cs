@@ -2,6 +2,7 @@ using AyakaMod.Content.Cards;
 using AyakaMod.Content.Mechanics;
 using AyakaMod.Content.Powers;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -55,7 +56,11 @@ internal static class TargetedSupport
             int energy = ally.PlayerCombatState!.Energy;
             var selector = new TestCardSelector();
             selector.PrepareToSelect(select ? new[] { status } : Array.Empty<CardModel>());
+#if MOD_GAME_0107_1
             using (CardSelectCmd.PushSelector(selector))
+#else
+            using (RunManager.Instance.CardSelectorStack.PushSelector(owner, selector))
+#endif
             { await CardCmd.AutoPlay(Context, courtesy, ally.Creature, skipCardPileVisuals: true); }
             Require(ally.PlayerCombatState.Energy == energy + (select ? 1 : 0), "courtesy energy requires an actually exhausted Status");
             Require((status.Pile?.Type == PileType.Exhaust) == select && courtesy.Pile?.Type == PileType.Exhaust,

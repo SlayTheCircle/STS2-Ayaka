@@ -1,0 +1,19 @@
+{
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.title": "백로 머리 장식",
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.description": "매 턴 처음으로 [gold]방어도[/gold]를 얻으면 이번 턴 동안 [gold]힘[/gold]을 1 얻습니다. 매 턴 자신의 공격 카드가 처음으로 적에게 적중하면 이번 턴 동안 [gold]민첩[/gold]을 1 얻습니다.\n매 턴 사용하는 1, 3, 5…번째 카드는 [gold]경격[/gold], 2, 4, 6…번째 카드는 [gold]중격[/gold]이며, 카드의 ‘[gold]경격[/gold] 발동 시:’와 ‘[gold]중격[/gold] 발동 시:’ 효과를 발동합니다. 전투 중 이 유물의 표시에 다음 카드의 판정이 나타납니다.",
+  "STS2_AYAKA_RELIC_HERON_HAIRPIN.flavor": "백로의 깃 장식, 야시로 봉행의 품격.",
+  "STS2_AYAKA_RELIC_HERON_BADGE.LIGHT": "경",
+  "STS2_AYAKA_RELIC_HERON_BADGE.HEAVY": "중",
+  "STS2_AYAKA_RELIC_HERON_FAN.title": "백로 부채",
+  "STS2_AYAKA_RELIC_HERON_FAN.description": "매 턴 처음으로 [gold]방어도[/gold]를 얻으면 이번 턴 동안 [gold]힘[/gold]을 3 얻습니다. 매 턴 자신의 공격 카드가 처음으로 적에게 적중하면 이번 턴 동안 [gold]민첩[/gold]을 3 얻습니다.\n매 턴 사용하는 1, 3, 5…번째 카드는 [gold]경격[/gold], 2, 4, 6…번째 카드는 [gold]중격[/gold]이며, 카드의 ‘[gold]경격[/gold] 발동 시:’와 ‘[gold]중격[/gold] 발동 시:’ 효과를 발동합니다. 전투 중 이 유물의 표시에 다음 카드의 판정이 나타납니다.",
+  "STS2_AYAKA_RELIC_HERON_FAN.flavor": "백로가 날개를 펴자 눈보라가 고개를 숙입니다.",
+  "STS2_AYAKA_RELIC_KAMISATO_SWORD_MANUAL.title": "카미사토 검법서",
+  "STS2_AYAKA_RELIC_KAMISATO_SWORD_MANUAL.description": "[gold]아야카 초기 카드[/gold]를 사용할 때마다 카드를 1장 뽑습니다.",
+  "STS2_AYAKA_RELIC_KAMISATO_SWORD_MANUAL.flavor": "— 카미사토류 태도술 개전(皆傳).",
+  "STS2_AYAKA_RELIC_WEATHERED_GOBAN.title": "오래된 쇼기판",
+  "STS2_AYAKA_RELIC_WEATHERED_GOBAN.description": "자신의 턴 동안 카드를 뽑을 때마다 체력을 1 회복합니다.",
+  "STS2_AYAKA_RELIC_WEATHERED_GOBAN.flavor": "— ‘장군.’",
+  "STS2_AYAKA_RELIC_FESTIVAL_MASK.title": "그날의 축제 가면",
+  "STS2_AYAKA_RELIC_FESTIVAL_MASK.description": "획득 시 희귀 카드 보상 1회와 무작위 포션 1개를 얻고, 덱의 카드 1장을 선택해 강화합니다.",
+  "STS2_AYAKA_RELIC_FESTIVAL_MASK.flavor": "— 그와 함께 축제에 갔던 그날 밤을 아직 기억할까?"
+}

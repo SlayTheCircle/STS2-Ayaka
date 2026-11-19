@@ -39,7 +39,7 @@ Loader 按两版游戏共有 API 的下限（0.107.1）编译一次；身份只�
 src/<ModId>/            内容程序集（命名空间 <Short>Mod）
 src/<ModId>.Loader/     工坊变体引导壳（<Short>Mod.Loader）
 tests/LoaderProbe/      Loader 隔离验证（本地运行）
-localization/{zhs,eng}/ 11 张表（cards/powers/relics/potions/characters/
+localization/{zhs,eng,kor}/ 11 张表（cards/powers/relics/potions/characters/
                          card_keywords/card_selection/events/enchantments/epochs/ancients）
 assets/<ModId>/         Godot 导入工程与自有资源（媒体不入库）
 assets/global/          全局路径资源（如纪元立绘）

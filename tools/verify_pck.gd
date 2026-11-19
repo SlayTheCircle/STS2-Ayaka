@@ -26,7 +26,7 @@ func _process(_delta: float) -> bool:
 		quit(1)
 		return true
 	var failures := 0
-	for lang in ["zhs", "eng"]:
+	for lang in ["zhs", "eng", "kor"]:
 		for table in TABLES:
 			failures += _verify_localization(lang, table)
 	var contract_path := OS.get_environment("MOD_ASSET_CONTRACT")

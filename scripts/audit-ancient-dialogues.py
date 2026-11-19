@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""先古对话键完整性:本角色对话全 r 轮播、行号连续、next 逐行、双语一致。
+"""先古对话键完整性:本角色对话全 r 轮播、行号连续、next 逐行、中英韩一致。
 
 漏 r 的专属轮在该轮次精确匹配后永久绝迹(违背「无论多少次游玩都有机会遇到」的产品要求);
 漏 next 会让界面角落回显键名原文;同轮 r 混合会被原版 PopulateLines 直接抛异常。
@@ -17,7 +17,7 @@ PREFIX = modmeta.loc_prefix(ROOT)
 
 errors = []
 tables = {}
-for lang in ('zhs', 'eng'):
+for lang in ('zhs', 'eng', 'kor'):
     path = ROOT / f'localization/{lang}/ancients.json'
     tables[lang] = json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
     if tables[lang] is None:
@@ -75,15 +75,17 @@ for lang, table in tables.items():
             elif nexts[nk] != lns[j]:
                 errors.append(f'[{lang}] next 与行 r 不一致: {anc} {dg}-{j}')
 
-# 4) 双语键集一致。
-if tables.get('zhs') is not None and tables.get('eng') is not None:
-    for extra in sorted(set(tables['zhs']) - set(tables['eng'])):
-        errors.append(f'双语缺 eng: {extra}')
-    for extra in sorted(set(tables['eng']) - set(tables['zhs'])):
-        errors.append(f'双语缺 zhs: {extra}')
+# 4) 中英韩键集一致。
+if all(tables.get(lang) is not None for lang in ('zhs', 'eng', 'kor')):
+    for a in tables:
+        for b in tables:
+            if a == b:
+                continue
+            for extra in sorted(set(tables[a]) - set(tables[b])):
+                errors.append(f'三语缺 {b}: {extra}')
 
 for error in errors:
     print('错误:', error)
 if errors:
     raise SystemExit(1)
-print(f'先古对话审计通过({line_count} 行 × zhs/eng,全 r 轮播)')
+print(f'先古对话审计通过({line_count} 行 × zhs/eng/kor,全 r 轮播)')

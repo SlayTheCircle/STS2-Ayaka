@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-19
+
+### Added
+
+- 新增完整韩文游戏内文本，覆盖卡牌、能力、遗物、药水、事件、世界线、先古对话、关键词与选牌提示；新增 `kor` 本地化表及三语键集、占位符和标签校验。已根据中韩对译审阅表修订术语、角色介绍、事件标题与拼写，实际界面排版仍待后续验收。
+- Add Korean in-game text for cards, powers, relics, potions, events, the worldline, Ancient dialogues, keywords, and selection prompts. Add `kor` localization tables and trilingual key, placeholder, and tag validation. Incorporate reviewed Korean corrections to terminology, the character description, an event title, and spelling; in-game layout verification remains pending.
+
+### Compatibility
+
+- 本版支持游戏 0.107.1／0.113.1，最低依赖 RitsuLib 0.6.12；不包含 0.113.0 变体。
+- Targets game 0.107.1 / 0.113.1 and requires RitsuLib 0.6.12 or newer. No 0.113.0 variant is included.
+
 ## [0.3.1] - 2026-11-14
 
 ### Compatibility

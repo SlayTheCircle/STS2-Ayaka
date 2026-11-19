@@ -18,7 +18,7 @@
 4. 第二章复用 EnumerateUnlockCardTypes 登记三张奖励卡的条件，UnlockEpochAfterWinAs 绑定角色获胜。三卡类型是已注册的具体模型，不以本地化名识别。
 5. 自己的第三/四章依照 RelicUnlockEpochTemplate 的 `RelicTypes` 与 PotionUnlockEpochTemplate 的 `PotionTypes` 扩展。各章的自然条件独立裁定，不从章序自动推导“下一局就解锁”。
 
-故事 Id 是 StoryKey 经原版 Slugify 得到的键，示例为 `STS2_AYAKA_EXAMPLE`；epoch 的 Id 是显式稳定键，衍生时随模板身份改写，之后不要随标题变更。两语言 epochs 表维护 `STORY_<StoryId>`、`EpochId.title/description/unlockInfo`；角色解锁章还供 `unlockText`，三池解锁章用模板生成 UnlockText。文本示例在 [zhs](../../examples/localization/zhs/epochs.json)／[eng](../../examples/localization/eng/epochs.json)。本例编译不意味着自然进度与三池门控已经游戏内通过。
+故事 Id 是 StoryKey 经原版 Slugify 得到的键，示例为 `STS2_AYAKA_EXAMPLE`；epoch 的 Id 是显式稳定键，衍生时随模板身份改写，之后不要随标题变更。中英韩三语 epochs 表维护 `STORY_<StoryId>`、`EpochId.title/description/unlockInfo`；角色解锁章还供 `unlockText`，三池解锁章用模板生成 UnlockText。文本示例在 [zhs](../../examples/localization/zhs/epochs.json)／[eng](../../examples/localization/eng/epochs.json)。本例编译不意味着自然进度与三池门控已经游戏内通过。
 
 ## 纪元肖像（全局资源）
 

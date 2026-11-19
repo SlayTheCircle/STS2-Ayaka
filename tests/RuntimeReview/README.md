@@ -4,7 +4,7 @@
 
 `host/HoverTips/`的`hover_tips`读取全部模组卡牌（含基础／升级）、遗物、药水与Power的实际提示集合，使用与原版UI相同的ID去重；无需进入战斗，不执行出牌。克隆升级仅作用于观察实例。`scenarios.hover_tips`检查金字语义对应的原版／家族提示ID、生成牌完整预览及升级身份、以静制动的Retain差异、重复读取稳定性；可选`--baseline`对照先前导出的`rows`，保护玩法关键词不被展示修复改变。
 
-每种语言用一个新隔离宿主，启动设置预先设为该语言，避免原版关键词缓存跨语言影响观察；只调用`set_lang`不证明缓存刷新。配对编译观察工具后运行：
+每种语言用一个新隔离宿主，启动设置预先设为该语言，避免原版关键词缓存跨语言影响观察；只调用`set_lang`不证明缓存刷新。支持 `zhs`、`eng`、`kor`；韩语场景额外检查全部可见模型标题与描述包含韩文及代表模型的精确标题。`NoBlockThisTurnPower` 在代码中明确 `IsVisibleInternal => false`，保持隐藏内部标记，不要求本地化。当前检查包含 0.3.0 新增的三个 Power；以静制动两档都通过 `RetainHandPower` 保留整手，升级增加抽牌而不新增 `Retain` 关键词。配对编译观察工具后运行：
 
 ```bash
 python3 -m tests.RuntimeReview.scenarios.hover_tips \

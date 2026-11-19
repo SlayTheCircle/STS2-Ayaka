@@ -1,0 +1,18 @@
+{
+  "STS2_AYAKA_CHARACTER_AYAKA.title": "카미사토 아야카",
+  "STS2_AYAKA_CHARACTER_AYAKA.titleObject": "카미사토 아야카",
+  "STS2_AYAKA_CHARACTER_AYAKA.description": "이나즈마 야시로 봉행의 아가씨. 매서운 빙화와 예리한 검을 품고 이 첨탑을 탐험합니다.",
+  "STS2_AYAKA_CHARACTER_AYAKA.unlockText": "설치 후 바로 플레이할 수 있습니다.",
+  "STS2_AYAKA_CHARACTER_AYAKA.aromaPrinciple": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.bestiaryQuote": "아직 작성되지 않았습니다.",
+  "STS2_AYAKA_CHARACTER_AYAKA.cardsModifierTitle": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.cardsModifierDescription": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.eventDeathPrevention": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.goldMonologue": "",
+  "STS2_AYAKA_CHARACTER_AYAKA.possessiveAdjective": "그녀의",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounObject": "그녀를",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounPossessive": "그녀의",
+  "STS2_AYAKA_CHARACTER_AYAKA.pronounSubject": "그녀는",
+  "STS2_AYAKA_CHARACTER_AYAKA.banter.alive.endTurnPing": "제 차례입니다.",
+  "STS2_AYAKA_CHARACTER_AYAKA.banter.dead.endTurnPing": "……이제 당신에게 맡깁니다."
+}

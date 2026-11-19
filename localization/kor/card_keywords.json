@@ -1,0 +1,16 @@
+{
+  "STS2_AYAKA_KEYWORD_LIGHT_HIT.title": "경격",
+  "STS2_AYAKA_KEYWORD_LIGHT_HIT.description": "기본적으로 매 턴 사용하는 1, 3, 5…번째 카드는 경격입니다. 부여된 효과를 포함한 ‘경격 발동 시:’ 효과를 발동합니다. 사용한 모든 카드가 순서에 포함되며, 다른 효과에 따라 발동이 변경되거나 억제될 수 있습니다.",
+  "STS2_AYAKA_KEYWORD_HEAVY_HIT.title": "중격",
+  "STS2_AYAKA_KEYWORD_HEAVY_HIT.description": "기본적으로 매 턴 사용하는 2, 4, 6…번째 카드는 중격입니다. 부여된 효과를 포함한 ‘중격 발동 시:’ 효과를 발동합니다. 사용한 모든 카드가 순서에 포함되며, 다른 효과에 따라 발동이 변경되거나 억제될 수 있습니다.",
+  "STS2_AYAKA_KEYWORD_FAMILY_STRIKE.title": "타격 계열",
+  "STS2_AYAKA_KEYWORD_FAMILY_STRIKE.description": "기본 타격과 다른 타격 카드를 포함해 타격 태그가 있는 카드입니다. 다른 캐릭터의 타격 카드도 포함됩니다. 강화해도 계열은 변하지 않습니다.",
+  "STS2_AYAKA_KEYWORD_FAMILY_DEFEND.title": "수비 계열",
+  "STS2_AYAKA_KEYWORD_FAMILY_DEFEND.description": "기본 수비와 다른 수비 카드를 포함해 수비 태그가 있는 카드입니다. 다른 캐릭터의 수비 카드도 포함됩니다. 강화해도 계열은 변하지 않습니다.",
+  "STS2_AYAKA_KEYWORD_FAMILY_BINGHUA.title": "빙화 계열",
+  "STS2_AYAKA_KEYWORD_FAMILY_BINGHUA.description": "이름에 ‘빙화’가 포함된 아야카 카드가 이 계열에 속합니다. 타격이나 수비 계열에도 함께 속할 수 있습니다. 강화해도 계열은 변하지 않습니다.",
+  "STS2_AYAKA_KEYWORD_FAMILY_FROSTWIND.title": "서리바람 계열",
+  "STS2_AYAKA_KEYWORD_FAMILY_FROSTWIND.description": "이름에 ‘서리바람’이 포함된 아야카 카드가 이 계열에 속합니다. 타격이나 수비 계열에도 함께 속할 수 있습니다. 강화해도 계열은 변하지 않습니다.",
+  "STS2_AYAKA_KEYWORD_FAMILY_STARTING_CARDS.title": "아야카 초기 카드",
+  "STS2_AYAKA_KEYWORD_FAMILY_STARTING_CARDS.description": "아야카의 초기 덱을 구성하는 네 종류의 카드입니다. 강화되거나 복사, 생성된 카드도 포함되지만 다른 종류의 초기 카드는 포함되지 않습니다."
+}

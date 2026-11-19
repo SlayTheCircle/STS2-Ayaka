@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""核对本卡变量消费、计算依赖和双语文本占位符；不验证结算行为。"""
+"""核对本卡变量消费、计算依赖和中英韩文本占位符；不验证结算行为。"""
 import json
 import re
 from pathlib import Path
@@ -19,7 +19,7 @@ for model in index.family('card'):
     varmap[entry] = keys
     errors.extend(f'{model.name}: {problem}' for problem in problems)
 
-for lang in ('zhs', 'eng'):
+for lang in ('zhs', 'eng', 'kor'):
     cards = json.loads((ROOT / f'localization/{lang}/cards.json').read_text(encoding='utf-8'))
     for key, text in cards.items():
         if not key.endswith('.description'):
@@ -37,4 +37,4 @@ for error in errors:
     print('错误:', error)
 if errors:
     raise SystemExit(1)
-print(f'变量与占位符审计通过({len(varmap)} 卡 × zhs/eng)')
+print(f'变量与占位符审计通过({len(varmap)} 卡 × zhs/eng/kor)')
