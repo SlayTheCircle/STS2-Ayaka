@@ -86,7 +86,7 @@ V01回归在旧候选上应失败于真实弃牌堆UI计数，修复候选必须
 
 `host/Prediction/`仅用于隔离宿主，反射调用实际RandomForeseer预测入口，读取其黄色血条片段并与真实CardPlay的DamageReceivedEntry逐目标／逐段比较。保护轻重数值绕过、攻击去重丢段、目标缓存、预测写入真实计数／Power／RNG等风险，不用自写模拟器替代实际结果。
 
-`forecast`接受卡牌entry、repeat、segments和target_index；`prediction_snapshot`读取状态及伤害历史；`prediction_capabilities`区分预测器缺席、旧Orb协议和统一预测协议；`foreseer_options`只改隔离宿主内存中的布尔设置，并同步原版预测器的推断缓存策略，不写正式配置。新协议矩阵需实际加载RandomForeseer 0.13.18，旧协议边界不使用同一矩阵冒充完整覆盖。
+`forecast`接受卡牌entry、repeat、segments和target_index；`prediction_snapshot`读取状态及伤害历史；`prediction_capabilities`记录预测器是否加载、统一预测协议是否可见和绫华适配状态；`foreseer_options`只改隔离宿主内存中的布尔设置，并同步原版预测器的推断缓存策略，不写正式配置。矩阵使用实际发布的 Random Foreseer DLL，Stable 0.111.1 配对 0.13.21，Beta 0.114.0 配对 0.17.0。
 
 ```bash
 python3 -m tests.RuntimeReview.scenarios.interactions.prediction \

@@ -48,7 +48,7 @@ internal static class BalanceHookMirrors
         }
         else
         {
-            ReflectedMembers.Call(session.Simulator, "Damage", new[] { target }, (decimal)power.Amount,
+            session.Bindings.ApplyDamage(session.Simulator, [target], power.Amount,
                 ValueProp.Unpowered | ValueProp.Move, power.Owner, null, null);
         }
     }

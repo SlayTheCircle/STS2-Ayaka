@@ -28,12 +28,10 @@ internal static class ForeseerIntegration
         Assembly? assembly = AppDomain.CurrentDomain.GetAssemblies().SingleOrDefault(a => a.GetName().Name == "RandomForeseer");
         if (assembly is null) { Status = "absent"; return; }
         string? version = ModManager.Mods.FirstOrDefault(m => m.manifest?.id == "RandomForeseer")?.manifest?.version;
-#if MOD_GAME_0107_1
-        const string expected = "0.8.4";
-        const bool legacy = true;
+#if MOD_GAME_0114_0
+        const string expected = "0.17.0";
 #else
-        const string expected = "0.13.18";
-        const bool legacy = false;
+        const string expected = "0.13.21";
 #endif
         if (version != expected)
         {
@@ -45,17 +43,15 @@ internal static class ForeseerIntegration
         try
         {
             // Validate every protocol member before installing any patch.
-            var bindings = new ForeseerBindings(assembly, legacy);
+            var bindings = new ForeseerBindings(assembly, legacy: false);
             Bindings = bindings;
-            if (bindings.Legacy) { LegacyProtocol.Install(harmony, bindings); }
-            else { UnifiedProtocol.Install(harmony, bindings); }
+            UnifiedProtocol.Install(harmony, bindings);
             Status = "active-" + version;
             Log.Info($"[STS2-Ayaka] Optional Random Foreseer adapter active: {version}.");
         }
         catch (Exception error)
         {
             harmony.UnpatchAll(harmony.Id);
-            LegacyBlockMirrors.Restore();
             Bindings = null;
             Status = "binding-failed";
             Log.Warn($"[STS2-Ayaka] Random Foreseer adapter disabled after protocol binding failure: {error}");

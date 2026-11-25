@@ -19,22 +19,26 @@ internal static class PredictionFixtures
         Type Find(string name) => PredictorRuntime.Find(name);
         if (op == "foreseer_options")
         {
-            if (!PredictorRuntime.Capabilities()["unified_api"]!.Equals(true))
-            { return new() { ["type"] = "ayaka_probe", ["settings"] = "legacy settings unchanged" }; }
             object settings = Find("Data.ModData").GetProperty("Settings", Static)!.GetValue(null)!;
             foreach (var argument in args.EnumerateObject().Where(a => a.Name != "op"))
             {
+                bool enabled = argument.Value.GetBoolean();
                 var property = settings.GetType().GetProperty(argument.Name);
-                if (property is null && !PredictorRuntime.Capabilities()["unified_api"]!.Equals(true)) { continue; }
-                if (property is null) { throw new ArgumentException(argument.Name); }
-                if (property.PropertyType != typeof(bool)) { throw new ArgumentException("Only boolean options supported"); }
-                property.SetValue(settings, argument.Value.GetBoolean());
+                if (property?.PropertyType == typeof(bool))
+                {
+                    property.SetValue(settings, enabled);
+                    continue;
+                }
+                if (argument.Name == "ShowDriftWarnings"
+                    && settings.GetType().GetProperty("PredictionDriftWarningLevel") is { } level)
+                {
+                    level.SetValue(settings, Enum.Parse(level.PropertyType, enabled ? "All" : "Off"));
+                    continue;
+                }
+                throw new ArgumentException($"Unknown predictor option: {argument.Name}");
             }
-            if (PredictorRuntime.Capabilities()["unified_api"]!.Equals(true))
-            {
             Find("InCombat.CombatCardPredictionSettingsController").GetMethod("SyncInferenceSetting", Static)!.Invoke(null, null);
             Find("InCombat.Mirrors.Cards.OnPlay.CardOnPlayMirrors").GetMethod("InvalidateLookupCache", Static)!.Invoke(null, null);
-            }
             return new() { ["type"] = "ayaka_probe", ["settings"] = settings };
         }
         var combat = CombatManager.Instance.DebugOnlyGetState()!;

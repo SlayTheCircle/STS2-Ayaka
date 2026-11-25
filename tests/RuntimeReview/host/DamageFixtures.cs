@@ -15,11 +15,7 @@ internal static class DamageFixtures
     {
         var card = PileType.Hand.GetPile(player).Cards.Single(c => c.Id.Entry == args.GetProperty("entry").GetString());
         var attack = DamageCmd.Attack(card.DynamicVars.Damage.BaseValue);
-#if MOD_GAME_0107_1
-        attack.FromCard(card);
-#else
         attack.FromCard(card, null);
-#endif
         attack.WithHitCount(args.GetProperty("hits").GetInt32()).WithNoAttackerAnim();
         switch (args.GetProperty("targets").GetString())
         {

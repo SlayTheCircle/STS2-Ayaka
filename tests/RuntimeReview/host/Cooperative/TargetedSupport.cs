@@ -56,10 +56,10 @@ internal static class TargetedSupport
             int energy = ally.PlayerCombatState!.Energy;
             var selector = new TestCardSelector();
             selector.PrepareToSelect(select ? new[] { status } : Array.Empty<CardModel>());
-#if MOD_GAME_0107_1
-            using (CardSelectCmd.PushSelector(selector))
-#else
+#if MOD_GAME_0114_0
             using (RunManager.Instance.CardSelectorStack.PushSelector(owner, selector))
+#else
+            using (CardSelectCmd.UseSelector(selector))
 #endif
             { await CardCmd.AutoPlay(Context, courtesy, ally.Creature, skipCardPileVisuals: true); }
             Require(ally.PlayerCombatState.Energy == energy + (select ? 1 : 0), "courtesy energy requires an actually exhausted Status");

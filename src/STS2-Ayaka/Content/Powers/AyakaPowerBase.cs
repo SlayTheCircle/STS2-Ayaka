@@ -31,13 +31,8 @@ public abstract class AyakaPowerBase : ModPowerTemplate
     /// 差异吸收在本基线,子类只覆写 Core,两个游戏目标共用同一份逻辑。
     /// 0.107.1 实算通过Parity的原版打出上下文解析，伤害预览模式用于排除纯查询。
     /// </summary>
-#if !MOD_GAME_0107_1
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card, CardPlay? cardPlay)
         => ModifyDamageAdditiveCore(target, amount, props, dealer, card, cardPlay);
-#else
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card)
-        => ModifyDamageAdditiveCore(target, amount, props, dealer, card, null);
-#endif
     protected virtual decimal ModifyDamageAdditiveCore(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? card, CardPlay? cardPlay)
         => 0m;
 }

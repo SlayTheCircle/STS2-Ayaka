@@ -11,11 +11,6 @@ namespace AyakaMod.Content.Compat;
 
 internal static class AyakaCreatureCmdShim
 {
-#if !MOD_GAME_0107_1
     public static Task LoseBlock(PlayerChoiceContext choiceContext, Creature target, decimal amount, Creature? remover)
         => CreatureCmd.LoseBlock(choiceContext, target, amount, remover);
-#else
-    public static Task LoseBlock(PlayerChoiceContext choiceContext, Creature target, decimal amount, Creature? remover)
-        => CreatureCmd.LoseBlock(target, amount);
-#endif
 }

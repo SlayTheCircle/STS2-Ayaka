@@ -29,11 +29,7 @@ internal static class CooperativeDamage
         await CreatureCmd.GainBlock(enemy, 100m, ValueProp.Unpowered, null);
         await Play<StrikeIronclad>(combat, allies[0], enemy);
         Require(allies[0].Creature.Block == before[0], "fully blocked hit must preserve individual welcome allowance");
-#if MOD_GAME_0107_1
-        await CreatureCmd.LoseBlock(enemy, enemy.Block);
-#else
         await CreatureCmd.LoseBlock(Context, enemy, enemy.Block, null);
-#endif
         await Play<StrikeIronclad>(combat, allies[0], enemy);
         await Play<StrikeIronclad>(combat, allies[0], enemy);
         await Play<StrikeIronclad>(combat, allies[1], enemy);

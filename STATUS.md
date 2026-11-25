@@ -2,6 +2,12 @@
 
 > 支持政策：稳定版与 Beta 均只追各自最新版，无旧版 LTS。下文旧版本与双目标内容仅记录当时的构建／验收范围，不构成持续兼容承诺；详见[版本与兼容约定](docs/dev/versioning.md)。
 
+## 2026-11-26 · 0.111.1／0.114.0 兼容候选
+
+Stable 0.111.1 和 Beta 0.114.0 均通过源码检查、完整编译／PCK 打包与 Loader 探针。两版分别使用 RitsuLib compat 0.111.0 和 0.114.0，最低依赖为 0.6.16。编译警告为 0／0，错误为 0。两版分别发现 161／161 个模型。已核对双目标平铺包、工坊布局、清单和 SHA-256。
+
+专项验证覆盖 ContentExamples、ObjectReview；RuntimeReview 双目标编译。默认打包额外验证了仅生成自适应工坊 ZIP，且 ZIP 根保留内部安装说明。无窗口实机覆盖轻重击、祭典面具升级与原生拖牌目标切换。Random Foreseer 在 Stable 使用 0.13.21，在 Beta 使用 0.17.0。两版均通过 173 项主矩阵和 16 项边界用例。桌面鼠标操作和渲染效果待试玩。
+
 ## 2026-11-19 · 0.4.0 已发布
 
 **0.4.0** 已同步发布到 [GitHub Release](https://github.com/SlayTheCircle/STS2-Ayaka/releases/tag/v0.4.0) 和现有 [Steam 工坊物品](https://steamcommunity.com/sharedfiles/filedetails/?id=3817727143)，支持游戏 **0.107.1／0.113.1**，最低依赖 **RitsuLib 0.6.12**，不包含 0.113.0 变体。正式源码 `cf36f77b3adb0f186baeb734eadb5c1e70329cbc` 与 annotated tag `v0.4.0` 已推送；main 的 Source checks、双目标 Compile check 和 Release build 全部通过。GitHub 三个 ZIP 与三个校验文件均核对服务端 SHA-256，正式附件采用 CI 构建工件。

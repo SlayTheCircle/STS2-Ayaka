@@ -6,7 +6,7 @@
     <GameRefsDir>$(GAME_REFS_DIR)</GameRefsDir>
     <RitsuLibDir>$(RITSULIB_DIR)</RitsuLibDir>
     <RitsuLibReferenceTarget>$(RITSULIB_TARGET)</RitsuLibReferenceTarget>
-    <DefineConstants Condition="'$(RITSULIB_TARGET)' == '0.107.1'">$(DefineConstants);MOD_GAME_0107_1</DefineConstants>
+    <DefineConstants Condition="'$(RITSULIB_TARGET)' == '0.114.0'">$(DefineConstants);MOD_GAME_0114_0</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/STS2-Ayaka/STS2-Ayaka.csproj" />

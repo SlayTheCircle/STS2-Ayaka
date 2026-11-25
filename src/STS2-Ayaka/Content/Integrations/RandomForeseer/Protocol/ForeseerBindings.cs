@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
 using System.Reflection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands.Builders;
@@ -22,8 +23,10 @@ internal sealed class ForeseerBindings
     public MethodInfo GainBlock { get; }
     public MethodInfo Predict { get; }
     public MethodInfo? DamageResult { get; }
+    private readonly MethodInfo? _damage;
 
-    public Type Type(string name) => _assembly.GetType("RandomForeseer.RandomForeseerCode." + name, true)!;
+    public Type Type(string name)
+        => _assembly.GetType((Legacy ? "RandomForeseer.RandomForeseerCode." : "RandomForeseer.") + name, true)!;
     public ForeseerBindings(Assembly assembly, bool legacy)
     {
         _assembly = assembly;
@@ -43,8 +46,27 @@ internal sealed class ForeseerBindings
         if (legacy) { DamageResult = ReflectedMembers.Require(Type("InCombat.DamagePredictionResult"), "FromDamageHistory", Simulator); }
         foreach (var member in new[] { "State", "Rng", "StateStore" })
         { if (Simulator.GetProperty(member) is null) { throw new MissingMemberException(Simulator.FullName, member); } }
-        if (!legacy) { UnifiedProtocol.Validate(this); }
+        if (!legacy)
+        {
+            Type[] damageParameters = [typeof(IReadOnlyList<Creature>), typeof(decimal), typeof(ValueProp),
+                typeof(Creature), PredictedCard, typeof(CardPlay)];
+#if MOD_GAME_0114_0
+            damageParameters = [.. damageParameters, typeof(MegaCrit.Sts2.Core.Hooks.ModifyDamageHookType)];
+#endif
+            _damage = ReflectedMembers.Require(Simulator, "Damage", damageParameters);
+            UnifiedProtocol.Validate(this);
+        }
         else { LegacyProtocol.Validate(this); }
+    }
+
+    public void ApplyDamage(object simulator, IReadOnlyList<Creature> targets, decimal amount,
+        ValueProp props, Creature? dealer, object? source, CardPlay? play)
+    {
+#if MOD_GAME_0114_0
+        _damage!.Invoke(simulator, [targets, amount, props, dealer, source, play, MegaCrit.Sts2.Core.Hooks.ModifyDamageHookType.All]);
+#else
+        _damage!.Invoke(simulator, [targets, amount, props, dealer, source, play]);
+#endif
     }
 
     public object CreateSimulator(ICombatState state) => Activator.CreateInstance(Simulator, state)!;

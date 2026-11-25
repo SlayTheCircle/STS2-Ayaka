@@ -13,13 +13,6 @@ internal static class CardActionResults
 {
     public static async Task<bool> Exhaust(PlayerChoiceContext context, CardModel card)
     {
-#if MOD_GAME_0107_1
-        var history = CombatManager.Instance.History;
-        int before = history.Entries.OfType<CardExhaustedEntry>().Count(e => ReferenceEquals(e.Card, card));
-        await CardCmd.Exhaust(context, card);
-        return history.Entries.OfType<CardExhaustedEntry>().Count(e => ReferenceEquals(e.Card, card)) > before;
-#else
         return await CardCmd.Exhaust(context, card) is { success: true };
-#endif
     }
 }

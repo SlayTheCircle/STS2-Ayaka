@@ -72,11 +72,7 @@ public sealed class FrostveilGate : AyakaCardBase
         // 卡牌身份必须随伤害传入(Burn 先例,0.111.0 六参/0.107.1 五参重载):霜风锐势按
         // cardSource 识别门扉伤害,走 4 参重载时 cardSource 恒 null 其守卫永不命中——
         // 2026-10-07 验收「锐势不生效」根因;预览管线同一入口问询,卡面数字随之吃到 +N。
-#if MOD_GAME_0107_1
-        await CreatureCmd.Damage(choiceContext, base.CombatState!.HittableEnemies, base.DynamicVars.Damage, base.Owner.Creature, this);
-#else
         await CreatureCmd.Damage(choiceContext, base.CombatState!.HittableEnemies, base.DynamicVars.Damage, base.Owner.Creature, this, null);
-#endif
     }
 
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)

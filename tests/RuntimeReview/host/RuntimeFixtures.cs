@@ -32,11 +32,7 @@ internal static class RuntimeFixtures
                     if (card.Pile is { IsCombatPile: true }) { await CardPileCmd.RemoveFromCombat(card); }
                 }
                 foreach (PowerModel power in player.Creature.Powers.ToArray()) { await PowerCmd.Remove(power); }
-#if MOD_GAME_0107_1
-                await CreatureCmd.LoseBlock(player.Creature, player.Creature.Block);
-#else
                 await CreatureCmd.LoseBlock(context, player.Creature, player.Creature.Block, null);
-#endif
                 player.Creature.SetCurrentHpInternal(player.Creature.MaxHp);
                 player.PlayerCombatState.Energy = 20;
                 foreach (var enemy in combat.HittableEnemies)

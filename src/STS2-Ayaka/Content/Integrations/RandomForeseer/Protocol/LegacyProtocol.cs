@@ -22,18 +22,12 @@ internal static class LegacyProtocol
         LegacyBlockMirrors.Validate(b);
         ReflectedMembers.Require(b.Simulator, "Damage", typeof(System.Collections.Generic.IReadOnlyList<Creature>), typeof(decimal),
             typeof(MegaCrit.Sts2.Core.ValueProps.ValueProp), typeof(Creature), b.PredictedCard);
-#if MOD_GAME_0107_1
-        LegacySurface.Validate(b);
-#endif
     }
     public static void Install(Harmony h, ForeseerBindings b)
     {
         h.Patch(b.Predict, prefix: new(typeof(LegacyProtocol), nameof(PredictPrefix)));
         SharedProtocol.Install(h, b);
         LegacyBlockMirrors.Install(h, b);
-#if MOD_GAME_0107_1
-        LegacySurface.Install(h, b);
-#endif
     }
     private static bool PredictPrefix(CardModel card, ref object __result)
     {
@@ -81,9 +75,7 @@ internal static class LegacyProtocol
                     Card = preview, Target = target, ResultPile = PileType.Discard, IsAutoPlay = false,
                     Resources = new ResourceInfo { EnergySpent = 0, EnergyValue = x, StarsSpent = 0, StarValue = 0 },
                     PlayIndex = i, PlayCount = plays,
-#if !MOD_GAME_0107_1
                     Player = preview.Owner,
-#endif
                 };
                 CurrentPlay = play;
                 session.Begin(play);

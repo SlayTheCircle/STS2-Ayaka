@@ -11,7 +11,7 @@ using AyakaMod.Content.Integrations.RandomForeseer.State;
 
 namespace AyakaMod.Content.Integrations.RandomForeseer.Protocol;
 
-/// <summary>0.13.18 adapter: keep native play, attack, RNG and result projection intact.</summary>
+/// <summary>Unified simulator adapter: keep native play, attack, RNG and result projection intact.</summary>
 internal static class UnifiedProtocol
 {
     private const string OnPlay = "InCombat.Mirrors.Cards.OnPlay.CardOnPlayMirrors";

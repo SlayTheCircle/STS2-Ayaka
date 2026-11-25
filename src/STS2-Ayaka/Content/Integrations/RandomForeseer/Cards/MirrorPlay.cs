@@ -104,7 +104,7 @@ internal sealed class MirrorPlay(PredictionSession session, object predictedCard
                 ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, null, PredictedCard);
             return;
         }
-        ReflectedMembers.Call(Session.Simulator, "Damage", new[] { Self }, (decimal)amount,
+        Session.Bindings.ApplyDamage(Session.Simulator, [Self], amount,
             ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, null, PredictedCard, Play);
     }
     public void Heal(int amount)

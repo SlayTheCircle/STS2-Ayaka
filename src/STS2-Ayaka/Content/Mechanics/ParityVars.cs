@@ -75,12 +75,7 @@ public sealed class ParityDamageVar : DamageVar
         }
         if (runGlobalHooks)
         {
-#if MOD_GAME_0107_1
-            // 0.107.1 的 ModifyDamage 少 CardPlay 参(预览恒传 null,语义等价);见 AyakaPowerBase 同款垫片说明。
-            num = Hook.ModifyDamage(card.Owner.RunState, card.CombatState, target, card.Owner.Creature, adjusted, Props, card, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
-#else
             num = Hook.ModifyDamage(card.Owner.RunState, card.CombatState, target, card.Owner.Creature, adjusted, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
-#endif
         }
         base.PreviewValue = num;
     }
