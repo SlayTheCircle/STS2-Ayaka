@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Models;
@@ -41,7 +42,7 @@ public sealed class FestivalMask : AyakaRelicBase
             new CardSelectorPrefs(CardSelectorPrefs.UpgradeSelectionPrompt, 1));
         foreach (CardModel card in chosen)
         {
-            card.UpgradeInternal();
+            CardCmd.Upgrade(card, CardPreviewStyle.None);
         }
     }
 }
