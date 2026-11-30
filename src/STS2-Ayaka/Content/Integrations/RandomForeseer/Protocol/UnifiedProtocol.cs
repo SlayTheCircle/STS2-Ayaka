@@ -8,6 +8,7 @@ using AyakaMod.Content.Cards;
 using AyakaMod.Content.Integrations.RandomForeseer.Cards;
 using AyakaMod.Content.Integrations.RandomForeseer.Mechanics;
 using AyakaMod.Content.Integrations.RandomForeseer.State;
+using Sts2Mod.Foreseer;
 
 namespace AyakaMod.Content.Integrations.RandomForeseer.Protocol;
 
@@ -18,22 +19,24 @@ internal static class UnifiedProtocol
     private static readonly string[] Hooks = { "Block.AfterBlockGained", "Damage.AfterDamageGiven", "Card.BeforeCardPlayed", "Card.AfterCardPlayed", "Card.AfterCardExhausted", "Card.AfterCardGeneratedForCombat", "Card.AfterCardDrawn", "Card.AfterCardDiscarded" };
     public static void Validate(ForeseerBindings b)
     {
-        ReflectedMembers.Require(b.Type(OnPlay), "Invoke", b.Simulator, b.PredictedCard, typeof(CardPlay));
-        ReflectedMembers.Require(b.Type(OnPlay), "CanMirror", typeof(CardModel));
-        ReflectedMembers.Require(b.Type("InCombat.Mirrors.HookMirrors"), "AfterCardPlayed", b.Simulator, b.PredictedCard, typeof(CardPlay));
+        ForeseerRuntime.RequireMethod(b.Type(OnPlay), "Invoke", b.Type("Common.Mirrors.MirrorDispatchResult"),
+            b.Simulator, b.PredictedCard, typeof(CardPlay));
+        ForeseerRuntime.RequireMethod(b.Type(OnPlay), "CanMirror", typeof(bool), typeof(CardModel));
+        var hookMirrors = b.Type("InCombat.Mirrors.HookMirrors");
+        ForeseerRuntime.RequireMethod(hookMirrors, "AfterCardPlayed", typeof(void), b.Simulator, b.PredictedCard, typeof(CardPlay));
         foreach (string hook in Hooks)
         {
-            var facade = b.Type("InCombat.Mirrors.Hooks." + hook + "Mirrors");
-            if (facade.GetMethod("Invoke", ReflectedMembers.All)?.GetParameters().Length != 2)
-            { throw new MissingMethodException(facade.FullName, "Invoke"); }
+            string name = "InCombat.Mirrors.Hooks." + hook;
+            ForeseerRuntime.RequireMethod(b.Type(name + "Mirrors"), "Invoke", typeof(void),
+                typeof(AbstractModel), b.Type(name + "MirrorContext"));
         }
-        if (b.Type("InCombat.Mirrors.Hooks.Attack.ModifyAttackHitCountMirrors").GetMethod("Invoke", ReflectedMembers.All)?.ReturnType != typeof(int))
-        { throw new MissingMethodException("ModifyAttackHitCountMirrors.Invoke"); }
-        foreach (string name in new[] { "IterateRunHookListeners", "IterateCombatHookListeners" })
-        {
-            if (b.Type("InCombat.Mirrors.HookMirrors").GetMethod(name, ReflectedMembers.All)?.ReturnType != typeof(IEnumerable<AbstractModel>))
-            { throw new MissingMethodException(name); }
-        }
+        const string hitCount = "InCombat.Mirrors.Hooks.Attack.ModifyAttackHitCount";
+        ForeseerRuntime.RequireMethod(b.Type(hitCount + "Mirrors"), "Invoke", typeof(int),
+            typeof(AbstractModel), b.Type(hitCount + "MirrorContext"));
+        ForeseerRuntime.RequireMethod(hookMirrors, "IterateRunHookListeners", typeof(IEnumerable<AbstractModel>),
+            b.Simulator, typeof(bool));
+        ForeseerRuntime.RequireMethod(hookMirrors, "IterateCombatHookListeners", typeof(IEnumerable<AbstractModel>),
+            b.Simulator, typeof(bool), typeof(bool));
     }
     public static void Install(Harmony h, ForeseerBindings b)
     {

@@ -6,12 +6,12 @@
 
 | 游戏目标 | 预测器版本 | 接入方式 |
 |---|---|---|
-| Stable 0.111.1 | 0.13.21 | 共用卡牌模拟协议，使用 Stable 的伤害接口 |
-| Beta 0.114.0 | 0.17.0 | 共用卡牌模拟协议，显式传入新伤害接口的 `ModifyDamageHookType.All` |
+| Stable 0.111.1 | 0.13.21 起的 0.13.x | 共用卡牌模拟协议，使用 Stable 的伤害接口 |
+| Beta 0.114.0 | 0.17.0 起的 0.17.x | 共用卡牌模拟协议，显式传入新伤害接口的 `ModifyDamageHookType.All` |
 
-`ModEntry`只订阅RitsuLib的`DeferredInitializationCompletedEvent`。初始化读取已加载程序集与Loader更新后的实际清单版本，并验证内部方法形状；重复通知不重复安装。内容程序集及根清单没有Random Foreseer的引用或硬依赖。
+`ModEntry`只订阅RitsuLib的`DeferredInitializationCompletedEvent`。初始化读取游戏实际加载的 RF 条目与变体引导器更新后的版本，从该条目的目录选出预测程序集并校验内部接口；重复通知不重复安装。内容程序集及根清单没有Random Foreseer的引用或硬依赖。
 
-缺席时不安装兼容补丁；未知版本不尝试套用已知协议。绑定失败撤销本模块独立Harmony ID下已安装的补丁并报告原因，角色继续正常加载。升级预测器时须重新核对内部接口，不能凭共用AssemblyVersion放宽门控。
+RF 缺席时跳过适配。版本系列超出表中范围或内部接口不匹配时，记录原因并跳过适配，角色继续正常加载。补丁安装失败时撤销本模块独立 Harmony ID 下已安装的补丁。新补丁版本可通过接口检查启用，发行前仍需用行为回归验证。
 
 ## 模块职责
 
@@ -43,6 +43,6 @@
 
 ## 验证
 
-本轮已编译两个游戏目标。预测行为仍待在各目标的隔离Godot宿主中加载真实预测器DLL复验。`tests/RuntimeReview/host/Prediction/`调用真实入口、读取真实血条来源；`prediction.py --strict`比较可显示预测与原版CardPlay的逐目标逐段结果，未覆盖路径单独记原因；`prediction_edges.py`验证消费、遗物顺序、伤害修正和撤下路径。每例重复预测5次并对照真实状态快照。
+验收使用两条游戏分支的隔离 Godot 宿主和实际发布的预测器。`tests/RuntimeReview/host/Prediction/`调用真实入口、读取真实血条来源；`prediction.py --strict`比较可显示预测与原版CardPlay的逐目标逐段结果，未覆盖路径单独记原因；`prediction_edges.py`验证消费、遗物顺序、伤害修正和撤下路径。每例重复预测5次并对照真实状态快照。
 
 DLL编译通过不等于拖牌画面通过。发行游戏鼠标悬浮切换、最终像素宽度、读档后的界面及多人需分别记录。测试探针不得进入发行物；部署仍须维护者明确授权并执行进程保护。

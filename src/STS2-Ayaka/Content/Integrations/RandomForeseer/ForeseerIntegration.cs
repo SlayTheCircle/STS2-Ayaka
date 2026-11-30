@@ -1,11 +1,9 @@
 using System;
-using System.Linq;
-using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
-using MegaCrit.Sts2.Core.Modding;
 using STS2RitsuLib;
 using AyakaMod.Content.Integrations.RandomForeseer.Protocol;
+using Sts2Mod.Foreseer;
 
 namespace AyakaMod.Content.Integrations.RandomForeseer;
 
@@ -25,29 +23,17 @@ internal static class ForeseerIntegration
     {
         if (_attempted) { return; }
         _attempted = true;
-        Assembly? assembly = AppDomain.CurrentDomain.GetAssemblies().SingleOrDefault(a => a.GetName().Name == "RandomForeseer");
-        if (assembly is null) { Status = "absent"; return; }
-        string? version = ModManager.Mods.FirstOrDefault(m => m.manifest?.id == "RandomForeseer")?.manifest?.version;
-#if MOD_GAME_0114_0
-        const string expected = "0.17.0";
-#else
-        const string expected = "0.13.21";
-#endif
-        if (version != expected)
-        {
-            Status = "unsupported-version";
-            Log.Warn($"[STS2-Ayaka] Random Foreseer {version ?? "unknown"}: no verified prediction adapter; character remains available.");
-            return;
-        }
+        var runtime = ForeseerRuntime.Resolve(ModEntry.ModId, out var status);
+        if (runtime is null) { Status = status; return; }
         var harmony = new Harmony(ModEntry.ModId + ".foreseer");
         try
         {
             // Validate every protocol member before installing any patch.
-            var bindings = new ForeseerBindings(assembly, legacy: false);
+            var bindings = new ForeseerBindings(runtime.Assembly, legacy: false);
             Bindings = bindings;
             UnifiedProtocol.Install(harmony, bindings);
-            Status = "active-" + version;
-            Log.Info($"[STS2-Ayaka] Optional Random Foreseer adapter active: {version}.");
+            Status = status;
+            Log.Info($"[STS2-Ayaka] Optional Random Foreseer adapter active: {runtime.Version} ({runtime.Assembly.Location}).");
         }
         catch (Exception error)
         {

@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Sts2Mod.Foreseer;
 
 namespace AyakaMod.Content.Integrations.RandomForeseer.Protocol;
 
@@ -35,9 +36,11 @@ internal sealed class ForeseerBindings
         PredictedCard = Type("Common.PredictedCard");
         CardPrediction = Type(legacy ? "InCombat.OrbPrediction" : "InCombat.CombatCardPrediction");
         Predict = legacy ? ReflectedMembers.Require(CardPrediction, "PredictDamage", typeof(CardModel))
-            : ReflectedMembers.Require(CardPrediction, "Predict", typeof(CardModel), typeof(Creature));
-        ExecuteAttack = ReflectedMembers.Require(Simulator, legacy ? "Execute" : "ExecuteAttack", typeof(AttackCommand));
-        GainBlock = ReflectedMembers.Require(Simulator, "GainBlock", legacy
+            : ForeseerRuntime.RequireMethod(CardPrediction, "Predict", Type("InCombat.CombatPredictionProjection"),
+                typeof(CardModel), typeof(Creature));
+        ExecuteAttack = ForeseerRuntime.RequireMethod(Simulator, legacy ? "Execute" : "ExecuteAttack",
+            legacy ? null : typeof(void), typeof(AttackCommand));
+        GainBlock = ForeseerRuntime.RequireMethod(Simulator, "GainBlock", legacy ? null : typeof(decimal), legacy
             ? new[] { typeof(Creature), typeof(decimal), typeof(ValueProp), PredictedCard }
             : new[] { typeof(Creature), typeof(decimal), typeof(ValueProp), PredictedCard, typeof(CardPlay) });
         if (Simulator.GetConstructor(new[] { typeof(ICombatState) }) is null
@@ -45,7 +48,7 @@ internal sealed class ForeseerBindings
         { throw new MissingMethodException("Foreseer simulation constructors"); }
         if (legacy) { DamageResult = ReflectedMembers.Require(Type("InCombat.DamagePredictionResult"), "FromDamageHistory", Simulator); }
         foreach (var member in new[] { "State", "Rng", "StateStore" })
-        { if (Simulator.GetProperty(member) is null) { throw new MissingMemberException(Simulator.FullName, member); } }
+        { ForeseerRuntime.RequireProperty(Simulator, member); }
         if (!legacy)
         {
             Type[] damageParameters = [typeof(IReadOnlyList<Creature>), typeof(decimal), typeof(ValueProp),
@@ -53,7 +56,7 @@ internal sealed class ForeseerBindings
 #if MOD_GAME_0114_0
             damageParameters = [.. damageParameters, typeof(MegaCrit.Sts2.Core.Hooks.ModifyDamageHookType)];
 #endif
-            _damage = ReflectedMembers.Require(Simulator, "Damage", damageParameters);
+            _damage = ForeseerRuntime.RequireMethod(Simulator, "Damage", typeof(IReadOnlyList<DamageResult>), damageParameters);
             UnifiedProtocol.Validate(this);
         }
         else { LegacyProtocol.Validate(this); }
