@@ -51,9 +51,7 @@ RitsuLib 完整依赖包（含 `compat/`、`shared/`、`RitsuLib.References.prop
 1. CHANGELOG 整理 Unreleased → `## [x.y.z]` 段（**段缺失或为空会中止 Release 构建**）；清单 version 同步。
 2. 可先在本机 `./scripts/package.sh` 生成候选包，无需 GitHub 凭据。使用可选 Release 工作流时，配置第 2 节输入后提交、打 tag `vx.y.z`、推送，生成候选 ZIP 与**草稿** Release。模板仓自身不发行或打 tag。
 3. 下载草稿工件覆盖安装到游戏 `mods/`（**先关游戏；备份移出 mods/，游戏递归扫描会加载备份目录**）试玩验收。
-4. 验收通过：GitHub 草稿转正；工坊 `local_dev/workshop/publish.sh <Steam账号> <tag>` 首发（自动捕获物品 ID 回填 `publishedfileid.txt`，之后的更新走同 ID）。
-5. 发布前在 `config.sh` 填 `WORKSHOP_OWNER`（工坊所有者个人主页的 SteamID64）。更新时脚本核对物品 ID、所属游戏、所有者和线上简介；简介有差异时先阅读线上版本并同步 `description.bbcode`。`changenote.txt` 可填写本次更新说明，更新保留线上标题、封面和可见性。
-6. Steam 登录：首次需密码 + 手机令牌五位码（`--code` 模式静默读入）；成功一次后凭据缓存免密。VDF 描述不解析 `\n` 转义——描述单源 `description.bbcode` 用真实换行。
+4. 验收通过并取得发布授权后，工坊操作统一使用[发行入口](../workshop/README.md)的预览、提交和回下载验证。
 
 ## 6. 模板回流
 

@@ -39,7 +39,7 @@ while read -r target compat; do
 done <<< "$target_pairs"
 
 echo '== 引导壳构建 =='
-MOD_LOADER_GAME_REFS="${target_refs[0.111.1]}" "$MOD_ROOT/scripts/build-loader.sh"
+MOD_LOADER_GAME_REFS="$refs" "$MOD_ROOT/scripts/build-loader.sh"
 
 python3 - "$MOD_ROOT" "$STAGE" "$MOD_MANIFEST" <<'PYCODE'
 import hashlib
@@ -87,7 +87,7 @@ dep_line = (f"依赖 {dep['id']} {dep['min_version']}+(创意工坊订阅并保�
             if dep else '安装 RitsuLib 依赖。')
 internal_handoff_notice = (
     f'内部候选包(自适应游戏版本):把 {mod_id}/ 文件夹放进游戏 mods/ 目录即可;'
-    '0.111.1 与 0.114.0 运行时由根引导壳自动选择 lib/game-<目标>/ 变体,无需区分游戏版本。'
+    f'{targets[0]} 与 {targets[-1]} 运行时由根引导壳自动选择 lib/game-<目标>/ 变体,无需区分游戏版本。'
     f'{dep_line}'
     '先关闭游戏再安装。软件部分 MIT 授权,见包内 LICENSE / LICENSING.md / THIRD_PARTY_NOTICES.md;美术素材不在软件授权范围内。'
 )

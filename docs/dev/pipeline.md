@@ -1,5 +1,7 @@
 # 构建、部署与素材管线
 
+角色发行与工坊文案以[发行入口](../workshop/README.md)为准。
+
 模组身份（id／短名／本地化键前缀）由根目录模组清单派生，`scripts/dev-env.sh` 统一导出 `MOD_ID`／`MOD_SHORT`／`MOD_LOC_PREFIX`；脚本与工作流不硬编码这些值。
 
 ## 支持范围
@@ -74,8 +76,6 @@ tag `v*` 可触发 [Release 工作流](../../.github/workflows/release.yml)，ma
 
 本机 package.sh 不要求上述变量或 secret；两版引用分别由 MOD_GAME_REFS_1140 与 MOD_GAME_REFS_1111 指定，Loader 使用 MOD_LOADER_GAME_REFS。
 
-Steam 工坊发布为本地手工步（`local_dev/workshop/publish.sh`，私有，脚手架见 `templates/workshop/`）：从 Release 工件取内容经 SteamCMD 上传至固定物品，描述单源 `description.bbcode` 使用真实换行——steamcmd 的 VDF 不解析 `\n` 转义，会按字面透传。取件按 tag 精确匹配文件名，目录里的历史工件会撞坏通配符。
-
 默认构建使用 Beta。Stable 构建使用 `RITSULIB_TARGET=0.111.0 GAME_REFS_DIR=<0.111.1 引用>` 运行 `build.sh --dll-only`。候选布局与验证状态见 [STATUS](../../STATUS.md)。
 
 完整 build.sh 按 GAME_REFS_DIR/release_info.json 的实际版本写入平铺安装清单的 min_game_version，不改根源码清单；package.sh 为各目标保存匹配的内容 DLL/清单，工坊根 Loader 声明共同下限。DLL-only 仍不更新安装目录。开发期可按显式批次运行源码/完整本机检查，发行候选包要求花名册延后项清零。
@@ -92,11 +92,5 @@ Loader 按两版共有的 API 下限 0.111.1 编译：`scripts/build-loader.sh` 
 source scripts/dev-env.sh
 ./scripts/deploy.sh "$GAME_DIR" "$MOD_ROOT/mods-dist/workshop/$MOD_ID"
 ```
-
-工坊脚手架要求显式 tag 和 `WORKSHOP_OWNER`。已有 `publishedfileid.txt` 必须是有效的非零 ID；上传前通过 Steam 官方元数据 API 核对 ID、应用、所有者、简介正文与链接。仅统一换行与首尾空白，正文变更需先同步。网络失败会中止本次发布；读取缓存登录状态由 SteamCMD 完成，脚本保留已有缓存。
-
-更新仅写入内容、已核对的简介及可选 `changenote.txt`，保留线上标题、封面和可见性。首次创建从 SteamCMD 回写的 VDF 提取物品 ID，随后执行线上核对；如未读到 ID，按提示查找已创建的物品并回填，避免重复首发。已有派生仓的私有脚本按差异更新，初始化保留已有文件。
-
-`description.bbcode` 是工坊页面长期简介；`changenote.txt` 是本次发行的更新说明，两者分别维护。需要更新说明时，在发布目录手工创建 UTF-8 文本文件，填写版本与主要变化，可附 Release 链接；按工坊读者需要组织文字，无需与 CHANGELOG 逐字一致。发布前将既有文件更新为本次内容。渲染器将文件正文写入 VDF 的 `changenote` 字段并保留真实换行；没有文件时省略该字段。初始化不创建占位说明。
 
 上传成功后重新下载核对：运行 SteamCMD 的 `+workshop_download_item 2868840 <物品ID> validate +quit`，以输出显示的目录为准，用 `python3 scripts/distribution/delivery.py <候选目录> <下载目录>` 比较全部文件。原始日志留私有工作区，公开记录保留版本与验证结论。
