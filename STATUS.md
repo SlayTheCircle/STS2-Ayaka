@@ -2,6 +2,12 @@
 
 > 支持政策：稳定版与 Beta 均只追各自最新版，无旧版 LTS。下文旧版本与双目标内容仅记录当时的构建／验收范围，不构成持续兼容承诺；详见[版本与兼容约定](docs/dev/versioning.md)。
 
+## 2026-12-20 · v0.4.2 候选（Beta 0.115.0／RitsuLib 0.6.24／RF 0.20.x）
+
+当前目标更新为 Stable 0.111.1（RitsuLib compat 0.111.0）与 Beta 0.115.0（RitsuLib compat 0.114.0），清单版本升至 `0.4.2`，最低依赖 `STS2-RitsuLib >= 0.6.24`。可选 Random Foreseer 适配器在 Beta（`MOD_GAME_0115_0`）下切至 `0.20.0` 起的 0.20.x 系列，绑定 `CombatActionPredictionProjection` 三参数 `Predict` 与 `CombatState` 构造。
+
+已通过 `scripts/doctor.sh`、`scripts/check.sh --source-only`、Beta 0.115.0／Stable 0.111.1 DLL 编译（均 0 警告／0 错误）及 Loader 编译（0 警告／0 错误）。`LoaderProbe` 在 0.115.0 与 0.111.1 下均通过三项检查（各发现 161 个模型，含缺模型对照与拒载 `0.6.23`；`0.111.1` 运行时目录复用了当前安装的 `$GAME_DIR/data_sts2_windows_x86_64`）。`ContentExamples`、`ObjectReview` 在 0.115.0 下构建（0 警告／0 错误）并运行通过；`RuntimeReview` 在 0.115.0 与 0.111.1 下均构建 0 警告／0 错误。尚未执行 PCK 打包、发行与实机／Random Foreseer 0.20.x 运行时验收。
+
 ## 2026-11-30 · v0.4.1 发行
 
 **v0.4.1** 已发布到 [GitHub Release](https://github.com/SlayTheCircle/STS2-Ayaka/releases/tag/v0.4.1)（私有仓库），三个 ZIP 与三个校验附件的服务端 SHA-256 已核对。[Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3817727143)已接收同版内容，条目身份、可见性配置与新版简介已回读。新版内容清单已更新，服务端文件总大小与发行包解包后相同。发行当日的匿名页面返回错误，清除缓存后匿名下载也返回 Access Denied。

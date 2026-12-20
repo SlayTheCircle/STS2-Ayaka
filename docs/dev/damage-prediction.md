@@ -7,7 +7,7 @@
 | 游戏目标 | 预测器版本 | 接入方式 |
 |---|---|---|
 | Stable 0.111.1 | 0.13.21 起的 0.13.x | 共用卡牌模拟协议，使用 Stable 的伤害接口 |
-| Beta 0.114.0 | 0.17.0 起的 0.17.x | 共用卡牌模拟协议，显式传入新伤害接口的 `ModifyDamageHookType.All` |
+| Beta 0.115.0 | 0.20.0 起的 0.20.x | 共用卡牌模拟协议，绑定 0.20.x 的 `CombatActionPredictionProjection` 与 `CombatState` 构造，显式传入新伤害接口的 `ModifyDamageHookType.All` |
 
 `ModEntry`只订阅RitsuLib的`DeferredInitializationCompletedEvent`。初始化读取游戏实际加载的 RF 条目与变体引导器更新后的版本，从该条目的目录选出预测程序集并校验内部接口；重复通知不重复安装。内容程序集及根清单没有Random Foreseer的引用或硬依赖。
 

@@ -5,7 +5,7 @@
 #   内部交付一律不用——Dehya/Charlotte/Navia 交付惯例。
 #   MOD_PACKAGE_CHANNEL=release 时额外产出每目标平铺安装 ZIP(GitHub Release 附件用,
 #   清单 min_game_version 按实际游戏引用生成)。命名从实际清单读取,不执行上传。
-# 目标引用目录可用 MOD_GAME_REFS_1140 / MOD_GAME_REFS_1111 覆盖(默认本机 libs/,CI 指向 checkout)。
+# 目标引用目录可用 MOD_GAME_REFS_1150 / MOD_GAME_REFS_1111 覆盖(默认本机 libs/,CI 指向 checkout)。
 set -euo pipefail
 source "$(dirname "$0")/dev-env.sh"
 python3 "$MOD_ROOT/scripts/audit-roster.py" --release

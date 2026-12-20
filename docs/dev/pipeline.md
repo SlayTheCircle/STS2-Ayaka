@@ -10,7 +10,7 @@
 
 ## 配置与引用
 
-工具版本和本机变量见 [贡献指南](../../CONTRIBUTING.md)。脚本加载根目录可信 `.local-dev.env`；公开示例不含实际本机路径。游戏引用从 GAME_DIR 复制到 GAME_REFS_DIR，RitsuLib 包通过 RITSULIB_DIR 选择。游戏引用版本与 RITSULIB_TARGET 不兼容时中止；Stable 0.111.x 对应 compat 0.111.0，Beta 0.114.x 对应 compat 0.114.0。候选包固定使用 0.111.1 和 0.114.0。安装清单从实际游戏引用读取 min_game_version。花名册默认读取公开的 docs/history/design/card-roster.txt；可用 ROSTER_DESIGN_FILE 检查另一卡表，不设置时无需任何私有文件。
+工具版本和本机变量见 [贡献指南](../../CONTRIBUTING.md)。脚本加载根目录可信 `.local-dev.env`；公开示例不含实际本机路径。游戏引用从 GAME_DIR 复制到 GAME_REFS_DIR，RitsuLib 包通过 RITSULIB_DIR 选择。游戏引用版本与 RITSULIB_TARGET 不兼容时中止；Stable 0.111.x 对应 compat 0.111.0，Beta 0.115.x 对应 compat 0.114.0。候选包固定使用 0.111.1 和 0.115.0。安装清单从实际游戏引用读取 min_game_version。花名册默认读取公开的 docs/history/design/card-roster.txt；可用 ROSTER_DESIGN_FILE 检查另一卡表，不设置时无需任何私有文件。
 
 ```bash
 ./scripts/restore-refs.sh [游戏安装目录]
@@ -35,7 +35,7 @@ export PATH="$DOTNET_ROOT:$DOTNET_ROOT/tools:$PATH"
 
 C# 扩展自身使用的 .NET Runtime 与项目所需 SDK 分别发现。dotnetAcquisitionExtension.existingDotnetPath 用于扩展运行宿主，不应将它当作项目 SDK 选择器；项目 SDK 仍按 global.json 与可发现安装选择。
 
-编辑器直接加载 csproj 时，游戏引用与 RitsuLib 同样必须可见。可在本机环境设置 GAME_REFS_DIR／RITSULIB_DIR，或准备 csproj 的默认 libs/game-0.114.0／libs/RitsuLib。Linux／WSL 可在 libs/RitsuLib 尚不存在时，用本地符号链接指向已准备的完整包；此目录被整体忽略，真实路径不进入公开文件。不要将项目专用引用变量写成所有工作区共享的固定值。
+编辑器直接加载 csproj 时，游戏引用与 RitsuLib 同样必须可见。可在本机环境设置 GAME_REFS_DIR／RITSULIB_DIR，或准备 csproj 的默认 libs/game-0.115.0／libs/RitsuLib。Linux／WSL 可在 libs/RitsuLib 尚不存在时，用本地符号链接指向已准备的完整包；此目录被整体忽略，真实路径不进入公开文件。不要将项目专用引用变量写成所有工作区共享的固定值。
 
 遇到 SDK 错误先在对应 WSL 环境运行 dotnet --list-sdks 与 dotnet --version，再核对项目是否能直接评估；遇到 MSB4019 或缺程序集时继续检查依赖路径。分别报告 SDK 发现、项目加载与实际编译的结果。
 
@@ -74,7 +74,7 @@ C# 扩展自身使用的 .NET Runtime 与项目所需 SDK 分别发现。dotnetA
 
 tag `v*` 可触发 [Release 工作流](../../.github/workflows/release.yml)，main 推送可触发 [Compile 工作流](../../.github/workflows/compile.yml)。私有输入 CI 仅在设置 BUILD_INPUTS_REPO variable 后启用，源码检查无需凭据。输入仓包含 game-refs/<版本>/ 与 RitsuLib；美术仓由 ART_REPO variable 选择，默认当前 GitHub 仓库名加 -art。两者使用 REFS_TOKEN 只读 secret，外部维护者可准备自己的输入，不要求组织访问权。双目标构建由 package.sh 编排，不从单一 min_game_version 推断兼容。发行说明取 CHANGELOG 对应段落，成功后创建草稿；实际 Actions 与发行物仍须维护者验收。配置步骤见[新仓上手](onboarding.md)。
 
-本机 package.sh 不要求上述变量或 secret；两版引用分别由 MOD_GAME_REFS_1140 与 MOD_GAME_REFS_1111 指定，Loader 使用 MOD_LOADER_GAME_REFS。
+本机 package.sh 不要求上述变量或 secret；两版引用分别由 MOD_GAME_REFS_1150 与 MOD_GAME_REFS_1111 指定，Loader 使用 MOD_LOADER_GAME_REFS。
 
 默认构建使用 Beta。Stable 构建使用 `RITSULIB_TARGET=0.111.0 GAME_REFS_DIR=<0.111.1 引用>` 运行 `build.sh --dll-only`。候选布局与验证状态见 [STATUS](../../STATUS.md)。
 

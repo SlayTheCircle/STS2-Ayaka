@@ -8,7 +8,7 @@ MOD_GODOT_VERSION="4.5.1"
 # 保留调用者显式设置的值，本地可信配置只提供后备值。
 mod_env_names=()
 mod_env_values=()
-for mod_name in GAME_DIR GAME_LOG GAME_REFS_DIR RITSULIB_DIR RITSULIB_TARGET DOTNET_EXE GODOT_EXE ART_SOURCE_DIR ROSTER_DESIGN_FILE TASKLIST_EXE MOD_GAME_REFS_1140 MOD_GAME_REFS_1111 MOD_LOADER_GAME_REFS; do
+for mod_name in GAME_DIR GAME_LOG GAME_REFS_DIR RITSULIB_DIR RITSULIB_TARGET DOTNET_EXE GODOT_EXE ART_SOURCE_DIR ROSTER_DESIGN_FILE TASKLIST_EXE MOD_GAME_REFS_1150 MOD_GAME_REFS_1111 MOD_LOADER_GAME_REFS; do
     if [[ -v "$mod_name" ]]; then
         mod_env_names+=("$mod_name")
         mod_env_values+=("${!mod_name}")
@@ -24,7 +24,7 @@ unset mod_env_names mod_env_values mod_name mod_i
 
 DOTNET_EXE="${DOTNET_EXE:-dotnet}"
 GODOT_EXE="${GODOT_EXE:-$MOD_ROOT/.tools/godot/$MOD_GODOT_VERSION/Godot_v${MOD_GODOT_VERSION}-stable_linux.x86_64}"
-GAME_REFS_DIR="${GAME_REFS_DIR:-$MOD_ROOT/libs/game-0.114.0}"
+GAME_REFS_DIR="${GAME_REFS_DIR:-$MOD_ROOT/libs/game-0.115.0}"
 RITSULIB_DIR="${RITSULIB_DIR:-$MOD_ROOT/libs/RitsuLib}"
 RITSULIB_TARGET="${RITSULIB_TARGET:-0.114.0}"
 TASKLIST_EXE="${TASKLIST_EXE:-tasklist.exe}"
@@ -62,8 +62,13 @@ mod_game_version() {
 }
 
 mod_game_refs_match_compat() {
-    local version="$1"
-    [[ "$version" =~ ^0\.(111|114)\.[0-9]+$ && "$RITSULIB_TARGET" == "${version%.*}.0" ]]
+    python3 - "$MOD_ROOT/scripts/release/targets.json" "$1" "$RITSULIB_TARGET" <<'PY'
+import json, sys
+targets = json.load(open(sys.argv[1], encoding="utf-8"))
+version, compat = sys.argv[2], sys.argv[3]
+minor = version.rsplit(".", 1)[0]
+sys.exit(0 if any(row["game"].rsplit(".", 1)[0] == minor and row["ritsu_compat"] == compat for row in targets.values()) else 1)
+PY
 }
 
 mod_require_refs() {

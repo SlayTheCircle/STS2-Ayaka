@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-20
+
+### 工坊摘要 / Workshop summary
+
+适配游戏测试版 0.115.0、RitsuLib 0.6.24+ 与 Random Foreseer 0.20.x，保留正式版 0.111.1 支持。
+
+Adapt for game Beta 0.115.0, RitsuLib 0.6.24+, and Random Foreseer 0.20.x while keeping stable 0.111.1 support.
+
+### 兼容 / Compatibility
+
+- 支持游戏正式版 0.111.1 和测试版 0.115.0，最低依赖 RitsuLib 0.6.24（Beta 0.115.0 沿用 RitsuLib 0.114.0 ABI 基线）。
+- Supports game versions 0.111.1 stable and 0.115.0 beta. Requires RitsuLib 0.6.24 or newer (beta 0.115.0 uses the RitsuLib 0.114.0 ABI baseline).
+- 可选的 Random Foreseer 适配在测试版切换为 0.20.x 系列（正式版保持 0.13.21 起的 0.13.x）；适配会检查接口，遇到不兼容版本时角色仍可游玩。
+- Updates the optional Random Foreseer adapter on beta to the 0.20.x series (stable remains 0.13.x starting at 0.13.21). The character remains playable if the prediction adapter cannot bind.
+
 ## [0.4.1] - 2026-11-30
 
 ### 兼容 / Compatibility

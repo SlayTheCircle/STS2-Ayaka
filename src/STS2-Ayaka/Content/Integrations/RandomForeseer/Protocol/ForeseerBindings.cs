@@ -36,14 +36,23 @@ internal sealed class ForeseerBindings
         PredictedCard = Type("Common.PredictedCard");
         CardPrediction = Type(legacy ? "InCombat.OrbPrediction" : "InCombat.CombatCardPrediction");
         Predict = legacy ? ReflectedMembers.Require(CardPrediction, "PredictDamage", typeof(CardModel))
+#if MOD_GAME_0115_0
+            : ForeseerRuntime.RequireMethod(CardPrediction, "Predict", Type("InCombat.CombatActionPredictionProjection"),
+                typeof(CardModel), typeof(Creature), typeof(bool));
+#else
             : ForeseerRuntime.RequireMethod(CardPrediction, "Predict", Type("InCombat.CombatPredictionProjection"),
                 typeof(CardModel), typeof(Creature));
+#endif
         ExecuteAttack = ForeseerRuntime.RequireMethod(Simulator, legacy ? "Execute" : "ExecuteAttack",
             legacy ? null : typeof(void), typeof(AttackCommand));
         GainBlock = ForeseerRuntime.RequireMethod(Simulator, "GainBlock", legacy ? null : typeof(decimal), legacy
             ? new[] { typeof(Creature), typeof(decimal), typeof(ValueProp), PredictedCard }
             : new[] { typeof(Creature), typeof(decimal), typeof(ValueProp), PredictedCard, typeof(CardPlay) });
+#if MOD_GAME_0115_0
+        if (Simulator.GetConstructor(new[] { legacy ? typeof(ICombatState) : typeof(CombatState) }) is null
+#else
         if (Simulator.GetConstructor(new[] { typeof(ICombatState) }) is null
+#endif
             || PredictedCard.GetConstructor(new[] { typeof(CardModel), typeof(CardModel) }) is null)
         { throw new MissingMethodException("Foreseer simulation constructors"); }
         if (legacy) { DamageResult = ReflectedMembers.Require(Type("InCombat.DamagePredictionResult"), "FromDamageHistory", Simulator); }
